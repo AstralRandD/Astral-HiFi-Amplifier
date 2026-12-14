@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experiment 02 — The Class AB Output Stage | Astral College</title>
+<style>
+:root{--navy:#26364b;--wine:#873c43;--cream:#f5efdf;--paper:#fffaf0;--line:#c8bca6;--ink:#292621;--blue:#47baf6;--orange:#ffb568}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Georgia,serif}
+header{background:var(--navy);color:white;padding:20px max(3%,calc((100% - 1300px)/2));border-bottom:5px solid var(--wine)}
+header h1{margin:6px 0 0;font-size:31px;line-height:1.2}.tag{font:11px Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase}
+nav{background:#fffaf0;border-bottom:2px solid var(--line);padding:11px max(3%,calc((100% - 1300px)/2));display:flex;gap:8px;flex-wrap:wrap;font:13px Arial,sans-serif}
+nav a,nav button{background:white;border:1px solid var(--line);border-radius:5px;padding:8px 12px;color:var(--navy);text-decoration:none;font:700 13px Arial,sans-serif;cursor:pointer}
+nav a:hover,nav button:hover{background:#e9ebef}
+main{max-width:1300px;margin:auto;padding:20px}.lead{font-size:18px;color:#34475a;max-width:1080px}.grid{display:grid;grid-template-columns:minmax(310px,1fr) minmax(0,1.6fr);gap:14px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--wine);border-radius:5px;padding:16px 18px;margin-bottom:14px;min-width:0}.panel h2{margin:0 0 10px;font-size:22px;color:var(--navy)}.panel h3{color:var(--wine);font-size:18px;margin:20px 0 5px}
+label{display:block;margin:12px 0 15px;font:14px Arial,sans-serif}.labelrow{display:flex;justify-content:space-between;gap:10px;margin-bottom:5px}.labelrow strong{color:var(--wine);white-space:nowrap}input[type=range]{width:100%;accent-color:var(--wine)}select{font:16px Arial,sans-serif;padding:6px;border:1px solid var(--line)}
+.checkrow{display:flex;gap:8px;align-items:flex-start;font:14px/1.5 Arial,sans-serif}.checkrow input{margin-top:4px}
+button{cursor:pointer}.presets{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.presets button,#animate,#reset{padding:8px 10px;background:var(--navy);color:white;border:0;border-radius:4px;font:13px Arial,sans-serif}.presets button:hover,#animate:hover,#reset:hover{background:var(--wine)}
+canvas{display:block;background:#13273a;width:100%;height:auto;border-radius:4px;margin:12px 0 8px}.legend{font:13px/1.6 Arial,sans-serif}.blue{color:#1b689d}.orange{color:#a64c26}
+.measurements{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.metric{border:1px solid #cbbca5;background:#fff;padding:10px;min-width:0}.metric span{display:block;font:11px/1.35 Arial,sans-serif;letter-spacing:.02em;color:#596273}.metric strong{display:block;font:700 21px/1.5 Arial,sans-serif;color:var(--navy);overflow-wrap:break-word}
+.flag{background:#f9e4cd;border-left:4px solid #a76b1c;padding:10px;margin:12px 0;font:14px/1.5 Arial,sans-serif}.safe{background:#e8f1e4;border-color:#54834c}.risk{background:#fce4e2;border-color:#a53533}.small{font:13px/1.5 Arial,sans-serif;color:#514f4c}.guide{background:#f7eed7;border-left:4px solid #b19054;padding:10px 14px}
+details{border:1px solid var(--line);padding:12px 15px;margin-top:12px;background:#fff}summary{cursor:pointer;font-weight:bold;color:var(--wine)}
+.stage{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.lamp{border-radius:7px;background:#e4e9ed;padding:8px 12px;border:2px solid #c6d1d7;font:700 13px Arial,sans-serif}.lamp.on{background:#d8f6d5;border-color:#4c9a50;color:#14571a}.lamp.warn{background:#fae2da;border-color:#b65943}.stage strong{font:14px Arial,sans-serif}
+.stage-diagram{width:100%;height:auto;max-width:400px}
+.sim-guide{border:2px solid var(--line);background:var(--paper);color:var(--navy);border-radius:10px;width:min(730px,calc(100vw - 26px));max-height:86vh;overflow:auto;padding:24px 28px;box-shadow:0 22px 65px #0009}.sim-guide::backdrop{background:#091624bb}.sim-guide h2{font-size:26px;margin:0 0 10px}.sim-guide h3{color:var(--wine);margin:15px 0 5px}.sim-guide p,.sim-guide li{font:15px/1.58 Georgia,serif}.sim-guide button{float:right;background:var(--navy);color:white;border:0;border-radius:5px;padding:9px 11px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #e9ab32;outline-offset:2px}
+@media(max-width:940px){.grid{grid-template-columns:1fr}.measurements{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){main{padding:10px}.measurements{grid-template-columns:1fr}.metric strong{font-size:19px}}
+@media print{header,nav,.presets,#animate,#reset,.sim-guide{display:none!important}body{background:white}main{max-width:none}.grid{display:block}.panel{break-inside:avoid}canvas{max-height:110mm}input{display:none}}
+</style></head><body>
+<header><div class="tag">Astral College · Designing High Fidelity Transistor Amplifiers · Interactive Laboratory</div><h1>Experiment 02 — The Class AB Output Stage</h1></header>
+<nav aria-label="College and experiment navigation"><a href="https://astralrandd.github.io/Astral-College-of-Electronics/">🏛 College Home</a><a href="index.html">⌂ Amplifier Home</a><a href="chapter-1.html">📖 Chapter 1</a><a href="chapter-2.html">📖 Chapter 2</a><a href="experiment-01.html">← Experiment 01</a><button id="guideButton" aria-haspopup="dialog" aria-controls="guide">ⓘ About this simulation</button></nav>
+<main>
+<p class="lead"><strong>Our task:</strong> discover why two complementary transistors need bias, why emitter resistors matter and how increasing temperature can turn a sensible standing current into a thermal problem. Move the controls, predict the result and inspect the magnified crossover region.</p>
+<div class="grid"><div>
+<section class="panel"><h2>1 · Set up the experiment</h2>
+<div class="presets"><button type="button" data-preset="b">Class B · no bias</button><button type="button" data-preset="under">Under-biased</button><button type="button" data-preset="ab">Class AB · nominal</button><button type="button" data-preset="excess">Too much bias</button><button type="button" data-preset="clip">Clipping</button></div>
+<label><span class="labelrow"><span>Base-to-base bias voltage</span><strong id="biasVal"></strong></span><input aria-label="Base-to-base bias" type="range" id="bias" min="0" max="1.70" value="1.30" step=".01"></label>
+<label><span class="labelrow"><span>Driver-centre signal (peak)</span><strong id="driveVal"></strong></span><input aria-label="Peak driver centre signal" type="range" id="drive" min=".2" max="33" value="26" step=".2"></label>
+<label><span class="labelrow"><span>Junction temperature (illustrative)</span><strong id="tempVal"></strong></span><input aria-label="Transistor junction temperature" type="range" id="temp" min="0" max="90" value="25" step="5"></label>
+<label><span class="labelrow"><span>Emitter resistor (each)</span><strong id="reVal"></strong></span><input aria-label="Emitter resistor value" type="range" id="re" min=".10" max=".47" value=".22" step=".01"></label>
+<label>Resistive load &nbsp;<select id="load" aria-label="Load resistance"><option value="8" selected>8 Ω — design load</option><option value="16">16 Ω — comparison</option><option value="4">4 Ω — stress illustration (not approved)</option></select></label>
+<label class="checkrow"><input type="checkbox" id="track"><span><strong>Idealised temperature tracking</strong> — reduce base bias by 4 mV/°C relative to 25 °C (a teaching comparison, not a real thermal solution).</span></label>
+<button id="reset" type="button">↺ Reset controls</button>
+<div id="statusFlag" class="flag" role="status" aria-live="polite"></div></section>
+<section class="panel"><h2>2 · Follow the transistor currents</h2>
+<svg class="stage-diagram" viewBox="0 0 390 285" role="img" aria-label="Functional stage indicator showing an upper NPN, lower PNP and emitter resistors feeding an 8-ohm load">
+<g stroke="#26364b" stroke-width="3" fill="none"><path d="M140 18V45M140 99V119M140 160V179M140 232V260M169 140H292V159M292 203V238M280 238H304M285 246H299M290 254H294"/></g>
+<rect id="nShape" x="87" y="45" width="106" height="54" rx="8" fill="#e9e9e9" stroke="#637487" stroke-width="2"/><rect id="pShape" x="87" y="179" width="106" height="53" rx="8" fill="#e9e9e9" stroke="#637487" stroke-width="2"/><rect x="112" y="119" width="56" height="41" rx="4" fill="#f5e1bd" stroke="#873c43"/><rect x="255" y="159" width="75" height="44" rx="4" fill="#f5e1bd" stroke="#873c43"/>
+<g font-family="Arial" fill="#26364b" text-anchor="middle"><text x="140" y="76" font-size="18" font-weight="bold">NPN</text><text x="140" y="210" font-size="18" font-weight="bold">PNP</text><text x="140" y="138" font-size="14">R E+</text><text x="140" y="153" font-size="11">0.22 Ω*</text><text x="292" y="179" font-size="17">LOAD</text><text id="diagLoad" x="292" y="194" font-size="13">8 Ω</text><text x="202" y="135" font-size="15">OUT</text><text x="176" y="20" font-size="13">+30 V</text><text x="177" y="265" font-size="13">−30 V</text></g><text x="17" y="160" font-family="Arial" font-size="12" fill="#873c43">Shared</text><text x="17" y="175" font-family="Arial" font-size="12" fill="#873c43">output node</text><text x="17" y="271" font-family="Arial" font-size="11" fill="#596273">*lower emitter resistor also included in model</text>
+</svg>
+<div class="stage"><span class="lamp" id="nLamp">NPN</span><span class="lamp" id="pLamp">PNP</span><strong id="conductText">Select a phase</strong></div>
+<label><span class="labelrow"><span>Signal phase / measurement cursor</span><strong id="phaseVal"></strong></span><input id="phase" type="range" min="0" max="360" value="0" step="1"></label>
+<button id="animate" type="button">▶ Animate conduction</button>
+<p class="small" id="instant"></p>
+<p class="small">The diagram is a <strong>functional teaching illustration</strong>, not an approved schematic. The PNP has its own emitter resistor in the model, even though only the upper resistor is drawn prominently here.</p></section>
+</div>
+<div>
+<section class="panel"><h2>3 · Oscilloscope — one sine-wave cycle</h2><p class="legend"><span class="blue">Blue: requested driver-centre voltage</span> · <span class="orange">Orange: modelled load voltage</span> · dashed: zero axis · vertical cursor follows phase</p>
+<canvas id="scope" width="1100" height="380" role="img" aria-label="Oscilloscope plot of driver-centre input and modelled load voltage over one cycle"></canvas>
+<p class="small">The control is the <strong>large-signal drive presented to the output-stage bases</strong>, not the finished amplifier's roughly 1 V RMS signal input. The earlier gain stages have not been designed.</p></section>
+<section class="panel"><h2>4 · Magnifying the crossover region</h2>
+<p class="small">This is a <strong>transfer characteristic</strong>: the horizontal axis is the instantaneous driver-centre voltage from −2 V to +2 V; the vertical axis is the output voltage. The thin dashed line shows an ideal unity-gain follower. Watch the flattened central section diminish as you increase bias.</p>
+<canvas id="zoom" width="1100" height="340" role="img" aria-label="Magnified transfer plot showing output against drive from minus two to plus two volts"></canvas></section>
+<section class="panel"><h2>5 · Measurements from the model</h2><div class="measurements" id="measure" aria-live="polite"></div>
+<p class="small">Power and RMS values are calculated over one ideal 1 kHz sine-wave cycle. The “harmonics” result sums harmonics 2–9 of the <strong>model's</strong> waveform. It is <strong>not measured THD</strong> and must not be compared directly with our finished amplifier's 0.05% distortion target.</p></section>
+</div></div>
+<section class="panel"><h2>6 · Investigations for the student</h2>
+<ol><li>Select <strong>Class B</strong>, set drive to 2 V peak and inspect the flattened region near zero. Why does it appear twice per cycle?</li>
+<li>Leave the drive at 2 V and advance bias through 1.20, 1.30, 1.36 and 1.40 V. What happens to the dead band? Why does biasing cost power even at zero signal?</li>
+<li>Try the nominal Class AB preset, then move the cursor to 0°, 90°, 180° and 270°. Which device carries current? Is there an interval where both conduct?</li>
+<li>With 1.40 V bias and temperature tracking <em>off</em>, raise the temperature from 25 °C to 65 °C. Record idle current and idle dissipation. Repeat with the <em>idealised tracking</em> checkbox on. Why must the real bias transistor track the output devices thermally?</li>
+<li>At 8 Ω and 40 W approximate power, calculate the expected peak load current before reading the result. Then compare 4 Ω as a <em>simulation-only</em> stress case. Why can't we approve that load merely because it displays?</li>
+<li>Select <strong>Clipping</strong>. Where does output voltage stop following the requested drive? Why might feedback not cure a power stage that has run out of voltage headroom?</li>
+<li>Increase the emitter resistors. Explain the competing advantages of bias stabilisation and the disadvantage of greater signal voltage drop.</li></ol>
+<details><summary>Discussion / hints for the investigations</summary><p>With no bias, each transistor waits for enough drive to forward-bias its base-emitter junction; both are off around zero. Raising the bias reduces this dead band, but may create substantial standing current. Increasing temperature tends to reduce V<sub>BE</sub> and hence increase the standing current if the bias voltage is fixed. Emitter resistors oppose that change through local negative feedback. More output current into a smaller resistance increases device stress, and saturation/clipping is a supply and headroom limitation rather than a defect that feedback can simply remove.</p></details></section>
+<section class="panel"><h2>What this simulation does — and what it does not</h2><p><strong>Purpose:</strong> to build intuition about complementary emitter followers, dead-band distortion, Class AB bias, thermal sensitivity, output current and clipping.</p><p><strong>Limitations:</strong> simplified piecewise-linear transistor thresholds and incremental resistance, fixed ±30 V rails, ideal resistive load, illustrative temperature coefficient, a deliberately approximate headroom limit and <strong>no</strong> real device SPICE models, driver stage, DC offset, frequency dependence, slew rate, protection or feedback stability. The graph is not evidence that a physical amplifier will work.</p><p><strong>Future work:</strong> actual complementary transistor choice and SOA checks, thermally coupled bias network, SPICE analyses, driver-stage design, feedback and compensation, heatsink engineering, dummy-load testing and oscilloscope/distortion measurements.</p><p class="guide"><strong>Astral College method:</strong> Read the theory → Predict → Explore the simulation → Calculate → Build safely → Measure → Compare. When results disagree, the disagreement is worth investigating.</p>
+<p><a href="chapter-2.html">Return to Chapter 2 for calculations and worked exercises →</a></p></section>
+</main>
+<dialog id="guide" class="sim-guide" aria-labelledby="guideTitle"><button type="button" id="guideClose">Close ×</button><h2 id="guideTitle">What is this simulation for?</h2>
+<p>A teaching model to make <strong>Class AB crossover distortion</strong> visible and to show why temperature, bias and emitter resistance affect a power amplifier.</p><h3>What can we predict?</h3><p>How the two output transistors take turns, how a small standing current removes the dead band, why the same bias produces more current at higher temperature, and the voltage and current an 8 Ω load demands.</p><h3>Where does the model stop?</h3><p>It is not SPICE and not a tested circuit. The voltage thresholds, temperature coefficient, clipping headroom and loads are idealisations. It cannot verify power-transistor SOA, thermal runaway dynamics, real distortion, frequency response or feedback stability.</p><h3>Where do we go next?</h3><p>Use candidate device models in SPICE; design the bias spreader and drivers; check heatsink, stability and protection; then compare simulated and measured behaviour on an approved bench prototype.</p><p><strong>Simulation → Prediction → Construction → Measurement → Understanding.</strong></p></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const controls=["bias","drive","temp","re","load","track","phase"];
+const $num=(x,d=2)=>Number(x).toFixed(d);
+let running=false,raf=0,lastFrame=0;
+const defaults={bias:1.30,drive:26,temp:25,re:.22,load:8,track:false,phase:0};
+function setControls(p){for(const [k,v] of Object.entries(p))$(k).type==="checkbox"?$(k).checked=v:$(k).value=v;update();}
+const presets={b:{bias:0,drive:2,temp:25,track:false},under:{bias:1.20,drive:2,temp:25,track:false},ab:{bias:1.40,drive:2,temp:25,track:false},excess:{bias:1.60,drive:2,temp:25,track:false},clip:{bias:1.40,drive:32,temp:25,track:false}};
+function params(){const temp=+$("temp").value, re=+$("re").value,load=+$("load").value,baseBias=+$("bias").value,track=$("track").checked;return {temp,re,load,baseBias,bias:baseBias-(track?.004*(temp-25):0),vbe:.68-.002*(temp-25),drive:+$("drive").value,phase:+$("phase").value,r:re+.045,rail:30,limit:(30-1.5)/(1+re/load)};}
+// Simplified piecewise-linear NPN/PNP with 0.045-ohm incremental resistance.
+// in=max(0,(centre+bias/2-vbe-vout)/(Re+rd)); ip=max(0,(vout-centre+bias/2-vbe)/(Re+rd)).
+// Node equation: in-ip=vout/load. Solve monotonically and impose illustrative headroom.
+function sample(centre,p){
+ const a=centre+p.bias/2-p.vbe,b=centre-p.bias/2+p.vbe;
+ let lo=-p.limit,hi=p.limit;
+ for(let j=0;j<30;j++){const v=(lo+hi)/2;const n=Math.max(0,(a-v)/p.r),q=Math.max(0,(v-b)/p.r);if(n-q-v/p.load>0)lo=v;else hi=v;}
+ const v=(lo+hi)/2,clipped=Math.abs(v)>=p.limit-.000001;
+ let n=Math.max(0,(a-v)/p.r),q=Math.max(0,(v-b)/p.r);
+ // At headroom clipping the simple drive equation would demand unrealistic
+ // transistor current. Treat available output current as load current instead.
+ if(clipped){n=Math.max(0,v/p.load);q=Math.max(0,-v/p.load);}
+ const pdN=Math.max(0,(p.rail-v-p.re*n)*n),pdP=Math.max(0,(p.rail+v-p.re*q)*q);
+ return {v,n,q,clipped,pdN,pdP,res:p.re*(n*n+q*q)};
+}
+function waveform(p){const N=512,s=[];let sq=0,pdN=0,pdP,trans=0,rs=0,maxI=0,clipped=0;
+ pdP=0;
+ for(let k=0;k<N;k++){const x=p.drive*Math.sin(2*Math.PI*k/N),a=sample(x,p);s.push({...a,x});sq+=a.v*a.v;trans+=a.pdN;pdP+=a.pdP;rs+=a.res;maxI=Math.max(maxI,Math.abs(a.v/p.load));if(a.clipped)clipped++;}
+ const vrms=Math.sqrt(sq/N),fourier=[];
+ for(let h=1;h<=9;h++){let c=0,d=0;for(let k=0;k<N;k++){const phi=2*Math.PI*h*k/N;c+=s[k].v*Math.cos(phi);d+=s[k].v*Math.sin(phi);}fourier.push(2*Math.hypot(c,d)/N);}
+ const harmonics=fourier.slice(1).reduce((a,x)=>a+x*x,0),thd=fourier[0]>1e-7?100*Math.sqrt(harmonics)/fourier[0]:null;
+ const idle=sample(0,p);
+ return {s,vrms,power:vrms*vrms/p.load,thd,maxI,idle,pairHeat:(trans+pdP)/N,resHeat:rs/N,clipFraction:clipped/N};
+}
+function canvasStart(id){const cv=$(id),ctx=cv.getContext("2d");const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);ctx.fillStyle="#13273a";ctx.fillRect(0,0,W,H);return {ctx,W,H};}
+function linePlot(ctx,points,color,width=3,dash=[]){if(!points.length)return;ctx.beginPath();ctx.setLineDash(dash);ctx.lineWidth=width;ctx.strokeStyle=color;ctx.moveTo(points[0][0],points[0][1]);for(let j=1;j<points.length;j++)ctx.lineTo(points[j][0],points[j][1]);ctx.stroke();ctx.setLineDash([]);}
+function txt(ctx,t,x,y,align="left",size=15,color="#dfe7ed"){ctx.fillStyle=color;ctx.textAlign=align;ctx.font=size+"px Arial";ctx.fillText(t,x,y);}
+function grid(ctx,rect,xLabels,yLabels){const [x0,y0,w,h]=rect;ctx.strokeStyle="#425569";ctx.lineWidth=1;for(let i=0;i<=xLabels.length-1;i++){let x=x0+i*w/(xLabels.length-1);ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y0+h);ctx.stroke();txt(ctx,xLabels[i],x,y0+h+25,"center",13);}for(let j=0;j<yLabels.length;j++){const y=y0+j*h/(yLabels.length-1);ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x0+w,y);ctx.stroke();txt(ctx,yLabels[j],x0-12,y+5,"right",13);}}
+function drawScope(p,wf){const {ctx,W,H}=canvasStart("scope"),x0=72,y0=34,w=W-110,h=H-94;const maxV=36,conv=(v)=>y0+h/2-v*h/(2*maxV);grid(ctx,[x0,y0,w,h],["0°","90°","180°","270°","360°"],["+36 V","+18 V","0","−18 V","−36 V"]);linePlot(ctx,[[x0,conv(0)],[x0+w,conv(0)]],"#9ca8b3",1,[8,5]);const pts=wf.s.map((s,i)=>[x0+i*w/(wf.s.length-1),conv(s.x)]);const out=wf.s.map((s,i)=>[x0+i*w/(wf.s.length-1),conv(s.v)]);linePlot(ctx,pts,"#54beff",3);linePlot(ctx,out,"#ffaf63",3.5);const xx=x0+p.phase/360*w;linePlot(ctx,[[xx,y0],[xx,y0+h]],"#f8ebae",1.5,[4,4]);txt(ctx,"±30 V rails · illustrative amplifier output stage",W-26,20,"right",15);}
+function drawZoom(p){const {ctx,W,H}=canvasStart("zoom"),x0=72,y0=35,w=W-115,h=H-96;const limX=2,limY=2.5;const xof=x=>x0+(x+limX)/(2*limX)*w;const yof=y=>y0+h/2-y/(2*limY)*h;grid(ctx,[x0,y0,w,h],["−2 V","−1 V","0 V","+1 V","+2 V"],["+2.5 V","+1.25 V","0","−1.25 V","−2.5 V"]);linePlot(ctx,[[x0,yof(0)],[x0+w,yof(0)]],"#bcc9d0",1,[5,5]);linePlot(ctx,[[xof(0),y0],[xof(0),y0+h]],"#bcc9d0",1,[5,5]);const ideal=[],actual=[];for(let j=0;j<=280;j++){const x=-2+4*j/280;ideal.push([xof(x),yof(x)]);actual.push([xof(x),yof(sample(x,p).v)]);}linePlot(ctx,ideal,"#96a4b2",2,[8,5]);linePlot(ctx,actual,"#ffaf63",4);txt(ctx,"Output voltage (V)",76,18,"left",15);txt(ctx,"Instantaneous drive (V)",W-23,H-14,"right",15);}
+function setMetric(label,value){return '<div class="metric"><span>'+label+'</span><strong>'+value+'</strong></div>';}
+function update(){
+ const p=params(),wf=waveform(p),at=sample(p.drive*Math.sin(p.phase*Math.PI/180),p);
+ $("biasVal").textContent=$num(p.baseBias,2)+" V"+($("track").checked?" (auto-adjusted to "+$num(p.bias,2)+" V)":"");
+ $("driveVal").textContent=$num(p.drive,1)+" V peak";$("tempVal").textContent=p.temp+" °C";$("reVal").textContent=$num(p.re,2)+" Ω";$("phaseVal").textContent=p.phase+"°";
+ $("diagLoad").textContent=p.load+" Ω";
+ $("measure").innerHTML=setMetric("Output RMS voltage",$num(wf.vrms,2)+" V")+setMetric("Load power · ideal resistor",$num(wf.power,1)+" W")+setMetric("Peak load current",$num(wf.maxI,2)+" A")+setMetric("Idle device current (each)",$num(wf.idle.n*1000,0)+" mA")+setMetric("Idle power · transistor pair",$num(wf.idle.pdN+wf.idle.pdP,1)+" W")+setMetric("Average transistor pair heating",$num(wf.pairHeat,1)+" W")+setMetric("Emitter-resistor loss · pair",$num(wf.resHeat,2)+" W")+setMetric("Illustrative harmonics 2–9",wf.thd===null?"N/A":$num(wf.thd,2)+" %")+setMetric("Cycle at output headroom",$num(100*wf.clipFraction,1)+" %");
+ drawScope(p,wf);drawZoom(p);
+ $("nLamp").className="lamp"+(at.n>.001?" on":"");$("pLamp").className="lamp"+(at.q>.001?" on":"");
+ $("nShape").setAttribute("fill",at.n>.001?"#c6efc5":"#e9e9e9");$("pShape").setAttribute("fill",at.q>.001?"#c6efc5":"#e9e9e9");
+ const conduction=at.n>.001&&at.q>.001?"Both devices conducting":at.n>.001?"NPN sourcing current":at.q>.001?"PNP sinking current":"Both devices off · crossover dead band";
+ $("conductText").textContent=conduction;
+ $("instant").textContent="At "+p.phase+"°: output "+$num(at.v,2)+" V; NPN "+$num(at.n*1000,0)+" mA; PNP "+$num(at.q*1000,0)+" mA.";
+ let flag="Model only — no physical device, SOA or stability verification.",kind="flag safe";
+ if(p.load===4){kind="flag risk";flag="4 Ω is a simulator-only stress illustration. This amplifier is NOT approved for 4 Ω hardware.";}
+ else if(wf.idle.n>.2){kind="flag risk";flag="High idle current ("+$num(1000*wf.idle.n,0)+" mA per device). Fixed bias at elevated temperature can create dangerous dissipation.";}
+ else if(wf.clipFraction>.001){kind="flag";flag="Clipping: the requested output exceeds the illustrative voltage headroom.";}
+ else if(p.bias<2*p.vbe){kind="flag";flag="Under-biased: the simplified model has a dead band around zero. Increase bias and inspect the zoom.";}
+ $("statusFlag").className=kind;$("statusFlag").textContent=flag;
+}
+controls.forEach(id=>$(id).addEventListener("input",update));
+document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>setControls({...defaults,...presets[b.dataset.preset]})));
+$("reset").addEventListener("click",()=>{running=false;$("animate").textContent="▶ Animate conduction";setControls(defaults);});
+function frame(ts){if(!running)return;if(ts-lastFrame>=45){const p=(+$("phase").value+3)%361;$("phase").value=p;update();lastFrame=ts;}raf=requestAnimationFrame(frame);}
+$("animate").addEventListener("click",()=>{running=!running;$("animate").textContent=running?"Ⅱ Pause animation":"▶ Animate conduction";if(running){lastFrame=0;raf=requestAnimationFrame(frame);}else cancelAnimationFrame(raf);});
+const dialog=$("guide"),open=$("guideButton");open.addEventListener("click",()=>dialog.showModal());$("guideClose").addEventListener("click",()=>{dialog.close();open.focus();});dialog.addEventListener("close",()=>open.focus());
+update();
+</script></body></html>
