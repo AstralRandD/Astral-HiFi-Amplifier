@@ -41,16 +41,21 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #e9ab
 <button id="reset" type="button">↺ Reset controls</button>
 <div id="statusFlag" class="flag" role="status" aria-live="polite"></div></section>
 <section class="panel"><h2>2 · Follow the transistor currents</h2>
-<svg class="stage-diagram" viewBox="0 0 390 285" role="img" aria-label="Functional stage indicator showing an upper NPN, lower PNP and emitter resistors feeding an 8-ohm load">
-<g stroke="#26364b" stroke-width="3" fill="none"><path d="M140 18V45M140 99V119M140 160V179M140 232V260M169 140H292V159M292 203V238M280 238H304M285 246H299M290 254H294"/></g>
-<rect id="nShape" x="87" y="45" width="106" height="54" rx="8" fill="#e9e9e9" stroke="#637487" stroke-width="2"/><rect id="pShape" x="87" y="179" width="106" height="53" rx="8" fill="#e9e9e9" stroke="#637487" stroke-width="2"/><rect x="112" y="119" width="56" height="41" rx="4" fill="#f5e1bd" stroke="#873c43"/><rect x="255" y="159" width="75" height="44" rx="4" fill="#f5e1bd" stroke="#873c43"/>
-<g font-family="Arial" fill="#26364b" text-anchor="middle"><text x="140" y="76" font-size="18" font-weight="bold">NPN</text><text x="140" y="210" font-size="18" font-weight="bold">PNP</text><text x="140" y="138" font-size="14">R E+</text><text x="140" y="153" font-size="11">0.22 Ω*</text><text x="292" y="179" font-size="17">LOAD</text><text id="diagLoad" x="292" y="194" font-size="13">8 Ω</text><text x="202" y="135" font-size="15">OUT</text><text x="176" y="20" font-size="13">+30 V</text><text x="177" y="265" font-size="13">−30 V</text></g><text x="17" y="160" font-family="Arial" font-size="12" fill="#873c43">Shared</text><text x="17" y="175" font-family="Arial" font-size="12" fill="#873c43">output node</text><text x="17" y="271" font-family="Arial" font-size="11" fill="#596273">*lower emitter resistor also included in model</text>
+<svg class="stage-diagram" viewBox="0 0 390 286" role="img" aria-label="Two separate emitter resistors connect the NPN and PNP output devices to one load node; NPN collector connects to positive rail, PNP collector to negative rail">
+<g stroke="#26364b" stroke-width="2.6" fill="none"><path d="M164 16V38M164 95V115" stroke-width="0"/><path d="M164 16V37M164 251V274"/><path d="M214 66H235M270 66H297V146M214 224H235M270 224H297V146M297 146H342V159M342 205V252M332 252H352M336 259H348M340 266H344"/></g>
+<rect id="nShape" x="111" y="37" width="103" height="58" rx="7" fill="#e9e9e9" stroke="#637487" stroke-width="2"/><rect id="pShape" x="111" y="195" width="103" height="56" rx="7" fill="#e9e9e9" stroke="#637487" stroke-width="2"/>
+<rect x="235" y="45" width="35" height="42" rx="4" fill="#f5e1bd" stroke="#873c43"/><rect x="235" y="203" width="35" height="42" rx="4" fill="#f5e1bd" stroke="#873c43"/><rect x="321" y="159" width="44" height="46" rx="4" fill="#f5e1bd" stroke="#873c43"/>
+<path d="M55 65H111M55 224H111M55 65V224" fill="none" stroke="#873c43" stroke-width="2" stroke-dasharray="4 5"/>
+<circle cx="297" cy="146" r="4.5" fill="#873c43"/>
+<g font-family="Arial" fill="#26364b" text-anchor="middle"><text x="164" y="63" font-size="17" font-weight="bold">NPN</text><text x="164" y="84" font-size="12">output device</text><text x="164" y="222" font-size="17" font-weight="bold">PNP</text><text x="164" y="240" font-size="12">output device</text>
+<text x="253" y="60" font-size="11">R E+</text><text x="253" y="75" font-size="10" id="resTop">0.22Ω</text><text x="253" y="218" font-size="11">R E−</text><text x="253" y="233" font-size="10" id="resBottom">0.22Ω</text><text x="343" y="181" font-size="12">LOAD</text><text x="343" y="195" font-size="12" id="diagLoad">8 Ω</text><text x="314" y="136" font-size="12">OUT</text><text x="185" y="17" font-size="13">+30 V</text><text x="185" y="277" font-size="13">−30 V</text></g>
+<g font-family="Arial" fill="#873c43"><text x="6" y="120" font-size="12">Driver</text><text x="6" y="135" font-size="12">and bias</text><text x="6" y="150" font-size="12">(future)</text></g>
 </svg>
 <div class="stage"><span class="lamp" id="nLamp">NPN</span><span class="lamp" id="pLamp">PNP</span><strong id="conductText">Select a phase</strong></div>
 <label><span class="labelrow"><span>Signal phase / measurement cursor</span><strong id="phaseVal"></strong></span><input id="phase" type="range" min="0" max="360" value="0" step="1"></label>
 <button id="animate" type="button">▶ Animate conduction</button>
 <p class="small" id="instant"></p>
-<p class="small">The diagram is a <strong>functional teaching illustration</strong>, not an approved schematic. The PNP has its own emitter resistor in the model, even though only the upper resistor is drawn prominently here.</p></section>
+<p class="small">The diagram is a <strong>functional teaching illustration</strong>, not an approved schematic. Both emitter resistors are shown, but the actual transistor symbols, base drive, protection and wiring details still need to be designed.</p></section>
 </div>
 <div>
 <section class="panel"><h2>3 · Oscilloscope — one sine-wave cycle</h2><p class="legend"><span class="blue">Blue: requested driver-centre voltage</span> · <span class="orange">Orange: modelled load voltage</span> · dashed: zero axis · vertical cursor follows phase</p>
@@ -85,7 +90,7 @@ let running=false,raf=0,lastFrame=0;
 const defaults={bias:1.30,drive:26,temp:25,re:.22,load:8,track:false,phase:0};
 function setControls(p){for(const [k,v] of Object.entries(p))$(k).type==="checkbox"?$(k).checked=v:$(k).value=v;update();}
 const presets={b:{bias:0,drive:2,temp:25,track:false},under:{bias:1.20,drive:2,temp:25,track:false},ab:{bias:1.40,drive:2,temp:25,track:false},excess:{bias:1.60,drive:2,temp:25,track:false},clip:{bias:1.40,drive:32,temp:25,track:false}};
-function params(){const temp=+$("temp").value, re=+$("re").value,load=+$("load").value,baseBias=+$("bias").value,track=$("track").checked;return {temp,re,load,baseBias,bias:baseBias-(track?.004*(temp-25):0),vbe:.68-.002*(temp-25),drive:+$("drive").value,phase:+$("phase").value,r:re+.045,rail:30,limit:(30-1.5)/(1+re/load)};}
+function params(){const temp=+$("temp").value, re=+$("re").value,load=+$("load").value,baseBias=+$("bias").value,track=$("track").checked;return {temp,re,load,baseBias,bias:baseBias-(track ? 0.004*(temp-25) : 0),vbe:.68-.002*(temp-25),drive:+$("drive").value,phase:+$("phase").value,r:re+.045,rail:30,limit:(30-1.5)/(1+re/load)};}
 // Simplified piecewise-linear NPN/PNP with 0.045-ohm incremental resistance.
 // in=max(0,(centre+bias/2-vbe-vout)/(Re+rd)); ip=max(0,(vout-centre+bias/2-vbe)/(Re+rd)).
 // Node equation: in-ip=vout/load. Solve monotonically and impose illustrative headroom.
@@ -121,7 +126,7 @@ function update(){
  const p=params(),wf=waveform(p),at=sample(p.drive*Math.sin(p.phase*Math.PI/180),p);
  $("biasVal").textContent=$num(p.baseBias,2)+" V"+($("track").checked?" (auto-adjusted to "+$num(p.bias,2)+" V)":"");
  $("driveVal").textContent=$num(p.drive,1)+" V peak";$("tempVal").textContent=p.temp+" °C";$("reVal").textContent=$num(p.re,2)+" Ω";$("phaseVal").textContent=p.phase+"°";
- $("diagLoad").textContent=p.load+" Ω";
+ $("diagLoad").textContent=p.load+" Ω";$("resTop").textContent=$num(p.re,2)+"Ω";$("resBottom").textContent=$num(p.re,2)+"Ω";
  $("measure").innerHTML=setMetric("Output RMS voltage",$num(wf.vrms,2)+" V")+setMetric("Load power · ideal resistor",$num(wf.power,1)+" W")+setMetric("Peak load current",$num(wf.maxI,2)+" A")+setMetric("Idle device current (each)",$num(wf.idle.n*1000,0)+" mA")+setMetric("Idle power · transistor pair",$num(wf.idle.pdN+wf.idle.pdP,1)+" W")+setMetric("Average transistor pair heating",$num(wf.pairHeat,1)+" W")+setMetric("Emitter-resistor loss · pair",$num(wf.resHeat,2)+" W")+setMetric("Illustrative harmonics 2–9",wf.thd===null?"N/A":$num(wf.thd,2)+" %")+setMetric("Cycle at output headroom",$num(100*wf.clipFraction,1)+" %");
  drawScope(p,wf);drawZoom(p);
  $("nLamp").className="lamp"+(at.n>.001?" on":"");$("pLamp").className="lamp"+(at.q>.001?" on":"");
