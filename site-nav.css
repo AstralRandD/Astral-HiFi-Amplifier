@@ -1,0 +1,16 @@
+/* Shared navigation for Astral College amplifier course.
+   Change this file to update the layout on every course page. */
+.astral-course-nav{box-sizing:border-box;display:block;background:#fffaf0;color:#26364b;border-bottom:2px solid #c4a77a;padding:13px max(3%,calc((100% - 1180px)/2));font:14px/1.4 Arial,Helvetica,sans-serif}
+.astral-course-nav *{box-sizing:border-box}
+.astral-course-nav .astral-breadcrumb{margin:0 0 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;line-height:1.4}
+.astral-course-nav .astral-breadcrumb a{border:0;background:transparent;padding:0;color:#77343b;text-decoration:underline;font:600 13px/1.4 Arial,sans-serif}
+.astral-course-nav .astral-breadcrumb strong{font:700 13px/1.4 Arial,sans-serif;color:#26364b}
+.astral-course-nav .astral-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:9px}
+.astral-course-nav .astral-links a,.astral-course-nav .astral-tools button{display:flex;align-items:center;justify-content:center;min-height:41px;padding:9px 10px;text-align:center;text-decoration:none;border:1px solid #c8bca6;border-radius:5px;background:#fff;color:#26364b;font:700 13px/1.35 Arial,Helvetica,sans-serif;cursor:pointer}
+.astral-course-nav .astral-links a:hover,.astral-course-nav .astral-tools button:hover{background:#e8edf3}
+.astral-course-nav .astral-links a[aria-current="page"]{background:#26364b;border-color:#26364b;color:#fff}
+.astral-course-nav a:focus-visible,.astral-course-nav button:focus-visible{outline:3px solid #bb8c33;outline-offset:2px}
+.astral-course-nav .astral-tools{margin-top:9px;display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.astral-course-nav .astral-tools button{background:#f7eed8;border-color:#c5a66d;padding:9px 16px}
+@media (max-width:600px){.astral-course-nav{padding:12px 13px}.astral-course-nav .astral-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.astral-course-nav .astral-links a{font-size:12px;min-height:40px}.astral-course-nav .astral-tools{justify-content:stretch}.astral-course-nav .astral-tools button{flex:1}}
+@media print{.astral-course-nav{display:none!important}}
