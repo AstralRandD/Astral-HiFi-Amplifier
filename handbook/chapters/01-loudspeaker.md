@@ -1,3 +1,5 @@
+> **Current edition:** The complete expanded Handbook V03 (14 December 2026), with illustrations, the original front cover and numbered print pages, is available at https://astralrandd.github.io/Astral-HiFi-Amplifier/chapter-1.html. The following is the retained V01 working draft.
+
 # Designing High Fidelity Transistor Amplifiers
 Astral College • Practical Electronics • Handbook V01 • 13 December 2026
 
