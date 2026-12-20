@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W&amp;F 35 · Engineering Development Dashboard | Astral College</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#23364a;background:#f5efdf;font:18px/1.53 Georgia,serif}
+main,header>div,nav>div,footer{width:min(1110px,92%);margin:auto}
+header{background:#203247;color:#fffaf1;border-bottom:5px solid #923f43}
+header>div{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:4%;padding:27px 0}
+a{color:#81343c;text-underline-offset:3px}header a{color:#ffdfa5}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.14}h1{font-size:clamp(46px,6vw,76px);margin:.24em 0 .1em}
+h2{font-size:30px;margin-bottom:14px}h3{font-size:21px;margin-bottom:6px}
+p+p,ol,ul{margin:12px 0 0}li+li{margin-top:9px}ol,ul{padding-left:1.35em}
+small,nav,.label,figcaption,button,.btn,table,footer,summary,textarea,label{font:15px/1.5 Arial,sans-serif}
+.label{font-weight:bold;text-transform:uppercase;font-size:12px;letter-spacing:1.7px;margin-bottom:8px;color:#873c43}
+header .label,figcaption{color:#efd5aa}figcaption{font-size:13px;text-align:right;margin-top:5px}
+img{display:block;width:100%;border-radius:5px}header p{max-width:50ch}
+nav{background:#fffaf0;border-bottom:1px solid #c6b89d}nav>div,.actions{display:flex;gap:9px 19px;flex-wrap:wrap}
+nav>div{padding:13px 0}nav a,summary,.btn,button{font-weight:bold}nav a{text-decoration:none}a:hover{text-decoration:underline}
+section,aside{background:#fffaf0;border:1px solid #d3c7b2;padding:clamp(17px,3vw,30px);margin-top:22px;border-radius:5px;min-width:0}
+.split{display:grid;grid-template-columns:1.6fr 1fr;gap:22px}
+#next{border-top:5px solid #287062}aside{border-top:5px solid #b07b32}#next .label{color:#206153}
+.btn,button{display:inline-block;padding:9px 14px;background:#26364b;border:0;color:white;text-decoration:none;cursor:pointer;border-radius:4px}
+.actions{gap:8px;margin:16px 0 0}.primary{background:#246455}
+details{border-top:1px solid #dbcfb8;padding:13px 0}summary{cursor:pointer;color:#763139;font-size:17px}details p{margin-top:10px}
+table{border-collapse:collapse;width:100%;margin-top:16px;text-align:left}
+td,th{padding:11px 9px;border-bottom:1px solid #ddd1bb;vertical-align:top}
+thead{background:#26364b;color:white}tbody th{width:29%}
+code{font-size:.88em;overflow-wrap:anywhere}textarea{width:100%;padding:10px;background:#fffdf8;border:1px solid #998e7c;display:block;margin:7px 0}
+label{display:block;font-weight:bold;margin-top:15px}footer{padding:25px 0 44px}
+:focus-visible{outline:3px solid #cb8220;outline-offset:3px}section:target,details:target{box-shadow:0 0 0 2px #b07b32}
+@media(max-width:760px){header>div,.split{display:block}figure{margin-top:16px}table{font-size:14px}td,th{padding:9px 4px;overflow-wrap:anywhere}#performance table{table-layout:fixed}#performance th:first-child{width:34%}nav>div{gap:8px 15px}body{font-size:17px}}
+@media print{nav,figure,button,.actions{display:none}header,body,section,aside,thead{color:black;background:white}.split,header>div{display:block}tr,li,details{break-inside:avoid}}
+</style></head>
+<body>
+<header><div><div>
+<div class="label"><a href="index.html">← Amplifier home</a> &nbsp; / &nbsp; Astral College</div>
+<h1>W&amp;F 35</h1><p style="font-size:24px">Engineering Development Dashboard</p>
+<p>Our aim is a stereo Class AB amplifier delivering 35 W per channel into 8 Ω from nominal ±30 V rails.</p>
+<p><small>20 December 2026 &nbsp; · &nbsp; Integrated model v0.1</small></p></div>
+<figure><a href="https://astralcollege.org.uk/Astral%20W%26F%2035%20Stereo%20Amplifier%20Workshop.png"><img src="https://astralcollege.org.uk/Astral%20W%26F%2035%20Stereo%20Amplifier%20Workshop.png" alt="Proposed W&amp;F 35 stereo chassis with a mono board on each side of the central supply"></a><figcaption>Artist’s impression · proposed stereo assembly</figcaption></figure>
+</div></header>
+<nav aria-label="Project"><div><a href="#next">Next experiment</a><a href="#roadmap">Roadmap</a><a href="#performance">Performance</a><a href="#journal">Journal</a><a href="#files">Project files</a><a href="#history">Revisions</a><a href="book.html">Handbook ↗</a></div></nav>
+<main>
+<div class="split"><section id="next">
+<div class="label">Next experiment &nbsp; / &nbsp; WF-01</div>
+<h2>What happens with no signal?</h2>
+<p>Before measuring distortion, check where the output sits at rest. An unwanted DC voltage across the load would use up some of the room available for the music.</p>
+<ol><li>Save the DC test file below and open it in LTspice. If your browser displays text, use “Save link as…” and keep the <code>.cir</code> extension.</li>
+<li>Click <strong>Run</strong>. This copy replaces the transient test with <code>.op</code>. The input has zero DC offset.</li>
+<li>Record <code>V(out)</code>, <code>V(eou)</code>, <code>V(eod)</code> and both supply currents. The standing currents through the two 0.22 Ω resistors are (EOU − OUT) / 0.22 and (OUT − EOD) / 0.22 in amperes, using volts.</li>
+<li>Save the operating point report, including any warnings. If the output sits near a rail or the solver fails, investigate before continuing.</li></ol>
+<div class="actions"><a class="btn primary" href="wf-01-dc.cir" download>Download DC test ↓</a><a class="btn" href="book.html#chapter-7">Read Chapter 7</a></div>
+</section>
+<aside><div class="label">Current position</div><h2>First waveform seen</h2>
+<p>On 17 December the integrated amplifier produced an approximately sinusoidal output in LTspice. We still need the numerical log to establish the gain, power and distortion.</p>
+<p><strong>Simulation only. Do not build or energise.</strong> Two ideal sources stand in for real bias and drive circuitry. The transistors use generic models. Thermal tracking and protection remain open design work.</p>
+<p><a href="book.html#chapter-6">Inspect the reference circuit →</a></p>
+<p><a href="#thd">How will we measure THD?</a></p></aside></div>
+<section id="tests"><div class="label">Laboratory notebook</div><h2>After the DC check</h2>
+<details id="baseline"><summary>WF-02 · Repeat the original 1 kHz run</summary>
+<p>Run the unmodified v0.1 netlist with a 1 V peak sine wave, 8 Ω load and ±30 V supplies. Plot V(IN) and V(OUT). In the SPICE error log, find OUT_MAX, OUT_MIN and LOAD_P. The supplied measurements cover 12–20 ms, eight cycles. Save the log and plot and check both peaks for flattening.</p>
+<p>Divide the output peak-to-peak swing by the input swing of 2 V to estimate gain for a clean sine. LOAD_P is average load power at this input. A single run cannot establish maximum clean power.</p>
+<p><a href="wf-v01.cir" download>Download original v0.1 ↓</a></p></details>
+<details id="thd"><summary>WF-05 · Measure total harmonic distortion at 1 kHz</summary>
+<p>How much of the output is at multiples of the frequency we put in? Start with the same input as WF-02. The test copy adds <code>.four 1k V(OUT)</code>, disables waveform compression and limits the time step to 1 µs.</p>
+<p>Check that the final cycles are steady. Save the Fourier table and THD from the SPICE error log alongside LOAD_P. Halve the maximum step to 0.5 µs and compare. If the result shifts appreciably, investigate settling and numerical accuracy before quoting it.</p>
+<p>For a 1 W test, adjust the sine amplitude until LOAD_P is close to 1 W (2.828 V RMS for a clean sine into 8 Ω). Report the actual power. Keep any clipped run separately. This test measures harmonics, not THD plus noise.</p>
+<p><a href="wf-05-thd.cir" download>Download THD test ↓</a> · <a href="book.html#chapter-9">Distortion explained</a></p></details>
+<details id="record"><summary>Record a run and save a text copy</summary>
+<p>Keep the notes with the circuit, log and waveform. Nothing entered here is uploaded. Download before leaving this page.</p>
+<label for="notes">Test record</label><textarea id="notes" rows="10">W&amp;F 35 / model v0.1
+Date and experiment
+LTspice version and filename
+Input, load, rails and temperature
+Time interval, maximum step and options
+Readings with units
+Warnings or unexpected behaviour
+Files saved
+Next question</textarea>
+<button id="save">Download notes</button></details>
+</section>
+<section id="roadmap"><div class="label">Development roadmap</div><h2>From the model to the bench</h2>
+<table><thead><tr><th>Work</th><th>Evidence and next decision</th></tr></thead><tbody>
+<tr><th scope="row"><a href="book.html#chapter-1">Design brief</a></th><td>35 W is the current target. The earlier 40 W example explores headroom.</td></tr>
+<tr><th scope="row"><a href="experiment-02.html">Class AB output</a></th><td>Teaching model available. Compare bias settings around the zero crossing.</td></tr>
+<tr><th scope="row"><a href="https://astralcollege.org.uk/spice/lesson-10/">Voltage gain</a></th><td>Separate SPICE exercise. Check how much swing the driver requires.</td></tr>
+<tr><th scope="row"><a href="https://astralcollege.org.uk/spice/lesson-11/">Differential input</a></th><td>Separate SPICE exercise. Examine the input pair and feedback signal.</td></tr>
+<tr><th scope="row"><a href="#baseline">Integrated v0.1</a></th><td>First waveform reported. Reproduce and archive the measurements.</td></tr>
+<tr><th scope="row"><a href="book.html#chapter-10">Practical circuit</a></th><td>Proposed v0.2 work. Replace ideal bias and drive, select real devices and assess temperature and protection.</td></tr>
+<tr><th scope="row"><a href="circuits.html">KiCad and PCB</a></th><td>Three drawing studies. Verify symbols and connections against the eventual circuit before layout.</td></tr>
+<tr><th scope="row"><a href="book.html#chapter-14">Prototype</a></th><td>Pending electrical, thermal and layout review. Commission one channel first.</td></tr>
+<tr><th scope="row"><a href="book.html#chapter-13">Stereo assembly</a></th><td>Concept only. Review supply capacity, grounding and cooling with both channels loaded.</td></tr>
+</tbody></table></section>
+<section id="performance"><div class="label">Performance dossier · one channel</div><h2>What can we claim?</h2>
+<p>Choose a measurement to open the test or the relevant handbook section. A dash means no documented numerical result here. TBD means the acceptance criterion is still open.</p>
+<table><thead><tr><th>Measurement</th><th>Target</th><th>SPICE</th><th>Bench</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#next">DC offset</a></th><td>TBD</td><td>—</td><td>—</td></tr>
+<tr><th scope="row"><a href="#next">Standing current</a></th><td>TBD</td><td>—</td><td>—</td></tr>
+<tr><th scope="row"><a href="#baseline">Voltage gain</a></th><td>≈25 V/V</td><td>—</td><td>—</td></tr>
+<tr><th scope="row"><a href="book.html#chapter-7">Clean power into 8 Ω</a></th><td>35 W</td><td>—</td><td>—</td></tr>
+<tr><th scope="row"><a href="#thd">THD at 1 W, 1 kHz</a></th><td>TBD</td><td>—</td><td>—</td></tr>
+<tr><th scope="row"><a href="#thd">THD at 35 W, 1 kHz</a></th><td>TBD</td><td>—</td><td>—</td></tr>
+<tr><th scope="row"><a href="book.html#chapter-8">Frequency response</a></th><td>TBD</td><td>—</td><td>—</td></tr>
+<tr><th scope="row"><a href="book.html#chapter-8">Phase margin</a></th><td>TBD</td><td>—</td><td>—</td></tr>
+<tr><th scope="row"><a href="book.html#chapter-7">Damping factor</a></th><td>TBD</td><td>—</td><td>—</td></tr>
+<tr><th scope="row"><a href="book.html#chapter-10">Device dissipation</a></th><td>TBD</td><td>—</td><td>—</td></tr>
+</tbody></table>
+<p>For comparison, 35 W into 8 Ω requires 16.73 V RMS or 23.66 V peak for a sine wave. The feedback divider gives an ideal gain of 1 + 24 kΩ / 1 kΩ = 25. Both figures are calculations.</p></section>
+<div class="split"><section id="journal"><div class="label">Engineering journal</div><h2>What changed?</h2>
+<h3>20 December 2026</h3><p>Prepared DC and harmonic tests from the published netlist. The original simulation files are in the College SPICE course. The amplifier repository has no archived bench measurements or numerical SPICE logs yet.</p>
+<p><strong>17 December</strong> · <a href="book.html#chapter-6">First integrated run</a>. A waveform was seen. Its shape alone cannot tell us how much distortion there is.</p>
+<p><strong>13 December</strong> · <a href="https://github.com/AstralRandD/Astral-HiFi-Amplifier/blob/main/development-diary/2026-12-13.md">Original diary entry</a>. The team proposed a complementary output stage and opened the first three KiCad studies.</p></section>
+<aside><div class="label">Design decisions</div><h2>Why one channel?</h2>
+<p>A mono module lets us test one circuit before duplicating it. The preferred 99 × 99 mm footprint leaves a question for layout review. Can we reach the test points and still provide enough cooling?</p>
+<p><strong>Next design question</strong> · When real drivers draw current from the voltage gain stage, how much output swing will we lose?</p>
+<p><a href="book.html#chapter-11">PCB considerations →</a></p></aside></div>
+<section id="files"><div class="label">Project files</div><h2>At the workbench</h2>
+<ul><li><strong>Reference v0.1</strong> · <a href="https://astralcollege.org.uk/spice/lesson-13/">Experiment 13</a> · <a href="https://astralcollege.org.uk/spice/lesson-13/astral-35w-integrated-v0-1.asc">LTspice schematic</a> · <a href="wf-v01.cir" download>Original text netlist</a></li>
+<li><strong>Simulation copies</strong> · <a href="wf-01-dc.cir" download>DC operating point</a> · <a href="wf-05-thd.cir" download>1 kHz Fourier test</a> · <a href="#record">Run notes</a></li>
+<li><strong>Reading</strong> · <a href="book.html">Complete handbook</a> · <a href="experiment-01.html">Experiment 01</a> · <a href="experiment-02.html">Experiment 02</a></li>
+<li><strong>Archives</strong> · <a href="https://github.com/AstralRandD/Astral-HiFi-Amplifier">Amplifier repository</a> · <a href="https://github.com/AstralRandD/Astral-HiFi-Amplifier/tree/main/spice">SPICE records</a> · <a href="https://github.com/AstralRandD/Astral-HiFi-Amplifier/tree/main/bench-tests">Bench records</a>. These last two folders currently contain placeholders.</li></ul>
+</section>
+<section id="history"><div class="label">Revision history</div><h2>Which version do I need?</h2>
+<p>Use <strong>SPICE v0.1</strong> for the integrated simulation. The KiCad numbers below belong to a separate series of drawing studies. Each ZIP includes a legacy schematic, symbol library and library table. Pin assignments remain unverified.</p>
+<ul><li><a href="Astral_Amplifier_V03.zip">KiCad V03 ↓</a> · Stage outlines, annotations and test points.</li>
+<li><a href="Astral_Amplifier_V02.zip">KiCad V02 ↓</a> · Revised layout and test points.</li>
+<li><a href="Astral_Amplifier_V01.zip">KiCad V01 ↓</a> · Original wired A3 study.</li></ul>
+<p><a href="circuits.html">Opening the drawings</a> · <a href="https://github.com/AstralRandD/Astral-HiFi-Amplifier/commits/main/">Full Git history</a></p></section>
+</main><footer><a href="#next">Back to the next experiment ↑</a> · <a href="index.html">Amplifier home</a> · <a href="https://astralcollege.org.uk/">Astral College</a></footer>
+<script>
+function revealTest(){
+ const item=document.getElementById(location.hash.slice(1));
+ if(item && item.tagName==='DETAILS'){item.open=true;item.scrollIntoView()}
+}
+addEventListener('hashchange',revealTest);
+revealTest();
+document.getElementById('save').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([document.getElementById('notes').value],{type:'text/plain;charset=utf-8'}));
+ link.download='WF35-run-notes.txt';
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+};
+</script></body></html>
