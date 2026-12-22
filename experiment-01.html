@@ -1,1 +1,220 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experiment 01 — Complementary emitter follower</title><style>body{margin:0;background:#f5efdf;color:#26364b;font:18px/1.5 Georgia,serif}header{background:#26364b;color:white;padding:24px;border-bottom:5px solid #873c43}main{max-width:1000px;margin:auto;padding:20px}section{background:#fffaf0;border:1px solid #c8bca6;padding:18px;margin:16px 0}label{display:block;margin:12px 0}input{width:65%;vertical-align:middle}canvas{width:100%;height:auto;background:#142333}svg{width:100%;max-width:480px;height:auto}button{padding:9px}a{color:#873c43}output{font-weight:bold}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}</style><style>.wf-route{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:16px 0;padding:12px;background:#f0ecdf;border-left:4px solid #1c685f;color:#24374b;font:600 14px/1.45 system-ui,sans-serif}.wf-route a,.wf-map a.wf-go{display:inline-block;background:#1b635c;color:#fff!important;border:1px solid #1b635c;border-radius:5px;padding:8px 12px;text-decoration:none}.wf-route a:first-child{background:#fffcf3;color:#244838!important}.wf-route a:hover,.wf-map a.wf-go:hover{text-decoration:underline}.wf-route a:focus-visible,.wf-map a:focus-visible{outline:3px solid #c47f24;outline-offset:2px}@media print{.wf-route{display:none!important}}</style><link rel="stylesheet" href="site-nav.css"><header>Astral College · Amplifier laboratory<h1>Experiment 01 — Complementary emitter follower</h1></header><nav class="astral-course-nav" aria-label="Astral College amplifier course navigation"><div class="astral-breadcrumb"><a href="https://astralrandd.github.io/Astral-College-of-Electronics/">Astral College</a><span aria-hidden="true">›</span><a href="index.html">Transistor Amplifiers</a><span aria-hidden="true">›</span><strong>Experiment 01 — Class B</strong></div><div class="astral-links"><a href="index.html#course-roadmap">Course roadmap</a><a href="https://astralrandd.github.io/Astral-College-of-Electronics/">College Home</a><a href="https://astralrandd.github.io/Astral-College-of-Electronics/teaching/">Laboratories</a><a href="index.html">Amplifier Home</a><a href="book.html">Complete Book</a><a href="book.html#chapter-1">Chapter 1</a><a href="book.html#chapter-2">Chapter 2</a><a href="experiment-01.html" aria-current="page">Experiment 01</a><a href="experiment-02.html">Experiment 02</a><a href="experiment-03.html">Experiment 03</a><a href="circuits.html">Circuit Diagrams</a></div></nav><main><div class="wf-route"><a href="index.html#stage-2">Roadmap · stage 2</a>Return to <a href="book.html#chapter-2">Chapter 2</a></div><p>Investigate an unbiased Class B output stage before adding Class AB bias. Two complementary transistors drive an ideal resistive load from ±30 V rails.</p><div class="grid"><section><h2>Signal controls</h2><label>Input peak <input id="amp" type="range" min="0" max="30" step=".1" value="5"> <output id="av"></output></label><label>Frequency <input id="freq" type="range" min="100" max="2000" step="100" value="1000"> <output id="fv"></output></label><label>Load <select id="load"><option>8</option><option>16</option><option>4</option></select> Ω</label><label>Time position <input id="phase" type="range" min="0" max="360" value="45"> <output id="pv"></output></label><button id="play">Animate conduction</button><button id="reset">Reset</button><p id="state" aria-live="polite"></p></section><section><h2>Output stage</h2><svg viewBox="0 0 420 280" role="img" aria-label="Simplified complementary emitter follower circuit"><g stroke="#26364b" stroke-width="2" fill="none"><path d="M220 22V65L190 85 M190 75V115 M190 105L220 125V155 M220 155V185L190 205 M190 195V235 M190 225L220 245V263 M45 155H150V95H190 M150 155V215H190 M220 155H340V175 M340 175l-8 7 16 8 -16 8 16 8 -16 8 8 7V240 M325 240H355 M330 246H350 M335 252H345"/><path d="M208 116l12 9 -3 -14 M203 197l-13 8 5 -14"/></g><circle id="np" cx="220" cy="95" r="28" fill="none" stroke-width="5"/><circle id="pn" cx="220" cy="215" r="28" fill="none" stroke-width="5"/><g font-size="15" fill="#26364b"><text x="230" y="22">+30 V</text><text x="230" y="273">−30 V</text><text x="255" y="95">NPN</text><text x="255" y="215">PNP</text><text x="10" y="145">Input</text><text x="270" y="145">Output</text><text x="355" y="205">R</text></g></svg><p>Green indicates the conducting transistor. Both are off around zero.</p></section></div><section><h2>Oscilloscope</h2><p><span style="color:#17669b">Blue: input</span> · <span style="color:#a14b20">Orange: output</span> · white cursor: instantaneous sample</p><canvas id="scope" width="900" height="340"></canvas><p id="scale"></p></section><section><h2>Measurements</h2><div id="measure"></div></section><section><h2>Try these investigations</h2><ol><li>Set input to 0.5 V peak. Why is there no output?</li><li>Increase to 2 V, then 5 V. Find the flat region near zero crossings.</li><li>Move the time cursor through 0°, 90°, 180° and 270°. Which transistor conducts?</li><li>Set 26 V peak into 8 Ω. Compare the measured power with the 40 W design target.</li><li>Compare 8 Ω and 4 Ω. What happens to peak current and transistor dissipation?</li></ol><p><strong>Model limits:</strong> fixed 0.7 V base-emitter threshold, ideal drive and rails, no base current, no thermal effects, no transistor saturation model beyond a simplified 1 V rail margin. This is a teaching model, not SPICE or a safe construction circuit. 4 Ω is exploratory only. Frequency changes the time scale, not the idealised response.</p><p><a href="experiment-02.html">Next · Experiment 02 — Adjust Class AB bias →</a></p></section><div class="wf-route"><a href="index.html#stage-2">Roadmap · stage 2</a>Return to <a href="book.html#chapter-2">Chapter 2</a></div></main><script>const $=id=>document.getElementById(id),c=$('scope'),g=c.getContext('2d');let timer;function draw(){let A=+$('amp').value,f=+$('freq').value,R=+$('load').value,ph=+$('phase').value;const vin=t=>A*Math.sin(t),vo=t=>Math.sign(vin(t))*Math.min(29,Math.max(0,Math.abs(vin(t))-.7));$('av').value=A.toFixed(1)+' V';$('fv').value=f+' Hz';$('pv').value=ph+'°';let v=vo(ph*Math.PI/180),i=v/R;$('np').setAttribute('stroke',v>0?'#27965b':'transparent');$('pn').setAttribute('stroke',v<0?'#27965b':'transparent');$('state').textContent=(v>0?'NPN conducting':v<0?'PNP conducting':'Both off')+' · output '+v.toFixed(2)+' V · current '+i.toFixed(3)+' A';let sum=0,dp=0,dm=0,pk=0;for(let k=0;k<4096;k++){let u=vo(k*2*Math.PI/4096),j=u/R;sum+=u*u;pk=Math.max(pk,Math.abs(j));if(j>0)dp+=(30-u)*j;else dm+=(30+u)*(-j)}let rms=Math.sqrt(sum/4096);$('measure').innerHTML='Output RMS: <b>'+rms.toFixed(2)+' V</b><br>Load power: <b>'+(rms*rms/R).toFixed(2)+' W</b><br>Peak load current: <b>'+pk.toFixed(2)+' A</b><br>Average NPN / PNP dissipation: <b>'+(dp/4096).toFixed(2)+' / '+(dm/4096).toFixed(2)+' W</b>';let W=c.width,H=c.height,S=Math.max(1,A)*1.15;g.fillStyle='#142333';g.fillRect(0,0,W,H);g.strokeStyle='#405565';g.lineWidth=1;for(let k=0;k<=8;k++){g.beginPath();g.moveTo(k*W/8,0);g.lineTo(k*W/8,H);g.stroke()}for(let k=0;k<=6;k++){g.beginPath();g.moveTo(0,k*H/6);g.lineTo(W,k*H/6);g.stroke()}for(const [fn,col] of [[vin,'#64c9ff'],[vo,'#ffad65']]){g.beginPath();g.strokeStyle=col;g.lineWidth=3;for(let x=0;x<W;x++){let y=H/2-fn(x/W*4*Math.PI)*H/(2*S);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}g.strokeStyle='white';g.beginPath();g.moveTo(ph/720*W,0);g.lineTo(ph/720*W,H);g.stroke();$('scale').textContent='Two periods: '+(2000/f).toFixed(2)+' ms total · vertical range ±'+S.toFixed(2)+' V';}for(const id of ['amp','freq','load','phase'])$(id).oninput=draw;$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='Animate conduction'}else{timer=setInterval(()=>{$('phase').value=(+$('phase').value+3)%360;draw()},50);$('play').textContent='Pause'}};$('reset').onclick=()=>{if(timer){clearInterval(timer);timer=null}$('play').textContent='Animate conduction';$('amp').value=5;$('freq').value=1000;$('load').value=8;$('phase').value=45;draw()};draw();</script></html>
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experiment 01 · Complementary emitter follower | W&amp;F 35</title>
+<link rel="stylesheet" href="site-nav.css"><style>
+*{box-sizing:border-box}body{margin:0;background:#f5efdf;color:#24364a;font:16px/1.52 system-ui,sans-serif}header{background:#23364b;color:#fff8e6;border-bottom:5px solid #873c43}header div,main{width:min(1160px,95%);margin:auto}header div{padding:18px 0}main{padding:16px 0 48px}h1,h2,h3,p{margin:0}h1,h2,h3{font:normal clamp(29px,3.6vw,47px)/1.14 Georgia,serif}h1{margin-top:5px}h2{font-size:27px}h3{font-size:21px}.tag,small{font:700 12px/1.5 system-ui;letter-spacing:.1em;text-transform:uppercase;color:#87412f}header .tag{color:#ffdc94}a{color:#803a40;text-underline-offset:3px}.row,.route{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.grow{margin-right:auto}.route{font-size:14px;font-weight:650;gap:17px}.intro{margin:14px 0;padding:11px 16px;background:#fff9ec;border-left:4px solid #b8803d}.intro b{color:#85353e}details{padding:12px 0}summary{cursor:pointer;font-weight:700;color:#155a54}details p,li{margin:8px 0}.panel,.bench{border:1px solid #cfc5b1;background:#fffaf0;border-radius:11px;overflow:hidden;margin:14px 0;box-shadow:0 3px #e5ddcb}.panel{padding:17px}.panel h2{margin-bottom:10px}.bench{display:grid;grid-template-columns:1.53fr 1fr}.bench>div{min-width:0;padding:16px}.glass{background:#112a34;color:#ecf2e7}.glass .tag{color:#a7d6ce}button,select,input,textarea{font:inherit;color:inherit}button,select{cursor:pointer;background:#fffdf7;border:1px solid #a7afa7;border-radius:6px;font-size:14px;font-weight:600;padding:8px 11px}button:hover,select:hover{border-color:#166b62;background:#e6f3ee}.go,[aria-pressed=true]{background:#16665d;color:white;border-color:#16665d}.go:hover,[aria-pressed=true]:hover{background:#124c49}.glass button{background:#213f49;border-color:#5d7e82;color:#eaf5f3}.glass button[aria-pressed=true]{background:#ffda94;color:#192f39}button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #d58b33;outline-offset:3px}.controls{display:grid;grid-template-columns:1.25fr 1fr .55fr 1.3fr;gap:18px;margin:14px 0 0}.controls label{font-size:14px;font-weight:650;display:block}.controls input,.controls select{width:100%;margin:7px 0 0;accent-color:#17675f}.controls input{height:24px}output{float:right;color:#8a4033;font-variant-numeric:tabular-nums}svg{display:block;width:100%;height:auto}#circuit{max-height:305px;margin:auto}.plot{touch-action:pan-y;cursor:crosshair}.legend{font-size:14px;margin:10px 0}.hint{font-size:14px;color:#506172;margin:8px 0}.glass .hint{color:#b7d6d3}.read{font:600 15px/1.6 monospace;color:#ffde9b;margin:8px 0}.badge{background:#e2eee6;border-radius:6px;padding:7px 10px;font-weight:700;color:#145247}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.stats div{background:#e8eee9;padding:12px;border-radius:7px;font-size:14px}.stats b{display:block;color:#144b49;font:normal 25px Georgia;margin:5px 0}.note{background:#f6ecd6;border-left:4px solid #be8445;padding:11px 14px;margin:12px 0}.split{display:grid;grid-template-columns:1fr 1fr;gap:19px}.split>div{min-width:0}.bar{background:#e1e5da;height:12px;border-radius:4px;overflow:hidden}.bar span{background:#247a70;height:100%;display:block}.harm{display:grid;grid-template-columns:36px 1fr 95px;gap:9px;align-items:center;font-size:14px;margin:6px 0;font-variant-numeric:tabular-nums}.harm output{text-align:right}.guide{padding:14px 0;border-top:1px solid #dcd2bc}.guide p{margin:8px 0}.guide button{margin:3px}.answer{color:#854125;font-weight:600}.answer.ok{color:#136157}textarea{width:100%;padding:10px;min-height:90px;border:1px solid #98a7a3;border-radius:6px}.flow{stroke-dasharray:6 13;animation:travel .8s linear infinite}@keyframes travel{to{stroke-dashoffset:-38}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}@media(max-width:800px){.bench,.split{grid-template-columns:1fr}.controls,.stats{grid-template-columns:1fr 1fr;gap:10px}.bench>div,.panel{padding:12px}.stats b{font-size:21px}.controls label{font-size:13px}.stats div{padding:9px}.glass button{font-size:13px;padding:7px}}@media print{button,.route,.astral-course-nav{display:none!important}.glass,.stats{print-color-adjust:exact}.panel,.bench{box-shadow:none;break-inside:avoid}}
+</style></head><body><header><div><span class="tag">Astral College · W&amp;F 35 · Experiment 01</span><h1>Complementary emitter follower</h1></div></header>
+<nav class="astral-course-nav" aria-label="Astral College amplifier course navigation"><div class="astral-breadcrumb"><a href="https://astralrandd.github.io/Astral-College-of-Electronics/">Astral College</a><span aria-hidden="true">›</span><a href="index.html">Transistor Amplifiers</a><span aria-hidden="true">›</span><strong>Experiment 01 — Class B</strong></div><div class="astral-links"><a href="index.html#course-roadmap">Course roadmap</a><a href="https://astralrandd.github.io/Astral-College-of-Electronics/">College Home</a><a href="https://astralrandd.github.io/Astral-College-of-Electronics/teaching/">Laboratories</a><a href="index.html">Amplifier Home</a><a href="dashboard.html">W&amp;F 35 Dashboard</a><a href="book.html">Complete Book</a><a href="book.html#chapter-1">Chapter 1</a><a href="book.html#chapter-2">Chapter 2</a><a href="experiment-01.html" aria-current="page">Experiment 01</a><a href="experiment-02.html">Experiment 02</a><a href="experiment-03.html">Experiment 03</a><a href="circuits.html">Circuit Diagrams</a></div></nav>
+<main><div class="route"><a href="index.html#stage-2">Roadmap · stage 2</a><a href="book.html#chapter-2">Chapter 2</a><a href="#investigate">Your turn ↓</a><a href="#spice">LTspice ↓</a></div>
+<p class="intro"><b>Second-generation experiment · Version 2.</b> The original experiment let you change the input and watch the output. In later College laboratories we began asking students to predict a result before testing it. We’ve brought that approach back to Experiment 01. Here you can decide which transistor should conduct, follow the current through the circuit and check your reasoning against the waveform, all at the same instant.</p>
+<details open><summary>Why am I doing this?</summary><p>A loudspeaker needs current. An emitter follower lets a small base drive control a much larger load current drawn from the supply rails. The emitter voltage follows the base voltage closely, so the attraction is current gain. The preceding stages provide the voltage gain.</p><p>Here the two bases share one input and the emitters share one output. Each transistor takes a turn. <b>What happens while one hands over to the other?</b> Try 0.5 V, then 2 V. Watch the orange trace near zero. This is the problem that Experiment 02 tackles with Class AB bias.</p></details>
+<section class="panel"><div class="row"><span class="tag grow">Signal generator · ±30 V rails</span><button id="play" class="go">▶ Animate conduction</button><button id="reset">Reset</button></div>
+<div class="controls">
+<label>Input peak <output id="av"></output><input id="amp" type="range" min="0" max="30" step=".001" value="5"></label>
+<label>Frequency <output id="fv"></output><input id="freq" type="range" min="100" max="2000" step="100" value="1000"></label>
+<label>Load<select id="load"><option value="8">8 Ω</option><option value="16">16 Ω</option><option value="4">4 Ω</option></select></label>
+<label>Cycle position <output id="pv"></output><input id="phase" type="range" min="0" max="720" step=".1" value="45"></label></div>
+<div class="row" id="presets"><b>Try</b><button data-v=".5">0.5 V</button><button data-v="2">2 V</button><button data-v="5">5 V</button><button data-v="26">26 V</button><button id="target">35 W into 8 Ω</button><button data-v="30">Rail limit</button></div></section>
+<section class="bench" id="bench"><div class="glass">
+<div class="row"><span class="tag grow">Oscilloscope</span><button data-zoom="0" aria-pressed="true">Two cycles</button><button data-zoom="1" aria-pressed="false">One cycle</button><button data-zoom="2" aria-pressed="false">Zoom crossing</button></div>
+<div class="legend"><span style="color:#70d5ff">● Input</span> &nbsp; <span style="color:#ffae62">● Output</span> &nbsp; ▧ Shading = both off</div>
+<svg id="scope" viewBox="0 0 660 302" class="plot" role="img" aria-label="Input and output voltages against phase"></svg>
+<div class="read" id="sample"></div><div class="hint" id="scale"></div>
+<div class="row"><span class="tag">Jump to</span><button data-ph="0">0°</button><button data-ph="90">90°</button><button data-ph="180">180°</button><button data-ph="270">270°</button></div>
+<p class="hint">Select a point on either graph or use Cycle position. The transfer graph snaps to the nearest reachable voltage. Animation is slowed for inspection.</p>
+</div><div><div class="row"><h3 class="grow">Output stage</h3><span id="state" class="badge"></span></div>
+<svg id="circuit" viewBox="0 0 424 312" role="img" aria-label="NPN from the positive rail and PNP to the negative rail, with common bases and joined emitters driving a grounded resistor">
+<g fill="none" stroke="#24364a" stroke-width="2.7" stroke-linejoin="round">
+<circle cx="202" cy="86" r="44" id="np"/><circle cx="202" cy="226" r="44" id="pn"/>
+<path d="M220 18V48L184 74M184 98L220 124V188L184 214M184 238L220 264V294M20 156H116V86H184M116 156V226H184M220 156H347V180M347 180l-10 6 20 10 -20 10 20 10 -20 10 10 6V258M327 258H367M334 265H360M341 272H353"/>
+<path stroke-width="5" d="M184 60V112M184 200V252"/>
+<path stroke-width="4" d="M205 18H235M205 294H235"/>
+</g><g fill="#24364a"><circle cx="116" cy="156" r="4"/><circle cx="220" cy="156" r="4"/><circle cx="20" cy="156" r="4"/>
+<path d="M216 121L199 117L207 106Z M188 211L197 196L205 207Z"/></g>
+<g fill="none" stroke="#00845c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path class="flow" id="up" d="M220 18V48L184 74V98L220 124V156H347V180l-10 6 20 10 -20 10 20 10 -20 10 10 6V258"/>
+<path class="flow" id="down" d="M347 258V232l-10 -6 20 -10 -20 -10 20 -10 -20 -10 10 -6V156H220V188L184 214V238L220 264V294"/></g>
+<g font-size="16" font-family="system-ui" fill="#24364a"><text x="247" y="24">+30 V</text><text x="247" y="300">−30 V</text><text x="259" y="81">Q1 · NPN</text><text x="259" y="233">Q2 · PNP</text><text x="12" y="143">Input</text><text x="260" y="145">Output</text><text x="368" y="211" id="rl">8 Ω</text><text x="367" y="266">0 V</text><text x="140" y="80">B</text><text x="140" y="220">B</text><text x="194" y="140">E</text><text x="194" y="184">E</text><text x="192" y="44">C</text><text x="192" y="279">C</text></g></svg>
+<p id="pathInfo"></p><p class="hint">Green dashes show conventional current. B, C and E mark base, collector and emitter. The arrows on the emitters identify the two transistor types.</p></div></section>
+<section class="panel"><h2>What happens at the handover?</h2><div class="split"><div>
+<svg class="plot" id="transfer" viewBox="0 0 540 310" role="img" aria-label="Output versus input showing a flat central region"></svg>
+<div class="row"><button id="near" aria-pressed="false">Near zero</button><button id="wide" aria-pressed="true">Full range</button></div></div>
+<div><p>Read the horizontal axis as the voltage applied to both bases. The vertical axis is the voltage across the load. The dot tracks the same instant as the white cursor above.</p>
+<p class="note" id="math"></p><p id="times"></p><p class="hint">The fixed threshold model leaves a 1.4 V wide dead band between −0.7 V and +0.7 V. The dashed diagonal shows the ideal follower. A real transistor turns on gradually.</p></div></div></section>
+<section class="panel"><div class="row"><h2 class="grow">Measurements</h2><button id="capture">Record this setting</button></div>
+<div class="stats" id="stats"></div><p id="design"></p><details><summary>What do these readings mean?</summary>
+<ul><li><b>RMS voltage</b> gives the DC voltage that would produce the same heating in this resistor. The waveform is distorted, so we average its squared samples and take the square root.</li>
+<li><b>Load power</b> is Vᵣₘₛ² / R, including harmonics. <b>Peak current</b> is the greatest magnitude of output voltage divided by R. These are different ways of describing the demands on the output stage.</li>
+<li><b>Transistor heat</b> is the cycle average of voltage across the conducting transistor times its current. The voltage left across it is 30 − |Vout|. It can dissipate more heat at a moderate drive level than at maximum output.</li>
+<li><b>Supply power</b> is the average power taken from both rails. Efficiency is the fraction reaching the load. The rest becomes heat in Q1 and Q2. This model ignores the driver’s consumption.</li></ul></details>
+<div class="split"><div><h3>Harmonics of the output</h3><div id="bars"></div><p class="hint">Peak volts. Bars for H2–H9 share a scale set by the largest of those harmonics. The fundamental H1 is shown separately.</p></div>
+<div><p class="note" id="thd"></p><p>Imagine subtracting a clean sine wave at the fundamental frequency from the output. The remaining shape repeats, so it contains harmonics. Here the two half cycles are mirror opposites, cancelling the even harmonics.</p>
+<details><summary>How is THD calculated?</summary><p>For each harmonic we project 8,192 evenly spaced samples of one period onto sine and cosine waves. We take the square root of the sum of squared amplitudes H2 through H9, divide by H1 and multiply by 100. Higher terms are omitted. With no fundamental, THD is undefined.</p><p>Try 2 V and 5 V. The dead band stays the same width in volts but occupies less of the larger signal. At 30 V, rail limiting adds distortion too.</p></details></div></div></section>
+<section class="panel" id="investigate"><h2>Your turn · predict, test, explain</h2><p>Choose a prediction first. Each test sets up the bench for you. Come back here to revise your answer.</p><div id="questions"></div></section>
+<section class="panel" id="spice"><h2>From the browser to LTspice</h2>
+<p>Use one input setting for two comparisons. The first netlist reproduces the fixed threshold. The second replaces it with complementary generic transistor models. Both use an ideal voltage source and resistive load.</p>
+<div class="row" style="margin:12px 0"><button data-net="0">Threshold model ↓ .cir</button><button data-net="1">Transistor pair ↓ .cir</button><span id="netsetting"></span></div>
+<ol><li>Start at 2 V peak, 1 kHz and 8 Ω. Open the downloaded text netlist in LTspice and run the transient analysis.</li><li>Plot V(in) and V(out). Zoom in on a zero crossing. Compare the shape and width of the notch, then check output RMS and the Fourier results in the SPICE error log. Compare through H9.</li><li>Repeat with the transistor pair. Why are the corners rounded? How might the load current affect the base–emitter voltage? With real devices the base current, gain, temperature and drive impedance matter too.</li></ol>
+<details><summary>Where does this fit in the W&amp;F 35?</summary><p>The finished amplifier aims for 35 W into 8 Ω. For an undistorted sine that is 16.73 V RMS, 23.66 V peak and 2.96 A peak. The Class B model can deliver the required total power while still distorting the waveform. The next experiment introduces a small bias between the bases to improve the handover.</p><p>The downloadable transistor pair is illustrative. It does not select output devices or establish safe operating area, heatsink size or stability.</p></details>
+<p class="hint"><b>Simulation only.</b> The browser assumes ideal ±30 V supplies and base drive, zero base current, a fixed 0.7 V threshold and a 1 V rail margin. There is no thermal, current-limit or frequency-response model. Changing frequency alters time and harmonic frequencies. The 4 Ω option is exploratory. Do not use the illustration as construction instructions.</p></section>
+<section class="panel"><h2>Bench notebook</h2><p>Record a setting, change the load and record another. Save the results before leaving this page.</p><div id="records" class="hint" role="status"></div><label for="notes">What changed and why?</label><textarea id="notes"></textarea><div class="row"><button id="save">Save results and notes ↓ .txt</button><a href="experiment-02.html">Next · Experiment 02 — Adjust Class AB bias →</a></div></section>
+<div class="route"><a href="index.html#stage-2">Roadmap · stage 2</a><a href="book.html#chapter-2">Return to Chapter 2</a><a href="#bench">Back to the bench ↑</a></div></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),pi=Math.PI,rad=pi/180,N=8192,range=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const val=id=>Number($(id).value),fix=(x,d=2)=>(Math.abs(x)<.5*10**-d?0:x).toFixed(d)
+const transfer=x=>Math.sign(x)*Math.max(0,Math.min(29,Math.abs(x)-.7))
+const input=(a,p)=>a*Math.sin(p*rad)
+const wave=(a,p)=>transfer(input(a,p))
+
+let zoom=0,closeUp=false,timer=null,cached='',measures,cycle=45,windowStart=0,windowEnd=720
+const samples=Float64Array.from({length:N},(_,i)=>Math.sin(2*pi*i/N))
+function measure(a,r){
+ const sn=new Float64Array(10),cs=new Float64Array(10)
+ let sq=0,qp=0,qm=0,dc=0
+ for(let k=0;k<N;k++){
+  const v=transfer(a*samples[k]),j=Math.abs(v)/r
+  sq+=v*v;dc+=30*j
+  if(v>0)qp+=(30-v)*j
+  else qm+=(30+v)*j
+  for(let h=1;h<=9;h++){
+   sn[h]+=v*samples[(k*h)%N]
+   cs[h]+=v*samples[(k*h+N/4)%N]
+  }
+ }
+ const H=Array.from(sn,(x,i)=>2*Math.hypot(x,cs[i])/N)
+ const rms=Math.sqrt(sq/N),power=sq/N/r
+ return {rms,power,peak:transfer(a)/r,qp:qp/N,qm:qm/N,dc:dc/N,eff:dc?power*N/dc*100:null,H,thd:H[1]?100*Math.hypot(...H.slice(2))/H[1]:null}
+}
+function target(){
+ let lo=0,hi=30
+ for(let k=0;k<19;k++){const m=(lo+hi)/2;if(measure(m,8).power>35)hi=m;else lo=m}
+ return Number(fix(hi,3))
+}
+const text=(x,y,s,c='#cde4e5',size=14,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'" font-family="system-ui" fill="'+c+'">'+s+'</text>'
+const path=(d,c,w=1,attrs='')=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" '+attrs+'/>'
+const dot=(x,y,c)=>'<circle cx="'+x+'" cy="'+y+'" r="5" stroke="#132f39" stroke-width="1.4" fill="'+c+'"/>'
+function crossing(a){return a<=.7?90:Math.asin(.7/a)/rad}
+function scope(a,f){
+ const gap=crossing(a),span=Math.min(90,gap*2.65)
+ windowStart=zoom===2?180-span:0;windowEnd=[720,360,180+span][zoom]
+ const width=windowEnd-windowStart,S=zoom===2?Math.max(1,a*Math.sin(span*rad))*1.12:Math.max(1,a)*1.12
+ const X=t=>62+578*(t-windowStart)/width,Y=v=>139-113*v/S
+ let s='<defs><clipPath id="screenClip"><rect x="62" y="26" width="578" height="226"/></clipPath></defs><g clip-path="url(#screenClip)">'
+ for(let k=0;k<=720;k+=180)s+='<rect x="'+X(k-gap)+'" y="26" width="'+(X(k+gap)-X(k-gap))+'" height="226" fill="#bc8050" opacity=".29"/>'
+ s+=range(9,i=>path('M'+X(windowStart+width*i/8)+' 26V252','#3a565e'))+range(7,i=>path('M62 '+(26+i*226/6)+'H640',i===3?'#8da5a8':'#3a565e'))
+ for(const [fn,color] of [[input,'#70d5ff'],[wave,'#ffae62']])s+=path(range(1201,i=>{const t=windowStart+width*i/1200;return (i?'L':'M')+fix(X(t))+' '+fix(Y(fn(a,t)))}),color,3)
+ s+='</g>'+range(5,i=>{const t=windowStart+width*i/4;return text(X(t),277,fix(t,zoom===2?1:0)+'°')})+
+ text(52,31,'+'+fix(S,1),'#cde4e5',14,'end')+text(52,144,'0','#cde4e5',14,'end')+text(52,252,'−'+fix(S,1),'#cde4e5',14,'end')+text(62,16,'V','#cde4e5',14,'start')+'<g id="cursor"></g>'
+ $('scope').innerHTML=s
+ $('scale').textContent=['Two periods','One period','Zero crossing at 180°'][zoom]+' · '+fix(width*1000/(360*f),3)+' ms across · ±'+fix(S)+' V'
+ return ph=>ph<windowStart||ph>windowEnd?'':path('M'+X(ph)+' 26V252','white',1.5)+dot(X(ph),Y(input(a,ph)),'#70d5ff')+dot(X(ph),Y(wave(a,ph)),'#ffae62')
+}
+function graph(a){
+ const S=closeUp?2:30,X=v=>281+221*v/S,Y=v=>140-112*v/S
+ const tone='#253e4e'
+ $('transfer').innerHTML='<rect x="60" y="28" width="442" height="224" fill="#e3eee8"/><rect x="'+X(-.7)+'" y="28" width="'+(X(.7)-X(-.7))+'" height="224" fill="#f3d5a8"/>'+
+ path('M60 140H502M281 28V252',tone)+path('M60 252L502 28','#687a80',2,'stroke-dasharray="6 6"')+
+ path([-S,-29.7,-.7,.7,29.7,S].filter(v=>Math.abs(v)<=S).map((v,i)=>(i?'L':'M')+X(v)+' '+Y(transfer(v))).join(''),'#a04413',4)+
+ text(60,18,'Output (V)',tone,15,'start')+text(281,304,'Input (V)',tone,15)+
+ (closeUp?[-2,-.7,0,.7,2]:[-30,-15,0,15,30]).map(v=>text(X(v),275,v,tone,15)).join('')+
+ [-S,0,S].map(v=>text(46,Y(v)+5,v,tone,15,'end')).join('')+'<g id="spot"></g>'
+ return v=>Math.abs(v)>S?text(500,18,'Outside view · choose Full range',tone,14,'end'):dot(X(v),Y(transfer(v)),'#0c966f')
+}
+let cursor,spot
+function render(){
+ const a=val('amp'),f=val('freq'),r=val('load'),ph=cycle,v=input(a,ph),u=transfer(v),i=u/r
+ const key=[a,f,r,zoom,closeUp].join('/')
+ if(key!==cached){
+ cached=key;measures=measure(a,r);cursor=scope(a,f);spot=graph(a)
+ const m=measures,ratio=x=>x===null?'—':fix(x,2)+'%'
+ $('stats').innerHTML=[['Output RMS',fix(m.rms)+' V'],['Load power',fix(m.power)+' W'],['Peak current',fix(m.peak,3)+' A'],['Efficiency',ratio(m.eff)],['Q1 mean heat',fix(m.qp)+' W'],['Q2 mean heat',fix(m.qm)+' W'],['Both rails',fix(m.dc)+' W'],['THD · H2–H9',ratio(m.thd)]].map(([label,t])=>'<div>'+label+'<b>'+t+'</b></div>').join('')
+ $('design').textContent=(r===8?'W&F 35 · '+fix(m.power/35*100,1)+'% of the 35 W target at 8 Ω. ':r+' Ω exploration. The design target applies at 8 Ω. ')+(a>29.7?'The output is also clipping at ±29 V.':a<=.7?'No load signal.':'The total includes distortion power.')
+ const high=Math.max(...m.H.slice(2),1e-15)
+ $('bars').innerHTML='<p>H1 · '+f+' Hz · '+fix(m.H[1],4)+' V peak</p>'+range(8,k=>{const h=k+2;return '<div class="harm"><span>H'+h+'</span><div class="bar" title="'+h*f+' Hz"><span style="width:'+100*m.H[h]/high+'%"></span></div><output>'+fix(m.H[h],5)+' V</output></div>'})
+ $('thd').textContent=m.thd===null?'No output fundamental. THD and efficiency are undefined.':'THD through H9 is '+ratio(m.thd)+'. H3 is at '+3*f+' Hz. Fundamental power is '+fix(m.H[1]**2/(2*r),3)+' W.'
+ const angle=crossing(a)
+ $('times').textContent=a<=.7?'Neither device conducts anywhere in the cycle.':('Q1 conducts from '+fix(angle,1)+'° to '+fix(180-angle,1)+'°. Q2 conducts from '+fix(180+angle,1)+'° to '+fix(360-angle,1)+'°. Both are off for '+fix(100*angle/90,1)+'% of the cycle, or '+fix(2*angle/360/f*1e6,1)+' µs per crossing.')
+ $('netsetting').textContent=fix(a,3)+' V peak · '+f+' Hz · '+r+' Ω'
+ $('av').value=fix(a,3)+' V';$('fv').value=f+' Hz';$('rl').textContent=r+' Ω'
+ document.querySelectorAll('[data-zoom]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.zoom===zoom))
+ $('near').setAttribute('aria-pressed',closeUp);$('wide').setAttribute('aria-pressed',!closeUp)
+ }
+ $('phase').max=zoom===0?720:360;$('phase').value=ph;$('pv').value=fix(ph,1)+'°'
+ $('cursor').innerHTML=cursor(ph);$('spot').innerHTML=spot(v)
+ $('sample').textContent='IN '+fix(v,3)+' V  ·  OUT '+fix(u,3)+' V  ·  I '+fix(i,3)+' A'
+ $('np').setAttribute('stroke',u>0?'#009060':'#bdc8c4');$('pn').setAttribute('stroke',u<0?'#009060':'#bdc8c4')
+ $('up').style.display=u>0?'':'none';$('down').style.display=u<0?'':'none'
+ $('state').textContent=u>0?'Q1 · NPN on':u<0?'Q2 · PNP on':'Both off'
+ $('pathInfo').textContent=u>0?'Q1 supplies current from +30 V through the load to 0 V. Q2 is off.':u<0?'Q2 sinks current from 0 V through the load to −30 V. Q1 is off.':'Both base–emitter voltages are below or at the threshold. The load holds the output at 0 V.'
+ $('math').textContent='At '+fix(ph,1)+'°, '+(Math.abs(v)>29.7?'the rail margin limits output to '+fix(u)+' V.':u===0?'|Vin| ≤ 0.70 V, so Vout = 0 V.':'Vout = '+fix(v,3)+(u>0?' − ':' + ')+'0.700 = '+fix(u,3)+' V.')+' Load current = '+fix(u,3)+' / '+r+' = '+fix(i,3)+' A.'
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Animate conduction'}
+function move(ph){stop();cycle=ph;if(zoom===2&&(ph<windowStart||ph>windowEnd))zoom=1;render()}
+function setBench(a,r=val('load'),ph=45,view=0){
+ stop();$('amp').value=a;$('load').value=r;cycle=ph;zoom=view;closeUp=view===2||a<=2;render()
+}
+$('reset').onclick=()=>{$('freq').value=1000;setBench(5,8)}
+$('target').onclick=()=>setBench(target(),8,90,1)
+$('phase').oninput=()=>move(val('phase'))
+for(const id of ['amp','freq','load'])$(id).oninput=()=>{stop();if(zoom===2)cycle=180;else if(id==='amp')closeUp=val('amp')<=2;render()}
+$('play').onclick=()=>{
+ if(timer)return stop()
+ $('play').textContent='Pause'
+ timer=setInterval(()=>{const min=zoom===2?windowStart:0,max=zoom===2?windowEnd:zoom===0?720:360;cycle+=((max-min)/(zoom===0?300:150));if(cycle>max||cycle<min)cycle=min;render()},40)
+}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>setBench(+b.dataset.v))
+document.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>move(+b.dataset.ph))
+document.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{stop();zoom=+b.dataset.zoom;if(zoom===2){cycle=180;closeUp=true}else if(cycle>360)cycle%=360;render()})
+$('near').onclick=()=>{closeUp=true;render()};$('wide').onclick=()=>{closeUp=false;render()}
+function inspect(id,width,left,right,fn){
+ const box=$(id)
+ function read(e){
+ const rect=box.getBoundingClientRect(),x=(e.clientX-rect.left)*width/rect.width
+ fn(Math.max(0,Math.min(1,(x-left)/(right-left))))
+ }
+ box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);read(e)}
+ box.onpointermove=e=>{if(box.hasPointerCapture(e.pointerId))read(e)}
+}
+inspect('scope',660,62,640,t=>move(windowStart+t*(windowEnd-windowStart)))
+inspect('transfer',540,60,502,t=>{
+ const a=val('amp'),v=(2*t-1)*(closeUp?2:30)
+ if(!a)return move(0)
+ const angle=Math.asin(Math.max(-1,Math.min(1,v/a)))/rad
+ move(180-angle)
+})
+const cases=[
+ ['Will a 0.5 V peak sine produce any output?',['Yes, a small sine','No, the output stays at zero'],1,'Even at its peak the input cannot cross the 0.7 V threshold. This is a deliberate simplification.',[.5,8,90,1]],
+ ['At 2 V peak, which device conducts at 180°?',['Q1','Q2','Neither'],2,'The input crosses zero here. Zoom in, then move the cursor left and right to find the two edges of the notch.',[2,8,180,2]],
+ ['Increase the peak from 2 V to 5 V. What happens to the fraction of a cycle spent in the dead band?',['It falls','It rises','It stays constant'],0,'The input passes through the same 1.4 V band in less time. Compare the two THD readings.',[5,8,180,2]],
+ ['At 270°, which way does conventional current flow?',['From +30 V into the load','From 0 V through the load towards −30 V'],1,'The input is at its negative peak. Q2 conducts. Follow the green path from the grounded end of the resistor.',[5,8,270,1]],
+ ['At 26 V peak into 8 Ω, will we exceed the 35 W target?',['Yes','No'],0,'Check the load power, then try the 35 W preset. Meeting a power target does not remove crossover distortion.',[26,8,90,1]],
+ ['At 5 V peak, change 8 Ω to 4 Ω. What happens to peak current and mean heat per device?',['Both halve','Both double','Only current doubles'],1,'The ideal voltage stays fixed. Halving R doubles current, load power and the heat in each transistor. Real output stages have limits.',[5,4,90,1]]]
+const results={},records=[]
+$('questions').innerHTML=cases.map(([q,choices],k)=>'<div class="guide"><b>'+(k+1)+'. '+q+'</b><p>'+choices.map((s,i)=>'<button data-q="'+k+'" data-choice="'+i+'">'+s+'</button>').join('')+'</p><div class="answer" role="status" id="answer'+k+'"></div><button data-test="'+k+'">Set up this test ↑</button></div>').join('')
+$('questions').onclick=e=>{
+ const d=e.target.dataset
+ if(d.test!==undefined){setBench(...cases[+d.test][4]);$('bench').scrollIntoView({block:'start'});return}
+ if(d.q===undefined)return
+ const k=+d.q,correct=+d.choice===cases[k][2],box=$('answer'+k)
+ box.textContent=(correct?'Correct. ':'Try again. ')+cases[k][3];box.classList.toggle('ok',correct)
+ results[k]=cases[k][1][+d.choice]+' — '+(correct?'correct':'review')
+}
+function record(){
+ const m=measures
+ return $('netsetting').textContent+' | '+fix(m.rms,3)+' V RMS | '+fix(m.power,3)+' W | '+fix(m.peak,3)+' A peak | Q1 / Q2 '+fix(m.qp,3)+' / '+fix(m.qm,3)+' W | THD through H9 '+(m.thd===null?'undefined':fix(m.thd,3)+'%')
+}
+$('capture').onclick=()=>{records.push(record());$('records').textContent=records.length+' recorded. Latest · '+record();$('capture').textContent='Record setting ('+records.length+')'}
+function save(name,s){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+$('save').onclick=()=>save('WF35-Experiment-01-results.txt',['W&F 35 · Experiment 01 · Version 2',...records,'Final setting',record(),...cases.map((q,k)=>q[0]+' '+(results[k]||'Not answered')),$('notes').value].join('\n'))
+function net(real){
+ const a=val('amp'),f=val('freq'),r=val('load')
+ return ['* Astral W&F 35 - Experiment 01 - '+(real?'generic BJT illustration':'fixed threshold comparison'),
+ 'Vin in 0 SINE(0 '+a+' '+f+')',
+ real?'Vp pos 0 30\nVm neg 0 -30\nQ1 pos in out upper\nQ2 neg in out lower\n.model upper NPN(Is=1e-12 Bf=100)\n.model lower PNP(Is=1e-12 Bf=100)':'Bstage out 0 V=limit(max(V(in)-0.7,0)+min(V(in)+0.7,0),-29,29)',
+ 'Rload out 0 '+r,'.options plotwinsize=0','.tran 0 '+10/f+' 0 '+(1/(f*8192)).toExponential(9),
+ '.meas tran Vrms RMS V(out) FROM '+8/f+' TO '+10/f,'.four '+f+' 9 2 V(out)','.end',''].join('\n')
+}
+document.querySelectorAll('[data-net]').forEach(b=>b.onclick=()=>save('WF35-01-'+(+b.dataset.net?'pair':'threshold')+'.cir',net(+b.dataset.net)))
+render()
+</script></body></html>
