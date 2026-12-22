@@ -1,0 +1,158 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02B · VBE multiplier and thermal stability | Astral College</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3e9;color:#183637;font:17px/1.5 system-ui}main,nav,header div{width:min(1150px,94%);margin:auto}header{background:#10363a;color:#fff9e8;border-bottom:5px solid #d6a74c;padding:16px 0}nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;margin-bottom:26px}a{color:#085d63;text-underline-offset:3px}header a{color:#ffdf95}h1,h2,h3{font: bold 1.65em/1.12 Georgia;margin:8px 0 14px}h1{font-size:clamp(32px,4.4vw,54px)}h3{font-size:1.3em}p{margin:8px 0 16px;max-width:82ch}small,.note{font-size:14px}b.tag{letter-spacing:.14em;font-size:13px;text-transform:uppercase;color:#ffd77e}
+section,article,aside{padding:clamp(13px,2vw,23px);border:1px solid #cfcebf;border-radius:12px;background:#fffef8;min-width:0}section,.grid{margin:16px 0}.grid,.steps,.meters{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}.bench{grid-template-columns:minmax(265px,1fr) minmax(0,2fr)}.steps{grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:15px}button,select{font:600 15px system-ui;border-radius:6px;border:1px solid #9db2ab;background:#f1f6f2;color:#10363a;padding:10px;cursor:pointer}button:hover{border-color:#bf7010}button[aria-pressed=true]{background:#126362;color:white}label{display:block;font-weight:600;font-size:15px;margin:14px 0}select,input[type=range]{display:block;width:100%;accent-color:#096963;margin:6px 0}input[type=checkbox]{accent-color:#126362;width:18px;height:18px;vertical-align:middle}output{float:right;color:#8a4300}summary{font-weight:bold;color:#125957;cursor:pointer}details{margin:12px 0}.task{border-left:5px solid #d6a74c;padding-left:14px}.meters{grid-template-columns:repeat(3,1fr);gap:5px;margin:10px 0}.meters div{background:#193d41;color:#f8d79c;padding:8px;border-radius:5px;font-size:13px}.meters strong{display:block;font: bold clamp(15px,2vw,23px) monospace;color:#f7ffef}
+svg{display:block;width:100%;height:auto}figure{margin:10px 0}.plot{background:#0d2b32;border-radius:7px}figcaption{font-size:14px;margin:7px 0}.green{color:#006650}.red{color:#9f421c}.eq{padding:12px;background:#f6ecd2;border-radius:6px}table{border-collapse:collapse;font-size:15px}td,th{text-align:right;padding:6px;border-bottom:1px solid #cdcdbc}td:first-child,th:first-child{text-align:left}#files{display:flex;flex-wrap:wrap;gap:10px}#files a{padding:8px;background:#e5efea;border-radius:5px;font-size:15px}footer{margin:25px 0} @media(max-width:800px){.grid{grid-template-columns:1fr}.steps,.meters{grid-template-columns:repeat(2,1fr)}nav{gap:9px}body{font-size:16px}}@media print{body{font-size:12px}.plot,.meters div,header{print-color-adjust:exact}article,figure{break-inside:avoid}nav{display:none}}
+</style>
+<header><nav><a href="https://astralcollege.org.uk/">Astral College</a><a href="https://astralcollege.org.uk/transistor/">Transistor Laboratory</a><a href="https://astralrandd.github.io/Astral-HiFi-Amplifier/">W&amp;F 35</a><a href="https://astralrandd.github.io/Astral-HiFi-Amplifier/experiment-02.html">← 02 · Class AB</a><a href="#spice">LTspice ↓</a></nav>
+<div><b class="tag">W&amp;F 35 &nbsp; / &nbsp; Experiment 02B</b><h1>The V<sub>BE</sub> multiplier &amp; thermal stability</h1>
+<p>How can an amplifier get hot when the music has stopped? The small voltage that smooths the handover between the two output transistors can also keep both conducting in silence. Where does that voltage come from, and what keeps it under control?</p></div></header>
+<main><section><h2>Why am I doing this?</h2><p>In Experiment 02 you could turn up the bias until the notch almost disappeared. Now you’ll design the circuit behind that knob. Aim for a smooth handover, measure what it costs at idle and find out whether your setting survives ten minutes of warming up.</p>
+<div class="steps" id="steps"></div><div class="task"><h3 id="title"></h3><p id="task"></p><details id="explain"><summary>What should I notice?</summary><p id="answer"></p></details></div><button id="prev">← Back</button> <button id="reset">Reset this test</button> <button id="next">Next test →</button></section>
+<div class="grid bench"><aside><h3>Bench controls</h3>
+<label>Bias source<select id="mode"><option value="B">Class B · no spread</option><option value="D">Series diodes</option><option value="M">VBE multiplier</option></select></label>
+<label>Output stage<select id="arms"><option value="1">Single pair</option><option value="2">Drivers + output pair</option></select></label>
+<label>Upper trim <output id="tr"></output><input id="trim" type="range" min="0" max="150"></label>
+<label>Input peak <output id="vol"></output><input id="amp" type="range" min="0" max="5" step=".1"></label>
+<label>Stage temperature <output id="temp"></output><input id="t" type="range" min="25" max="90"></label>
+<label><input type="checkbox" id="track"> Bias device follows stage</label>
+<label>Thermal resistance <output id="res"></output><input id="theta" type="range" min="1" max="15" step=".5"></label>
+<small>±30 V rails · 8 Ω load · 1 kHz sine. Thermal resistance applies to the warm-up graph only. All settings are simulated.</small></aside>
+<article><h3>Virtual oscilloscope</h3><button id="zoom">Zoom crossing</button> <button id="full">Full cycle</button>
+<figure><div id="scope"></div><figcaption><b class="green">Mint solid · output</b> &nbsp; <b class="red">Gold dashed · input</b> &nbsp; · time in µs</figcaption></figure>
+<div class="meters" id="meters" aria-live="polite"></div><small id="status"></small>
+<details><summary>How to read the meters</summary><p>Spread is the voltage between the two drive bases. Iq is the current through each output arm at silence. At idle the same current flows through both arms, so total idle power is about 60 V × Iq. Measure one 0.22 Ω resistor to infer Iq. These DC figures stay visible as you change the sine amplitude.</p><p>THD is the root sum of squares of harmonics 2–10 divided by the fundamental, as a percentage. A dash means the fundamental is too small to measure. A clean-looking trace can still contain measurable harmonics.</p></details></article></div>
+<div class="grid"><article><h3>1 · Where the spread comes from</h3><div id="source"></div><div class="eq" id="formula"></div><p id="calc"></p><small>The reference is fed by a current source. Ideal buffers copy its voltage to the two drive inputs, so the output stage cannot load the reference. In the multiplier, Q senses the drop across the lower resistor. More conduction through Q limits the rise in spread.</small></article>
+<article><h3>2 · Where the current goes</h3><div id="circuit"></div><p id="drop"></p><small>Functional diagram at silence. A positive signal increases upper-arm current and a negative signal increases lower-arm current. At idle the two currents cancel at the load. The ideal buffers move both drive voltages together with the input.</small></article></div>
+<div class="grid"><article><h3>Distortion against idle current</h3><div id="dist"></div><p id="distnote" class="note"></p><p>How important is crossover at low volume? Try 0.8 V peak, then 5 V. At the smaller amplitude the handover occupies a larger fraction of each swing.</p></article>
+<article><h3>Idle current against temperature</h3><div id="static"></div><p class="note"><b class="green">Mint · perfect tracking</b> &nbsp; <b class="red">Gold dashed · sensor at 25 °C</b>. White dot shows your setting. Both traces impose the stage temperature directly.</p><p>At a fixed current, a warm silicon junction typically needs less forward voltage. Holding the spread fixed lets the current rise. The multiplier can reduce the spread as it warms.</p></article></div>
+<section><h2>Ten minutes with the input shorted</h2><div class="grid"><div><div id="heat"></div><small>Time in seconds · both runs start at 25 °C regardless of the bench temperature. The checkbox selects the highlighted result.</small></div><div><div id="report"></div><p>Higher current produces more heat. Heat can increase the current again. That positive feedback can cause <b>thermal runaway</b>. Lower the thermal resistance and see whether cooling catches up.</p><small>One thermal mass of 24 J/K, ambient 25 °C, one-second steps. The coupled sensor lags by 18 s. The other stays at ambient. Runs stop at 100 °C or 500 mA to flag a model limit. These are arbitrary simulation cut-offs.</small></div></div></section>
+<section><h2>Design notebook · W&amp;F 35</h2>
+<p>The <a href="https://astralrandd.github.io/Astral-HiFi-Amplifier/wf-v01.cir">original concept circuit</a> puts each driver base 1.30 V either side of the signal. That assumes a 2.60 V spread. The drivers add two more junctions to the path. Simply transferring a two-junction bias network would leave a large crossover region.</p>
+<p class="eq">Suppose we want 50 mA at 25 °C. Each 0.22 Ω resistor drops 11 mV. Four junctions at an assumed 0.650 V each give a total spread of 2.600 + 0.022 = <b>2.622 V</b>. With 1 kΩ below the base, the upper resistor is approximately (2.622 / 0.650 − 1) × 1 kΩ = <b>3,034 Ω</b>.</p>
+<p>Select test 8 and try 34 Ω of trim. What idle power does that imply for a stereo pair of amplifiers?</p><details><summary>Check my arithmetic</summary><p>About 3 W per channel, or 6 W for two, before allowing for the rest of the circuitry. The target of 35 W into 8 Ω requires 23.66 V peak and 2.96 A peak at the load. Those are full-power figures. This bench examines the much smaller signals around crossover.</p></details>
+<p><b>Simulation only.</b> The 50 mA example is an exercise. The actual drivers and outputs operate at different currents and temperatures. Before choosing components, check device spread, available reference current, base current, trimmer failure, rail extremes, heatsinking, safe operating area and cold-to-hot measurements on a current-limited prototype.</p></section>
+<section id="spice"><h2>Take it into LTspice</h2><p>Download a text netlist, open the .cir file in LTspice and select Run. These are fixed experiments with their own settings. Moving the sliders leaves the files unchanged.</p><div id="files"></div>
+<ol><li>In 01 and 02, plot V(in) and V(out). Zoom around 10 ms. Read the Fourier results in the SPICE error log.</li><li>In 03 and 04 compare the four trim steps. Plot V(bu,bd) for the spread and V(up,out)/0.22 for upper emitter current. Read it at a zero crossing for an approximation to Iq, or replace the sine source with zero and run an operating point.</li><li>05 uses zero input. Inspect the operating-point measurements at each imposed temperature. All transistors share that temperature, with no self-heating or sensor lag.</li></ol>
+<h3>A result worth investigating</h3><p>With the generic single pair in 03 the lowest distortion of these four trials came at 60 Ω. The next increase made it worse. Can you reproduce that change?</p>
+<table><thead><tr><th>Trim</th><th>Spread</th><th>Iq</th><th>THD</th></tr></thead><tbody>
+<tr><td>0 Ω</td><td>1.303 V</td><td>36.3 mA</td><td>0.165%</td></tr><tr><td>30 Ω</td><td>1.323 V</td><td>48.1 mA</td><td>0.0673%</td></tr><tr><td>60 Ω</td><td>1.343 V</td><td>62.2 mA</td><td>0.00784%</td></tr><tr><td>90 Ω</td><td>1.362 V</td><td>78.9 mA</td><td>0.0223%</td></tr></tbody></table>
+<p class="note">Reference runs in ngspice with separate trim values, 2 V peak, 1 kHz, 25 °C, harmonics 2–9. LTspice execution remains unverified. Solver settings and harmonic count affect the last digits. The device models include finite gain and other effects omitted by the browser. Expect different numbers and possibly a different trend.</p>
+<details><summary>Model, assumptions and further reading</summary><p>For each arm the bench uses n effective junctions, each with VBE = 0.650 − 0.002(T − 25) + kT<sub>absolute</sub>/q × ln(I/0.050), in volts with I in amps. It solves both arms with the 8 Ω load and 0.22 Ω emitter resistors. Each diode is assigned 0.657 V at 25 °C. The multiplier uses 0.650 V at 25 °C and neglects base current. Both use −2 mV/°C per reference junction.</p><p>Matched halves, ideal drives and no global feedback, clipping, parasitics or separate driver currents. THD uses a sampled cycle with odd symmetry. The thermal calculation applies the full approximate idle power to one mass. Extreme values illustrate sensitivity only.</p><a href="https://www.onsemi.com/download/application-notes/pdf/and8196-d.pdf">onsemi AND8196 · thermal tracking</a> · <a href="https://www.jeanpierrepoulin.com/PDF/transistor.pdf#page=97">Transistor circuits · bias spreader</a></details></section>
+<footer><a href="https://astralrandd.github.io/Astral-HiFi-Amplifier/experiment-03.html">Next · Experiment 03 — Choosing real output transistors →</a></footer></main>
+<script>
+const R=.22,L=8,ref=.05,pi=Math.PI;
+function state(p,t=p.t,ts=p.track?t:25,trim=p.trim){
+ const n=p.n,vt=n*8.617333262e-5*(273.15+t),v0=n*(.65-.002*(t-25));
+ const m=2*n+trim/1000,bias=p.mode==='B'?0:p.mode==='D'?2*n*(.657-.002*(ts-25)):m*(.65-.002*(ts-25));
+ // Solve v = v0 + n*kT/q*ln(I/Iref) + RE I in log-current space.
+ let a=-100,b=6;
+ for(let k=0;k<54;k++){let h=(a+b)/2;if(v0+vt*h+R*ref*Math.exp(h)>bias/2)b=h;else a=h}
+ const iq=ref*Math.exp((a+b)/2);
+ return {n,vt,v0,bias,iq,m,ts,t}
+}
+function signal(s,amp,steps=128){
+ // For load current d, the two positive arm currents differ by d.
+ // Their sum S satisfies S² = d² + 4 Iq² exp(RE (2Iq-S)/nVT).
+ const {iq,vt,v0,bias}=s;
+ function transfer(x){
+  if(!x)return 0;
+  let low=0,high=x/L;
+  for(let j=0;j<33;j++){
+   let d=(low+high)/2,a=Math.max(d,2*iq),b=d+2*iq;
+   for(let k=0;k<26&&b-a>1e-10;k++){let z=(a+b)/2;if((z-d)*(z+d)>4*iq*iq*Math.exp(R*(2*iq-z)/vt))a=z;else b=z}
+   let i=(d+(a+b)/2)/2;
+   if(L*d+v0+vt*Math.log(i/ref)+R*i-bias/2>x)high=d;else low=d
+  }
+  return L*(low+high)/2
+ }
+ let q=Array.from({length:steps+1},(_,i)=>transfer(amp*Math.sin(i*pi/(2*steps)))),N=4*steps;
+ let y=Array.from({length:N},(_,i)=>{let j=i%(2*steps);return (i>=2*steps?-1:1)*q[Math.min(j,2*steps-j)]});
+ let h=Array.from({length:10},(_,k)=>2/N*Math.abs(y.reduce((sum,v,i)=>sum+v*Math.sin(2*pi*i*(k+1)/N),0)));
+ return {y,h,pk:q[steps],thd:h[0]>1e-5?100*Math.hypot(...h.slice(1))/h[0]:null}
+}
+function warm(p,coupled){
+ let t=25,sensor=25,out=[];
+ for(let i=0;i<=600;i++){
+  let iq=state(p,t,coupled?sensor:25).iq;
+  if(i%5===0||t>=100||iq>=.5)out.push([i,t,iq*1000]);
+  if(t>=100||iq>=.5)break;
+  sensor+=(t-sensor)/18;
+  t+=(60*iq-(t-25)/p.theta)/24;
+ }
+ return out
+}
+
+const decks={"AB-01-class-b.cir": "Astral College - W&F 35 bias study 1 - class-b\n* Simulation exercise. Isolated bias reference and ideal drive buffers.\n* V(BIAS) = spread. V(UP,OUT)/0.22 = upper emitter current (A).\n* V(OUT,DN)/0.22 = lower emitter current (A).\nVP VP 0 30\nVN VN 0 -30\nVZERO BIAS 0 0\nVIN IN 0 SINE(0 2 1k)\nEU BU IN BIAS 0 0.5\nED BD IN BIAS 0 -0.5\nQU VP BU UP NPOWER\nQD VN BD DN PPOWER\nREU UP OUT 0.22\nRED OUT DN 0.22\nRL OUT 0 8\n* Generic models only. Parameters selected for this exercise.\n.model NPOWER NPN(IS=5e-13 BF=60 VAF=100 IKF=5 CJE=100p CJC=50p)\n.model PPOWER PNP(IS=5e-13 BF=60 VAF=100 IKF=5 CJE=100p CJC=50p)\n.model NDR NPN(IS=8e-15 BF=100 VAF=100 CJE=30p CJC=18p)\n.model PDR PNP(IS=8e-15 BF=100 VAF=100 CJE=30p CJC=18p)\n.model QS NPN(IS=2e-14 BF=200 VAF=100)\n.model DB D(IS=2e-14 N=1)\n.options TNOM=25 plotwinsize=0\n.temp 25\n.tran 0 12m 2m 1u\n.four 1k 10 V(OUT)\n.meas TRAN Vspread AVG V(BIAS) FROM=10m TO=12m\n.meas TRAN Vpeak MAX V(OUT) FROM=10m TO=12m\n.end\n", "AB-02-diodes.cir": "Astral College - W&F 35 bias study 2 - diodes\n* Simulation exercise. Isolated bias reference and ideal drive buffers.\n* V(BIAS) = spread. V(UP,OUT)/0.22 = upper emitter current (A).\n* V(OUT,DN)/0.22 = lower emitter current (A).\nVP VP 0 30\nVN VN 0 -30\nIREF VP BIAS 2m\nD1 BIAS B DB\nD2 B 0 DB\nVIN IN 0 SINE(0 2 1k)\nEU BU IN BIAS 0 0.5\nED BD IN BIAS 0 -0.5\nQU VP BU UP NPOWER\nQD VN BD DN PPOWER\nREU UP OUT 0.22\nRED OUT DN 0.22\nRL OUT 0 8\n* Generic models only. Parameters selected for this exercise.\n.model NPOWER NPN(IS=5e-13 BF=60 VAF=100 IKF=5 CJE=100p CJC=50p)\n.model PPOWER PNP(IS=5e-13 BF=60 VAF=100 IKF=5 CJE=100p CJC=50p)\n.model NDR NPN(IS=8e-15 BF=100 VAF=100 CJE=30p CJC=18p)\n.model PDR PNP(IS=8e-15 BF=100 VAF=100 CJE=30p CJC=18p)\n.model QS NPN(IS=2e-14 BF=200 VAF=100)\n.model DB D(IS=2e-14 N=1)\n.options TNOM=25 plotwinsize=0\n.temp 25\n.tran 0 12m 2m 1u\n.four 1k 10 V(OUT)\n.meas TRAN Vspread AVG V(BIAS) FROM=10m TO=12m\n.meas TRAN Vpeak MAX V(OUT) FROM=10m TO=12m\n.end\n", "AB-03-multiplier.cir": "Astral College - W&F 35 bias study 3 - multiplier\n* Simulation exercise. Isolated bias reference and ideal drive buffers.\n* V(BIAS) = spread. V(UP,OUT)/0.22 = upper emitter current (A).\n* V(OUT,DN)/0.22 = lower emitter current (A).\nVP VP 0 30\nVN VN 0 -30\nIREF VP BIAS 2m\n* RCB = fixed resistor plus adjustable portion. Bias transistor unloaded by drivers.\n.param TRIM=30\nRCB BIAS B {1000+TRIM}\nRBE B 0 1000\nQBIAS BIAS B 0 QS\n.step param TRIM list 0 30 60 90\nVIN IN 0 SINE(0 2 1k)\nEU BU IN BIAS 0 0.5\nED BD IN BIAS 0 -0.5\nQU VP BU UP NPOWER\nQD VN BD DN PPOWER\nREU UP OUT 0.22\nRED OUT DN 0.22\nRL OUT 0 8\n* Generic models only. Parameters selected for this exercise.\n.model NPOWER NPN(IS=5e-13 BF=60 VAF=100 IKF=5 CJE=100p CJC=50p)\n.model PPOWER PNP(IS=5e-13 BF=60 VAF=100 IKF=5 CJE=100p CJC=50p)\n.model NDR NPN(IS=8e-15 BF=100 VAF=100 CJE=30p CJC=18p)\n.model PDR PNP(IS=8e-15 BF=100 VAF=100 CJE=30p CJC=18p)\n.model QS NPN(IS=2e-14 BF=200 VAF=100)\n.model DB D(IS=2e-14 N=1)\n.options TNOM=25 plotwinsize=0\n.temp 25\n.tran 0 12m 2m 1u\n.four 1k 10 V(OUT)\n.meas TRAN Vspread AVG V(BIAS) FROM=10m TO=12m\n.meas TRAN Vpeak MAX V(OUT) FROM=10m TO=12m\n.end\n", "AB-04-drivers.cir": "Astral College - W&F 35 bias study 4 - drivers\n* Simulation exercise. Isolated bias reference and ideal drive buffers.\n* V(BIAS) = spread. V(UP,OUT)/0.22 = upper emitter current (A).\n* V(OUT,DN)/0.22 = lower emitter current (A).\nVP VP 0 30\nVN VN 0 -30\nIREF VP BIAS 2m\n* RCB = fixed resistor plus adjustable portion. Bias transistor unloaded by drivers.\n.param TRIM=30\nRCB BIAS B {3000+TRIM}\nRBE B 0 1000\nQBIAS BIAS B 0 QS\n.step param TRIM list 0 30 60 90\nVIN IN 0 SINE(0 2 1k)\nEU BU IN BIAS 0 0.5\nED BD IN BIAS 0 -0.5\nQDU VP BU UBASE NDR\nQDD VN BD DBASE PDR\nQU VP UBASE UP NPOWER\nQD VN DBASE DN PPOWER\nREU UP OUT 0.22\nRED OUT DN 0.22\nRL OUT 0 8\n* Generic models only. Parameters selected for this exercise.\n.model NPOWER NPN(IS=5e-13 BF=60 VAF=100 IKF=5 CJE=100p CJC=50p)\n.model PPOWER PNP(IS=5e-13 BF=60 VAF=100 IKF=5 CJE=100p CJC=50p)\n.model NDR NPN(IS=8e-15 BF=100 VAF=100 CJE=30p CJC=18p)\n.model PDR PNP(IS=8e-15 BF=100 VAF=100 CJE=30p CJC=18p)\n.model QS NPN(IS=2e-14 BF=200 VAF=100)\n.model DB D(IS=2e-14 N=1)\n.options TNOM=25 plotwinsize=0\n.temp 25\n.tran 0 12m 2m 1u\n.four 1k 10 V(OUT)\n.meas TRAN Vspread AVG V(BIAS) FROM=10m TO=12m\n.meas TRAN Vpeak MAX V(OUT) FROM=10m TO=12m\n.end\n", "AB-05-temperature.cir": "Astral College - W&F 35 bias study 5 - temperature\n* Simulation exercise. Isolated bias reference and ideal drive buffers.\n* V(BIAS) = spread. V(UP,OUT)/0.22 = upper emitter current (A).\n* V(OUT,DN)/0.22 = lower emitter current (A).\nVP VP 0 30\nVN VN 0 -30\nIREF VP BIAS 2m\n* RCB = fixed resistor plus adjustable portion. Bias transistor unloaded by drivers.\n.param TRIM=30\nRCB BIAS B {3000+TRIM}\nRBE B 0 1000\nQBIAS BIAS B 0 QS\nVIN IN 0 0\nEU BU IN BIAS 0 0.5\nED BD IN BIAS 0 -0.5\nQDU VP BU UBASE NDR\nQDD VN BD DBASE PDR\nQU VP UBASE UP NPOWER\nQD VN DBASE DN PPOWER\nREU UP OUT 0.22\nRED OUT DN 0.22\nRL OUT 0 8\n* Generic models only. Parameters selected for this exercise.\n.model NPOWER NPN(IS=5e-13 BF=60 VAF=100 IKF=5 CJE=100p CJC=50p)\n.model PPOWER PNP(IS=5e-13 BF=60 VAF=100 IKF=5 CJE=100p CJC=50p)\n.model NDR NPN(IS=8e-15 BF=100 VAF=100 CJE=30p CJC=18p)\n.model PDR PNP(IS=8e-15 BF=100 VAF=100 CJE=30p CJC=18p)\n.model QS NPN(IS=2e-14 BF=200 VAF=100)\n.model DB D(IS=2e-14 N=1)\n.options TNOM=25 plotwinsize=0\n* All devices at one imposed temperature. No self heating.\n.step temp list 25 40 55 70 85\n.op\n.meas OP Vspread FIND V(BIAS)\n.meas OP Iidle PARAM V(UP,OUT)/0.22\n.end\n"};
+const $=id=>document.getElementById(id), put=(id,v)=>$(id).innerHTML=v,f=(x,n=1)=>x.toFixed(n);
+const tests=[
+['Class B','B','Zoom in on the handover. Reduce the input to 0.5 V peak, then return to 2 V. Why does this sound particularly rough on quiet passages?','Both arms conduct very little near zero. A small signal spends much of its cycle there. At very low levels there may be too little output for a useful THD reading.'],
+['Diodes','D','Compare the notch with test 1. Set the input to zero. What current is flowing through the loudspeaker?','The diode string separates the two base voltages. Both arms now conduct at idle. The balanced load current is zero even though the supply delivers power.'],
+['Multiplier','M','Move the upper trim from 0 to 100 Ω. Predict the spread change before you look at the meter.','With 1 kΩ below the base, 100 Ω adds 0.1 to the multiplier. At 25 °C that adds 65 mV to the spread.'],
+['Idle current','M','At zero input adjust the trim until one emitter resistor reads 11 mV. What current is that?','11 mV divided by 0.22 Ω gives 50 mA. Try about 34 Ω of trim. Both resistors carry this current, so adding their currents would count it twice.'],
+['Distortion','M','Use the distortion graph below. Compare the two ends of the trim range. Then compare the SPICE readings at the foot of the page.','The simple bench can reward increasing bias over this range. The more detailed single-pair model shows an upturn. Idle dissipation always matters, even where distortion keeps falling.'],
+['Runaway','M','With tracking off, raise the stage temperature from 25 to 60 °C. Now find the ten-minute graph and reduce thermal resistance to 2 °C/W.','The temperature control imposes a temperature. The ten-minute run instead calculates heating from idle current and cooling. A steep rise can end at a simulation limit.'],
+['Tracking','M','At 60 °C switch the sensor off and on. Watch spread and Iq, then compare the two warm-up traces.','A coupled reference loses voltage as it warms. The bench assumes instant tracking while the warm-up model includes lag. Real mounting and temperature differences matter.'],
+['W&F 35','M','Use the design notebook below. Adjust the four-junction circuit for 50 mA. Compare the spread with test 4.','With each junction assumed to drop 0.65 V at 50 mA, the added drivers require about 1.30 V extra. The two emitter resistors still need just 22 mV between them.']];
+let test=0,zoom=true;
+function preset(i){
+ test=i;let a=tests[i];put('title',(i+1)+' / 8 · '+a[0]);put('task',a[2]);put('answer',a[3]);$('explain').open=false;
+ $('mode').value=a[1];$('arms').value=i===7?'2':'1';$('trim').value=[0,0,0,0,60,34,34,0][i];$('amp').value=[3,5,6,7].includes(i)?0:2;$('t').value=i===6?60:25;$('track').checked=i!==5;$('theta').value=8;
+ $('prev').disabled=!i;$('next').disabled=i===7;tests.forEach((_,j)=>$('b'+j).setAttribute('aria-pressed',j===i));zoom=i<3;draw()
+}
+put('steps',tests.map((a,i)=>'<button id="b'+i+'">'+(i+1)+' · '+a[0]+'</button>').join(''));
+tests.forEach((_,i)=>$('b'+i).onclick=()=>preset(i));$('next').onclick=()=>preset(test+1);$('prev').onclick=()=>preset(test-1);$('reset').onclick=()=>preset(test);
+$('zoom').onclick=()=>{zoom=true;draw()};$('full').onclick=()=>{zoom=false;draw()};
+for(let id of ['mode','arms','trim','amp','t','track','theta'])$(id).oninput=draw;
+function svg(body,label,h=232,cls=''){return '<svg class="'+cls+'" role="img" aria-label="'+label+'" viewBox="0 0 500 '+h+'">'+body+'</svg>'}
+function txt(x,y,v,fill='#163e41',align='middle'){return '<text x="'+x+'" y="'+y+'" fill="'+fill+'" font-size="16" text-anchor="'+align+'">'+v+'</text>'}
+function line(d,color='#164c4d',more=''){return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2.6" '+more+'/>'}
+function plot(id,label,x0,x1,y0,y1,sets,dot){
+ let X=x=>55+400*(x-x0)/(x1-x0),Y=y=>190-154*(y-y0)/(y1-y0),b=txt(15,22,label,'#fff1cf','start');
+ for(let i=0;i<=4;i++){
+ let x=55+i*100,y=190-i*38.5;
+ b+=line('M'+x+' 36V190M55 '+y+'H455','#305159')+txt(x,215,+f(x0+i*(x1-x0)/4,2),'#c4d9d9')+txt(49,y+5,+f(y0+i*(y1-y0)/4,3),'#c4d9d9','end')}
+ sets.forEach((a,i)=>{if(a.length)b+=line(a.map(([x,y],j)=>(j?'L':'M')+f(X(x))+','+f(Y(y))).join(''),i?'#ffb555':'#60ebc6',i?'stroke-dasharray="6 5"':'')});
+ if(dot)b+='<circle cx="'+X(dot[0])+'" cy="'+Y(dot[1])+'" r="5" fill="white" stroke="#173238"/>';
+ put(id,svg(b,label,232,'plot'))
+}
+function diagrams(p,s){
+ let top=1000*(2*p.n-1)+p.trim,b=txt(250,20,'↓ Feed · '+f(s.bias,3)+' V')+line('M250 219V229M231 229H269');
+ if(p.mode==='M'){
+ b+=line('M250 30V45H140V72H128V108H152V72H140 M140 108V153H128V189H152V153H140 M140 189V215H345V157L305 134M305 95V151M305 112L345 87V45H250M140 127H305M250 215V229')+
+ '<path d="M345 157L329 155L336 144Z" fill="#164c4d"/>'+txt(70,94,top+' Ω')+txt(70,177,'1 kΩ')+txt(216,118,'Base')+txt(380,92,'C')+txt(380,163,'E')+txt(393,129,'Q bias')+txt(211,69,'Rcb')+txt(211,179,'Rbe')
+ }else{
+ let n=p.mode==='D'?2*p.n:0;b+=line('M250 33V220')+txt(140,130,n?n+' diodes':'Wire link');
+ for(let i=0;i<n;i++){let y=50+i*43;b+='<path fill="#096963" d="M235 '+y+'h30l-15 23Z"/>'+line('M234 '+(y+23)+'h32')}
+ }
+ put('source',svg(b,'Bias reference network'));
+ put('formula',p.mode==='M'?'Vspread ≈ VBE × (1 + Rcb / Rbe)<br>'+f(.65-.002*(s.ts-25),3)+' V × '+f(s.m,3)+' = '+f(s.bias,3)+' V':p.mode==='D'?2*p.n+' × '+f(.657-.002*(s.ts-25),3)+' V = '+f(s.bias,3)+' V':'Both bases receive the same voltage.');
+ put('calc',p.mode==='B'?'No reference voltage is added.':'Reference at '+f(s.ts,0)+' °C. '+(p.mode==='M'?'Upper resistor = '+(top-p.trim)+' Ω + '+p.trim+' Ω trim.':'Each diode represents one forward drop.'));
+ b=line('M265 22V78H255V103H275V78H265M265 103V132H255V157H275V132H265M265 157V211M265 117H430V139H420V177H440V139H430M430 177V193M413 193H447M418 199H442M424 205H436M45 50H178M45 183H178')+txt(265,17,'+30 V')+txt(265,228,'−30 V')+txt(101,42,'+'+f(s.bias/2,3)+' V')+txt(101,175,'−'+f(s.bias/2,3)+' V')+txt(205,96,'0.22 Ω')+txt(205,151,'0.22 Ω')+txt(356,109,'OUT · 0 V')+txt(471,163,'8 Ω');
+ for(let i of [0,1]){let y=i?183:50;b+='<rect x="178" y="'+(y-18)+'" width="174" height="36" rx="6" fill="#e0eee6" stroke="#126362"/>'+txt(265,y+6,(i?'PNP':'NPN')+(p.n===2?' driver + power':' output'))}
+ put('circuit',svg(b,'Output stage at idle'));put('drop','Each emitter resistor drops <b>'+f(220*s.iq,2)+' mV</b>. The two together account for '+f(440*s.iq,2)+' mV of the spread.')
+}
+const range=n=>Array.from({length:n+1},(_,i)=>i);
+let cached='',sweep=[];function draw(){
+ let p={n:+$('arms').value,mode:$('mode').value,trim:+$('trim').value,t:+$('t').value,track:$('track').checked,theta:+$('theta').value},a=+$('amp').value,s=state(p),r=signal(s,a),iq=s.iq*1000;
+ $('trim').disabled=p.mode!=='M';$('track').disabled=p.mode==='B';put('tr',p.mode==='M'?p.trim+' Ω':'off');put('vol',f(a)+' V');put('temp',p.t+' °C');put('res',f(p.theta)+' °C/W');
+ $('zoom').setAttribute('aria-pressed',zoom);$('full').setAttribute('aria-pressed',!zoom);
+ let u=zoom?32:256,lim=Math.max(.05,a*(zoom?.4:1.05)),ts=range(2*u).map(i=>i-u);
+ plot('scope','V  /  time (µs)',-u*1000/512,u*1000/512,-lim,lim,[ts.map(i=>[i*1000/512,r.y[(512+i)%512]]),ts.map(i=>[i*1000/512,a*Math.sin(2*pi*i/512)])]);
+ put('meters',[['Spread',f(s.bias,3)+' V'],['Idle current',f(iq)+' mA'],['Idle power',f(60*s.iq,2)+' W'],['One resistor',f(220*s.iq,2)+' mV'],['Output peak',f(r.pk,3)+' V'],['THD',r.thd===null?'—':f(r.thd,3)+'%']].map(([k,v])=>'<div>'+k+'<strong>'+v+'</strong></div>').join(''));
+ put('status',iq>=500?'High current · model extrapolation only.':a?'The centre of the display is the rising zero crossing.':'Input muted · the DC readings still apply.');
+ diagrams(p,s);
+ let key=[a,p.n,p.mode,p.t,s.ts].join('/');
+ if(key!==cached){cached=key;sweep=a&&p.mode==='M'?range(15).map(i=>{let v=state(p,p.t,s.ts,i*10);return [v.iq*1000,signal(v,a,48).thd]}):[];}
+ let d=sweep; if(d.length){let peak=Math.max(...d.map(v=>v[1]),r.thd);plot('dist','THD (%)  /  Iq (mA)',d[0][0],d.at(-1)[0],0,Math.max(.004,peak*1.1),[d],[iq,r.thd]);put('distnote','Trim sweep 0–150 Ω at your input and temperatures. White dot = live reading.')}else{put('dist','<p class="eq">Select the multiplier and a non-zero input to sweep the trim.</p>');put('distnote','')}
+ let curves=[true,false].map(c=>range(65).map(i=>[25+i,1000*state(p,25+i,c?25+i:25).iq]));
+ plot('static','Iq (mA)  /  stage (°C)',25,90,0,Math.max(20,...curves.flat().map(v=>v[1]))*1.05,curves,[p.t,iq]);
+ let runs=[true,false].map(c=>warm(p,c)),last=runs.map(v=>v.at(-1));
+ plot('heat','Iq (mA)  /  time (s)',0,600,0,1.06*Math.max(20,...runs.flat().map(v=>v[2])),runs.map(r=>r.map(v=>[v[0],v[2]])),last[p.track?0:1].filter((_,i)=>i!==1));
+ put('report',last.map(([time,t,m],i)=>'<p class="'+(i?'red':'green')+'"><b>'+(i?'Gold · uncoupled':'Mint · coupled')+(p.track===!i?' ●':'')+'</b><br>'+f(m)+' mA at '+f(t)+' °C after '+time+' s'+(time<600?' · limit reached':'')+'</p>').join(''))
+}
+for(let [name,data] of Object.entries(decks)){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain'}));a.download=name;a.textContent=name;$('files').append(a)}
+preset(0)
+
+</script></html>
