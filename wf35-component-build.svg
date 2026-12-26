@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1280" viewBox="0 0 2100 1280" role="img" aria-labelledby="t d">
+<title id="t">W&amp;F 35 component-level build-up reference</title>
+<desc id="d">The conceptual v0.1 SPICE circuit drawn as a component-level course schematic, with actual reference designators, pin nets and values, plus conspicuous labels for ideal sources, generic transistor models, provisional values, and work not yet designed.</desc>
+<defs><marker id="sig" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#193847"/></marker><marker id="fb" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8d4558"/></marker>
+<style>
+.bg{fill:#f7f2e5}.head{fill:#162b43}.h1{font:700 42px Arial,sans-serif;fill:#fff}.h2{font:18px Arial,sans-serif;fill:#e2e7e4}.tag{font:700 17px Arial,sans-serif;letter-spacing:1px;fill:#853a50}.name{font:700 25px Arial,sans-serif;fill:#162b43}.body{font:19px Arial,sans-serif;fill:#344955}.small{font:16px Arial,sans-serif;fill:#46565f}.wire{stroke:#193847;stroke-width:5;fill:none}.signal{stroke:#193847;stroke-width:5;fill:none;marker-end:url(#sig)}.feedback{stroke:#8d4558;stroke-width:5;fill:none;marker-end:url(#fb)}.rail{stroke:#31718a;stroke-width:5;fill:none}.node{fill:#193847}.box{fill:#fff;stroke:#b89a62;stroke-width:3}.known{fill:#edf5ef;stroke:#43816a;stroke-width:3}.prov{fill:#fff9e9;stroke:#a36b1c;stroke-width:3}.open{fill:#fffaf0;stroke:#a74e55;stroke-width:3;stroke-dasharray:10 7}.chip{font:700 14px Arial,sans-serif;fill:#fff}.good{fill:#43816a}.amber{fill:#a36b1c}.red{fill:#a74e55}.comp{fill:#fffdf7;stroke:#162b43;stroke-width:3}.wirelbl{font:700 16px Arial,sans-serif;fill:#193847}
+</style></defs>
+<rect class="bg" width="2100" height="1280"/><rect class="head" width="2100" height="145"/>
+<text x="55" y="48" class="tag" fill="#dfc992">ASTRAL COLLEGE · W&amp;F 35 · ONE-CHANNEL V0.1 SPICE REFERENCE</text>
+<text x="55" y="100" class="h1">Component-level circuit build-up</text>
+<text x="1370" y="55" class="h2">35 W / 8 Ω · nominal ±30 V</text><text x="1370" y="88" class="h2">Development model · not a hardware design</text>
+<rect x="55" y="168" width="24" height="18" rx="3" class="good"/><text x="91" y="184" class="small">Known project value</text><rect x="285" y="168" width="24" height="18" rx="3" class="amber"/><text x="321" y="184" class="small">Reference value / model assumption</text><rect x="650" y="168" width="24" height="18" rx="3" class="red"/><text x="686" y="184" class="small">Ideal placeholder / not designed</text>
+<!-- rails -->
+<path d="M300 285H1830" class="rail"/><text x="300" y="264" class="wirelbl">VP · +30 V MODEL RAIL</text>
+<path d="M520 870H1790" class="rail"/><text x="520" y="900" class="wirelbl">VN · −30 V MODEL RAIL</text>
+<!-- Tail network and differential pair -->
+<rect x="325" y="330" width="365" height="440" rx="14" class="prov"/>
+<text x="350" y="365" class="tag">INPUT DIFFERENTIAL PAIR</text>
+<rect x="418" y="390" width="170" height="74" rx="8" class="comp"/><text x="503" y="420" text-anchor="middle" class="name">RTAIL</text><text x="503" y="448" text-anchor="middle" class="body">15 kΩ · VP → TAIL</text>
+<path d="M503 285V390M503 464V490H450M503 490H610M450 490V520M610 490V520" class="wire"/>
+<rect x="365" y="520" width="175" height="190" rx="9" class="comp"/><text x="452" y="551" text-anchor="middle" class="name">QIN · PNP</text><text x="385" y="586" class="body">B = IN</text><text x="385" y="620" class="body">E = TAIL</text><text x="385" y="654" class="body">C = C1</text><text x="385" y="688" class="small">PMINI model</text>
+<rect x="555" y="520" width="120" height="190" rx="9" class="comp"/><text x="615" y="551" text-anchor="middle" class="name">QFB</text><text x="573" y="586" class="body">PNP</text><text x="573" y="620" class="body">B = FB</text><text x="573" y="654" class="body">E = TAIL</text><text x="573" y="688" class="body">C = C2</text>
+<path d="M450 490V520M610 490V520" class="wire"/>
+<rect x="360" y="735" width="135" height="67" rx="8" class="comp"/><text x="427" y="763" text-anchor="middle" class="name">RC1</text><text x="427" y="789" text-anchor="middle" class="body">3.3 kΩ</text>
+<rect x="535" y="735" width="135" height="67" rx="8" class="comp"/><text x="602" y="763" text-anchor="middle" class="name">RC2</text><text x="602" y="789" text-anchor="middle" class="body">3.3 kΩ</text>
+<path d="M450 710V735M610 710V735M427 802V870M602 802V870" class="wire"/>
+<text x="350" y="835" class="small">Collector loads return to VN</text>
+<!-- VAS -->
+<rect x="735" y="330" width="305" height="440" rx="14" class="prov"/>
+<text x="760" y="365" class="tag">VOLTAGE AMPLIFIER · VAS</text>
+<rect x="790" y="450" width="190" height="170" rx="9" class="comp"/><text x="885" y="485" text-anchor="middle" class="name">QVAS · NPN</text><text x="812" y="524" class="body">B = C1</text><text x="812" y="558" class="body">C = VAS</text><text x="812" y="592" class="body">E = EVAS</text>
+<rect x="755" y="390" width="125" height="58" rx="7" class="comp"/><text x="817" y="414" text-anchor="middle" class="name">RCVAS</text><text x="817" y="437" text-anchor="middle" class="body">3 kΩ</text>
+<path d="M817 285V390M880 419H940V450" class="wire"/>
+<rect x="760" y="660" width="125" height="58" rx="7" class="comp"/><text x="822" y="684" text-anchor="middle" class="name">RVE</text><text x="822" y="707" text-anchor="middle" class="body">270 Ω</text>
+<path d="M885 620V660M822 718V870" class="wire"/>
+<rect x="900" y="660" width="125" height="58" rx="7" class="comp"/><text x="962" y="684" text-anchor="middle" class="name">CCOMP</text><text x="962" y="707" text-anchor="middle" class="body">150 pF</text>
+<path d="M940 450V740H962V718M900 689H885" class="wire"/>
+<text x="760" y="755" class="small">RCVAS / RVE / CCOMP are provisional</text>
+<!-- Behavioral sources / driver pair -->
+<rect x="1080" y="330" width="380" height="440" rx="14" class="open"/>
+<text x="1105" y="365" class="tag">DRIVERS + IDEAL BIAS PLACEHOLDERS</text>
+<rect x="1100" y="390" width="340" height="100" rx="9" class="open"/><text x="1120" y="423" class="name">BUP · ideal source</text><text x="1120" y="454" class="body">BU = V(VAS) + 1.30 V</text><text x="1120" y="478" class="small">Behavioural SPICE source · not a bias circuit</text>
+<rect x="1100" y="505" width="340" height="100" rx="9" class="open"/><text x="1120" y="538" class="name">BDOWN · ideal source</text><text x="1120" y="569" class="body">BD = V(VAS) − 1.30 V</text><text x="1120" y="593" class="small">No real thermal tracking or idle-current setting</text>
+<rect x="1100" y="625" width="155" height="115" rx="8" class="comp"/><text x="1177" y="657" text-anchor="middle" class="name">QDU · NPN</text><text x="1120" y="689" class="body">C VP · B BU</text><text x="1120" y="720" class="body">E BOUTU</text>
+<rect x="1280" y="625" width="155" height="115" rx="8" class="comp"/><text x="1357" y="657" text-anchor="middle" class="name">QDD · PNP</text><text x="1300" y="689" class="body">C VN · B BD</text><text x="1300" y="720" class="body">E BOUTD</text>
+<path d="M1177 490V625M1357 605V625M1177 490V505" class="wire"/>
+<text x="1105" y="755" class="small">Driver transistor models are generic, not selected parts</text>
+<!-- Output pair and 0.22 resistors -->
+<rect x="1500" y="330" width="370" height="440" rx="14" class="prov"/>
+<text x="1525" y="365" class="tag">COMPLEMENTARY OUTPUT STAGE</text>
+<rect x="1530" y="410" width="150" height="115" rx="8" class="comp"/><text x="1605" y="443" text-anchor="middle" class="name">QOUTU · NPN</text><text x="1548" y="475" class="body">C VP · B BOUTU</text><text x="1548" y="507" class="body">E EOU</text>
+<rect x="1530" y="555" width="150" height="115" rx="8" class="comp"/><text x="1605" y="588" text-anchor="middle" class="name">QOUTD · PNP</text><text x="1548" y="620" class="body">C VN · B BOUTD</text><text x="1548" y="652" class="body">E EOD</text>
+<path d="M1680 507H1705M1680 652H1705" class="wire"/>
+<rect x="1705" y="465" width="135" height="66" rx="8" class="known"/><text x="1772" y="492" text-anchor="middle" class="name">REU</text><text x="1772" y="518" text-anchor="middle" class="body">0.22 Ω</text>
+<rect x="1705" y="620" width="135" height="66" rx="8" class="known"/><text x="1772" y="647" text-anchor="middle" class="name">RED</text><text x="1772" y="673" text-anchor="middle" class="body">0.22 Ω</text>
+<path d="M1840 498H1885V575M1840 653H1885V575" class="wire"/><circle cx="1885" cy="575" r="8" class="node"/><text x="1850" y="554" class="wirelbl">OUT</text>
+<rect x="1900" y="530" width="150" height="90" rx="8" class="known"/><text x="1975" y="565" text-anchor="middle" class="name">RLOAD</text><text x="1975" y="598" text-anchor="middle" class="body">8 Ω target</text>
+<path d="M1885 575H1900M1975 620V870" class="wire"/>
+<text x="1525" y="735" class="small">0.22 Ω is known; output devices remain undecided</text>
+<!-- Cross-stage drive connections -->
+<path d="M1025 535H1070V442H1100M1025 570H1090V555H1100" class="signal"/>
+<text x="1037" y="520" class="wirelbl">VAS command (model)</text>
+<path d="M1255 682H1480V490H1530M1435 682H1470V637H1530" class="signal"/>
+<text x="1458" y="712" class="wirelbl">BOUTU / BOUTD</text>
+<path d="M1177 625V285M1357 740V870M1605 410V285M1605 670V870" class="wire"/>
+<text x="1740" y="300" class="small">Upper devices → VP</text><text x="1740" y="850" class="small">Lower devices → VN</text>
+<!-- C1/C2 stages and compensation connection -->
+<path d="M450 710V820H770V535H790" class="signal"/><text x="680" y="812" class="wirelbl">C1 → QVAS base</text>
+<text x="650" y="740" class="small">C2 branch has RC2 only</text>
+<!-- Input + feedback + divider -->
+<rect x="65" y="470" width="205" height="165" rx="10" class="prov"/><text x="167" y="505" text-anchor="middle" class="name">VIN</text><text x="167" y="536" text-anchor="middle" class="body">1 Vpk · 1 kHz</text><text x="167" y="566" text-anchor="middle" class="small">SPICE test source</text><path d="M270 575H365" class="signal"/><text x="280" y="558" class="wirelbl">IN</text><path d="M167 635V870" class="wire"/>
+<path d="M1885 575V1000H540" class="feedback"/><rect x="1260" y="965" width="155" height="66" rx="8" class="prov"/><text x="1337" y="992" text-anchor="middle" class="name">RF</text><text x="1337" y="1018" text-anchor="middle" class="body">24 kΩ</text><path d="M1415 998H1885" class="feedback"/><path d="M1260 998H540" class="feedback"/><circle cx="540" cy="998" r="8" fill="#8d4558"/><path d="M540 998V710H555" class="feedback"/><rect x="470" y="1050" width="140" height="66" rx="8" class="prov"/><text x="540" y="1077" text-anchor="middle" class="name">RG</text><text x="540" y="1103" text-anchor="middle" class="body">1 kΩ → 0</text><path d="M540 1050V998" class="feedback"/><text x="635" y="985" class="wirelbl">FB → QFB base</text><text x="1440" y="1040" class="small">RF / RG give nominal gain 25 in this reference</text>
+<!-- Source rails connectors, final view -->
+<rect x="60" y="700" width="215" height="165" rx="10" class="prov"/><text x="167" y="735" text-anchor="middle" class="name">VPLUS / VMINUS</text><text x="167" y="770" text-anchor="middle" class="body">VP = +30 V</text><text x="167" y="802" text-anchor="middle" class="body">VN = −30 V</text><text x="167" y="838" text-anchor="middle" class="small">Ideal rails in model</text>
+<!-- Not-yet-designed course work -->
+<rect x="55" y="1145" width="1990" height="105" rx="12" class="open"/>
+<text x="80" y="1180" class="tag">NOT YET IN THE REFERENCE CIRCUIT · LATER COURSE DESIGN WORK</text>
+<text x="80" y="1215" class="body">Real VBE-multiplier bias + thermal sensor · practical PSU and grounding · protection / start-up · input coupling and volume control · verified compensation · selected transistors and heatsink</text>
+<text x="80" y="1242" class="small">Values tagged as reference are present in the educational netlist; they are not final build values. Generic .model entries are not manufacturer parts.</text>
+</svg>
