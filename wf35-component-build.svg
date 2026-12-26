@@ -65,7 +65,7 @@
 
 <text x="1740" y="300" class="small">Upper devices → VP</text><text x="1740" y="850" class="small">Lower devices → VN</text>
 <!-- C1/C2 stages and compensation connection -->
-<path d="M450 710V820H770V535H790" class="signal"/><text x="680" y="812" class="wirelbl">C1 → QVAS base</text>
+<path d="M450 710H340V820H770V535H790" class="signal"/><text x="680" y="812" class="wirelbl">C1 → QVAS base</text>
 <text x="650" y="740" class="small">C2 branch has RC2 only</text>
 <!-- Input + feedback + divider -->
 <rect x="65" y="470" width="205" height="165" rx="10" class="prov"/><text x="167" y="505" text-anchor="middle" class="name">VIN</text><text x="167" y="536" text-anchor="middle" class="body">1 Vpk · 1 kHz</text><text x="167" y="566" text-anchor="middle" class="small">SPICE test source</text><path d="M270 575H365" class="signal"/><text x="280" y="558" class="wirelbl">IN</text><path d="M167 635V650M150 655H184M155 663H179M160 671H174" class="wire"/>
