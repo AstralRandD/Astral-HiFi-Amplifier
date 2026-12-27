@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2320" height="1570" viewBox="0 0 2320 1570">
+<defs>
+ <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#000"/></marker>
+ <style>
+ .bg{fill:#000}.head{fill:#000}.headtag{font:700 19px Arial,sans-serif;letter-spacing:2px;fill:#000}.title{font:700 46px Arial,sans-serif;fill:#fff}.subtitle{font:20px Arial,sans-serif;fill:#000}.wire{stroke:#000;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}.feedback{stroke:#000;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}.rail{stroke:#000;stroke-width:6;fill:none}.ground{stroke:#000;stroke-width:4;fill:none}.part{fill:#fff;stroke:#000;stroke-width:4}.known{fill:#fff;stroke:#000;stroke-width:4}.open{fill:#fff;stroke:#000;stroke-width:4;stroke-dasharray:12 8}.ref{font:700 25px Arial,sans-serif;fill:#000}.value{font:22px Arial,sans-serif;fill:#000}.small{font:18px Arial,sans-serif;fill:#000}.wirelabel{font:700 22px Arial,sans-serif;fill:#000}.accent{font:700 21px Arial,sans-serif;fill:#000}.trans-circle{fill:#fff;stroke:#000;stroke-width:4}.bjtname{font:700 23px Arial,sans-serif;fill:#000}.bjttype{font:700 17px Arial,sans-serif;fill:#000}.model{font:16px Arial,sans-serif;fill:#000}.pin{font:700 16px Arial,sans-serif;fill:#000}.arrow{stroke:#000;stroke-width:3;fill:none}.control{stroke:#000;stroke-width:3;fill:none;stroke-dasharray:10 8}.tag{fill:#fff;stroke:#000;stroke-width:3}.tagtext{font:700 18px Arial,sans-serif;fill:#000}.boxlabel{font:700 18px Arial,sans-serif;letter-spacing:1px;fill:#000}.note{font:20px Arial,sans-serif;fill:#000}.noteStrong{font:700 22px Arial,sans-serif;fill:#000}.legend{font:18px Arial,sans-serif;fill:#000}
+ .known{stroke-width:8}</style>
+</defs>
+<rect x="2" y="2" width="2316" height="1566" fill="white" stroke="black" stroke-width="3"/>
+<g transform="translate(-2210.062893081761 -404.1194968553459) scale(1.7106918238993711)"><!-- Output pair -->
+<g>
+ <circle cx="1810" cy="500" r="62" class="trans-circle"/>
+ <path d="M1705 500H1775M1775 455V545" class="wire"/>
+ <path d="M1775 478L1837 438L1880 408M1775 522L1837 562L1880 592" class="wire"/>
+ <path d="M1847 557L1868 578" class="arrow" marker-end="url(#arrow)"/>
+ <text x="1805" y="427" text-anchor="middle" class="bjtname">QOUTU</text>
+ <text x="1805" y="507" text-anchor="middle" class="bjttype">NPN</text>
+ <text x="1818" y="532" text-anchor="middle" class="model" style="font-size:12px">NPOWER</text>
+ <text x="1894" y="412" class="pin">C</text>
+ <text x="1894" y="596" class="pin">E</text>
+ </g><g>
+ <circle cx="1810" cy="790" r="62" class="trans-circle"/>
+ <path d="M1705 790H1775M1775 745V835" class="wire"/>
+ <path d="M1775 768L1837 728L1880 698M1775 812L1837 852L1880 882" class="wire"/>
+ <path d="M1868 712L1847 733" class="arrow" marker-end="url(#arrow)"/>
+ <text x="1805" y="717" text-anchor="middle" class="bjtname">QOUTD</text>
+ <text x="1805" y="797" text-anchor="middle" class="bjttype">PNP</text>
+ <text x="1818" y="822" text-anchor="middle" class="model" style="font-size:12px">PPOWER</text>
+ <text x="1894" y="886" class="pin">C</text>
+ <text x="1894" y="702" class="pin">E</text>
+ </g>
+<path d="M1880 410V320M1880 882V980" class="wire"/>
+<path d="M1705 482h24l18 17-18 17h-24z" class="tag"/><text x="1729" y="473" text-anchor="middle" class="tagtext" style="font-size:16px;paint-order:stroke;stroke:white;stroke-width:3px">BOUTU</text><path d="M1705 772h24l18 17-18 17h-24z" class="tag"/><text x="1729" y="763" text-anchor="middle" class="tagtext" style="font-size:16px;paint-order:stroke;stroke:white;stroke-width:3px">BOUTD</text>
+
+<!-- Output emitter resistors and load -->
+<path d="M1880 592H1910M2022 592H2110V620" class="wire"/>
+<line x1="1868" y1="592" x2="1910" y2="592" class="wire"/><rect x="1910" y="571" width="112" height="42" class="known"/><line x1="2022" y1="592" x2="2064" y2="592" class="wire"/><text x="1966" y="562" class="ref" text-anchor="middle">REU</text><text x="1966" y="602" class="value" text-anchor="middle">0.22 Ω</text>
+<path d="M1880 698H1910M2022 698H2110V620" class="wire"/>
+<line x1="1868" y1="698" x2="1910" y2="698" class="wire"/><rect x="1910" y="677" width="112" height="42" class="known"/><line x1="2022" y1="698" x2="2064" y2="698" class="wire"/><text x="1966" y="668" class="ref" text-anchor="middle">RED</text><text x="1966" y="708" class="value" text-anchor="middle">0.22 Ω</text>
+<circle cx="2110" cy="620" r="9" fill="#000"/><text x="2125" y="610" class="wirelabel">OUT</text>
+<text x="2180" y="560" text-anchor="middle" class="ref">RLOAD · 8 Ω</text>
+<path d="M2110 620H2180M2180 620V650" class="wire"/><rect x="2159" y="650" width="42" height="105" class="part"/><path d="M2180 755V790" class="wire"/><line x1="2180" y1="790" x2="2180" y2="808" class="wire"/><line x1="2152" y1="808" x2="2208" y2="808" class="ground"/><line x1="2161" y1="817" x2="2199" y2="817" class="ground"/><line x1="2170" y1="826" x2="2190" y2="826" class="ground"/>
+
+<path d="M1640 320H1950M1640 980H1950" class="rail"/></g>
+<path d="M2 1390H2318M1160 1390V1568M1920 1390V1568" fill="none" stroke="black" stroke-width="3"/>
+<g font-family="Arial, sans-serif" font-size="30">
+<text x="34" y="1444" font-size="36" font-weight="bold">Output pair and load · 1/5</text>
+<text x="34" y="1494">Heavy outline = known value · Dashed = ideal or unfinished</text>
+<text x="34" y="1538">Other values provisional · 35 W into 8 Ω · ±30 V model rails</text>
+<text x="1190" y="1444" font-size="36" font-weight="bold">Astral College · W&amp;F 35</text>
+<text x="1190" y="1494">One channel · SPICE v0.1</text>
+<text x="1190" y="1538">Concept only · Unverified for construction</text>
+<text x="1950" y="1444" font-weight="bold">WF35-01 · Rev A</text>
+<text x="1950" y="1494">27 Dec 2026</text>
+<text x="1950" y="1538">Sheet 1 of 1</text></g></svg>

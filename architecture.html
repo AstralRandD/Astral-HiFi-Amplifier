@@ -10,6 +10,21 @@
 <div id="circuit-map" class="circuit-map" hidden><div class="circuit-image"><img src="handbook/images/wf35-fig-1-2.svg" alt="Handbook functional circuit with differential input, voltage amplification, bias, complementary emitter followers and feedback"><div id="circuit-zones"></div></div><p class="diagram-note">Handbook Figure 1.2 · educational functional drawing. Explicit drivers are omitted here. The v0.1 LTspice reference uses ideal ±1.30 V sources instead of the proposed VBE multiplier. <a href="https://astralcollege.org.uk/spice/lesson-13/">Open the actual reference circuit and downloads ↗</a></p></div>
 <div id="pcb-map" class="pcb-map" hidden><div class="pcb"><div class="sink">HEATSINK EDGE</div><span class="hole tl"></span><span class="hole tr"></span><span class="hole bl"></span><span class="hole br"></span><div id="pcb-zones"></div><div class="pcb-label">TT-02A · conceptual mono module</div></div><div class="pcb-note"><h3>From theory to copper</h3><p>Click a proposed functional region. Power devices belong near the heatsink; the low-level input needs a quiet return path, separate from load current.</p><p>This is a conceptual floor plan, not a routed PCB or a dimensioned production drawing. The final board size and component positions are not frozen.</p><a href="circuits.html">Open KiCad development drawings →</a><a href="book.html#chapter-11">Read Chapter 11 · PCB design →</a><a href="book.html#chapter-13">Read Chapter 13 · Stereo assembly →</a></div></div><div id="build-map" class="build-map" hidden>
 <div class="build-summary" aria-live="polite"><span id="buildCount">Stage 1 of 5 · revealing from the output end</span><h3 id="buildTitle">Output pair and load</h3><p id="buildDescription">Start at the speaker end: the 8 Ω target, complementary output pair and the known 0.22 Ω emitter resistors.</p></div>
+<style>
+#drawingTools{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;background:#173242;border-radius:6px;padding:12px;margin:12px auto 16px;max-width:1110px;color:#fff;font:600 14px Arial,sans-serif}
+#drawingTools label{display:grid;gap:5px;color:#e0e9ea;font-size:13px}
+#drawingTools :is(select,button,a){display:inline-flex;align-items:center;min-height:40px;padding:8px 12px;border:1px solid #aac0c5;border-radius:5px;font:700 14px Arial,sans-serif;background:white;color:#132e3f;text-decoration:none;cursor:pointer;box-sizing:border-box}
+#drawingTools button{background:#f1cf8a;border-color:#f1cf8a}
+#drawingTools :is(button,a):hover{background:#ffeaac}
+#drawingTools button:disabled{opacity:.55}
+</style>
+<div id="drawingTools" role="group" aria-label="Print or download the circuit">
+<label>Drawing<select id="drawingScope"><option value="all">Complete circuit</option><option value="stage">Current stage</option></select></label>
+<label>Paper<select id="drawingPaper"><option value="A4">A4 landscape</option><option value="A3">A3 landscape</option></select></label>
+<button type="button" id="drawingPrint" disabled>Print circuit</button>
+<a id="drawingPDF" download>Download PDF</a>
+<span role="status" id="drawingStatus"></span>
+</div>
 <div class="build-viewport"><div class="build-image"><img src="wf35-component-build.svg" alt="Component-level W&amp;F 35 v0.1 SPICE schematic showing named transistors, resistors and capacitor, their reference values and net connections; ideal bias sources and unfinished design areas are marked"><div id="buildMask" class="build-mask" aria-hidden="true"></div><div id="buildInfraMask" class="build-infra-mask" aria-hidden="true"></div></div></div>
 <div class="build-navigation"><button id="buildPrev" type="button">Previous section</button><div class="build-step-buttons" role="group" aria-label="Circuit build-up stage"><button type="button" data-build-step="0" aria-current="step">QOUT + RLOAD</button><button type="button" data-build-step="1">QDU/QDD + BUP/BDOWN</button><button type="button" data-build-step="2">QVAS + RC/CCOMP</button><button type="button" data-build-step="3">QIN/QFB + RF/RG</button><button type="button" data-build-step="4">VIN, rails + open work</button></div><button id="buildNext" type="button">Reveal next section</button></div>
 <p class="build-note"><strong>This view now shows components.</strong> Q and R designators, net names and values follow the v0.1 SPICE reference. Green marks the 0.22 Ω emitter resistors; amber marks provisional model values; dashed red marks ideal placeholders or work still to design. Generic transistor models are not selected hardware parts. This remains an experimental reference, not a construction-ready amplifier.</p>
@@ -31,4 +46,52 @@
 </section></div>
 <section class="walk" aria-labelledby="guideTitle"><div><h2 id="guideTitle">A guided route through the amplifier</h2><p id="guideText"></p></div><div class="step"><button id="guidePrev">← Previous</button><button id="guideNext">Next →</button></div></section>
 <footer><a href="index.html#course-roadmap">Course roadmap</a> · <a href="book.html">Handbook</a> · <a href="dashboard.html">Project dashboard</a> · <a href="https://astralcollege.org.uk/">Astral College</a><p>Development map · reference v0.1 / handbook 0.4 · not a construction-ready circuit.</p></footer>
-</main></body></html>
+</main><script>
+document.addEventListener('DOMContentLoaded', () => {
+  const el = id => document.getElementById(id);
+  const paper = el('drawingPaper'), scope = el('drawingScope'), pdf = el('drawingPDF');
+  const printButton = el('drawingPrint'), status = el('drawingStatus');
+  const sheet = document.createElement('iframe');
+  sheet.style.cssText = 'position:fixed;left:-10000px;top:0;width:1px;height:1px;border:0';
+  sheet.setAttribute('aria-hidden','true');
+  sheet.tabIndex = -1;
+  document.body.append(sheet);
+  let generation = 0;
+  function refreshDrawing() {
+    const current = Number(document.querySelector('[data-build-step][aria-current="step"]').dataset.buildStep)+1;
+    scope.options[1].textContent = 'Current stage ('+current+' of 5)';
+    const stage = scope.value==='all' ? 5 : current;
+    const size = paper.value;
+    const name = 'WF35-01-A-'+(stage===5?'complete':'stage-'+stage)+'-'+size;
+    pdf.href = 'drawings/'+name+'.pdf';
+    pdf.download = name+'.pdf';
+    const drawing = 'drawings/'+name.slice(0,-3)+'.svg';
+    if(sheet.dataset.name === name) return;
+    sheet.dataset.name = name;
+    printButton.disabled = true;
+    status.textContent = '';
+    const version = ++generation;
+    const width = size==='A4' ? 276 : 399;
+    sheet.onload = () => {
+      const img = sheet.contentDocument?.querySelector('img');
+      if(version!==generation || !img) return;
+      if(img.naturalWidth) printButton.disabled = false;
+      else status.textContent = 'Open the PDF to print.';
+    };
+    sheet.srcdoc = `<!doctype html><meta charset="utf-8"><title>${name}</title>
+      <style>@page{size:${size} landscape;margin:10mm}
+      body{margin:0}img{display:block;width:${width}mm;height:auto;margin:0 auto}</style>
+      <img src="${drawing}" alt="W&amp;F 35 circuit">`;
+  }
+  printButton.onclick = () => sheet.contentWindow.print();
+  paper.onchange = scope.onchange = refreshDrawing;
+  new MutationObserver(refreshDrawing).observe(el('buildCount'),{childList:true});
+  if(location.hash==='#build-map') {
+    document.querySelector('[data-view="build"]').click();
+    el('build-map').scrollIntoView();
+  }
+  refreshDrawing();
+});
+</script>
+</body></html>
+
