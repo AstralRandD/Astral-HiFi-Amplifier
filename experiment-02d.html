@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02D · Why is our amplifier distorting? | W&amp;F 35</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2ea;color:#183849;font:17px/1.55 system-ui,sans-serif}
+main,header>div{max-width:1180px;margin:auto;padding:26px}header{background:#102e3e;color:white;border-bottom:5px solid #d9a358}a{color:#08635d;font-weight:650}header a{color:#ffdfa6}h1,h2,h3,p{margin:0 0 13px}h1,h2{font-family:Georgia,serif;line-height:1.13}h1{font-size:clamp(33px,5vw,54px);margin:18px 0}h2{font-size:31px}h3{font-size:19px}header p{max-width:840px;color:#e0ebeb}
+section{padding:24px;border:1px solid #d2dbd7;background:white;margin-bottom:20px;border-radius:12px}
+.grid,.metrics,.modes{display:grid;gap:18px;grid-template-columns:1fr 1fr}.grid>*{min-width:0}.metrics{grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.metrics div,.note{padding:12px;background:#eff5f3;border-radius:7px}.metrics b{display:block;font:700 24px/1.4 monospace;color:#075b54}small,.metrics,figcaption{font-size:14px}.note{border-left:4px solid #da8a38;background:#fff3df;margin:16px 0}
+.modes{grid-template-columns:repeat(3,1fr);gap:7px}button,.button,select{cursor:pointer;border:1px solid #b4c9c9;background:#edf4f2;color:#133547;border-radius:6px;font:650 15px system-ui;padding:10px;text-decoration:none;display:inline-block;max-width:100%}button:hover,.button:hover{background:#fbe7b9;color:#15394b}.modes button[aria-pressed=true],.button{background:#163f52;color:white}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:13px 0}.bar label{font-weight:700}.bar input{flex:1;min-width:145px;accent-color:#08645c}.bar output{color:#913b15}figure{margin:0}svg,img{display:block;width:100%;height:auto}figure>svg{background:#102c3a;border-radius:7px;margin:8px auto}figcaption{margin-bottom:14px}
+details{margin:14px 0}summary{cursor:pointer;font-weight:bold}li{margin:9px 0}.scroll,pre{overflow:auto}.scroll img{min-width:790px}pre{background:#eef3f2;padding:12px;font-size:14px}
+table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums;font-size:15px}td,th{padding:8px;border-bottom:1px solid #c8d9d8}th:first-child{text-align:left}thead{background:#eaf2f0}.chosen{background:#fff1d8}
+#detail{max-height:420px}.kicker{font-size:14px;letter-spacing:1px;font-weight:750;text-transform:uppercase;color:#905117}#powerGraph{cursor:crosshair}#result{font-weight:650;color:#145852}
+@media(max-width:790px){main,header>div,section{padding:13px}.grid{grid-template-columns:1fr;gap:8px}.metrics{grid-template-columns:1fr 1fr}.metrics b{font-size:20px}.modes button{font-size:14px;padding:7px}body{font-size:16px}h2{font-size:25px}td,th{padding:6px}table{font-size:13px}}
+</style></head><body>
+<header><div><a href="index.html">Astral College · W&amp;F 35</a> &nbsp; / &nbsp; Experiment 02D
+<h1>Why is our amplifier distorting?</h1>
+<p>In 02C we adjusted the bias. The little notch at handover improved, yet the amplifier still struggled near 35 W. This time we’ll leave the preset alone and follow the current through one resistor.</p>
+<a href="experiment-02c.html">← Loaded multiplier</a> · <a href="#source">How the source works</a> · <a href="#decision">Design decisions</a> · <a href="#spice">LTspice</a></div></header>
+<main>
+<section id="bench"><div class="kicker">01 &nbsp; / &nbsp; The test bench · 1 kHz · 8 Ω · ±30 V</div>
+<h2>Where does the trouble start?</h2>
+<p>Select 1 W with Revision B. Raise the power to 35 W and look at the negative peak. Then change the load on the voltage amplifier stage (VAS). The bench adjusts the input so you compare the same loudspeaker power.</p>
+<div class="modes" role="group" aria-label="Voltage amplifier load"><button data-mode="0" aria-pressed="true">B · 3 kΩ resistor</button><button data-mode="1" aria-pressed="false">Ideal current source</button><button data-mode="2" aria-pressed="false">C · Two PNPs</button></div>
+<div class="bar"><label for="level">Output <output id="watts"></output></label><input id="level" type="range" min="0" max="26" value="20" step="1">
+<button data-power="1">1 W</button><button data-power="30">30 W</button><button data-power="35">35 W</button><button data-power="42">42 W</button></div>
+<div class="metrics" aria-live="polite"><div>THD · H2–H10<b id="thd"></b></div><div>Input · peak<b id="vin"></b></div><div>Negative peak<b id="low"></b></div><div>Positive peak<b id="high"></b></div></div>
+<div class="grid">
+<figure><h3>Distortion against output power</h3><svg id="powerGraph" viewBox="0 0 520 292" role="img" aria-label="THD versus output power for the three VAS loads"></svg>
+<figcaption>Tap the graph to select a measured power. Orange is B, dashed gold is ideal and green is C. The last two almost coincide. Both axes use logarithmic scales.</figcaption>
+<label><input id="expand" type="checkbox"> Expand 28–42 W on a linear power axis</label></figure>
+<figure><h3>Oscilloscope · one cycle</h3><svg id="scope" viewBox="0 0 520 292" role="img" aria-label="Output voltage over one millisecond"></svg>
+<figcaption id="scopeText"></figcaption>
+<label>Display <select id="trace"><option value="y">Output and fitted sine</option><option value="e">Magnified distortion</option><option value="i">Current into BU</option></select></label></figure></div>
+<p id="finding" class="note"></p>
+<div class="scroll"><table><thead><tr><th>VAS load</th><th>AC watts</th><th>THD</th><th>Feed current · mA</th><th>Min QVAS V<sub>CE</sub></th></tr></thead><tbody id="compare"></tbody></table></div>
+<p><small>Precomputed ngspice data at 27 °C. Each setting is a separate simulation. Beyond clipping, AC watts include distortion. The 42 W setting demonstrates overload.</small></p>
+<details><summary>Why am I doing this? What is THD?</summary><p>A perfect 1 kHz sine contains no 2 kHz, 3 kHz or higher tones. A nonlinear amplifier creates these harmonics. We combine the magnitudes of harmonics 2 to 10 by root sum of squares and divide by the fundamental. Multiplying by 100 gives total harmonic distortion in per cent. A scope trace can look clean while the distortion is measurable.</p>
+<p>35 W into 8 Ω requires √(2 × 35 × 8) = 23.66 V peak for a sine. The two output peaks should be roughly equal in magnitude. A peak that barely moves as the drive rises is a clue to clipping.</p></details>
+</section>
+<section><div class="kicker">02 &nbsp; / &nbsp; Diagnosis</div><h2>What is RCVAS doing?</h2>
+<p>The 3 kΩ resistor runs from +30 V to BU, the upper driver base. At rest BU is about +1.24 V. That leaves 28.76 V across the resistor and gives 9.59 mA. Now imagine BU swinging up to +26 V. Only 4 V remains across RCVAS, so it can supply just 1.33 mA.</p>
+<div class="grid"><div><h3>Try the two half cycles</h3><label for="bu">BU voltage <output id="buV"></output></label><input id="bu" style="width:100%" type="range" min="-22" max="26" value="26" step=".5"><p class="note" id="ohm"></p><p>This slider is a separate Ohm’s law exercise. The bench above measures the actual changing current into BU. This is only a fraction of the speaker current.</p></div>
+<div><h3>Why the negative peak flattens</h3><p>As BU swings down, RCVAS feeds more current. QVAS must sink it. The voltage across its 270 Ω emitter resistor rises, moving the emitter upwards while the collector moves downwards. Eventually there is too little voltage left across QVAS for linear operation.</p><p>At 35 W the minimum collector–emitter voltage is about 0.15 V in B. Revision C leaves about 1.33 V. Distortion also rises before hard clipping because the stage gain and driver loading change during the cycle.</p></div></div>
+<details><summary>Could it still be the bias, feedback or the power supply?</summary><p>Bias matters at handover. In this comparison the preset stays at 70 Ω and the mean output idle current stays close to 51 mA. The input pair, compensation capacitor and feedback resistors also stay in place. The supply rails are ideal, so supply sag cannot explain these results. Changing the VAS load also changes open-loop gain and the correction available from feedback. This test cannot separate all those effects.</p></details>
+</section>
+<section id="source"><div class="kicker">03 &nbsp; / &nbsp; From ideal to transistor circuit</div><h2>How do we keep the current steady?</h2>
+<p>An ideal source delivers the same current regardless of the voltage across it. A transistor needs some voltage to work with. The following circuit senses its own current and corrects it over a useful range.</p>
+<div class="grid"><div><svg id="detail" viewBox="382 48 570 510" role="img" aria-label="Two PNP current source, RS between VP and ES, QREG sensing RS and RSET returning to ground"><image href="drawings/WF35-01-C-study.svg" width="1800" height="1430"/></svg><p><small>The top rail is +30 V. BU leads to the existing bias multiplier and upper driver. The full drawing below shows all connections.</small></p></div>
+<div><ol><li><b>RSET starts conduction.</b> The 24 kΩ resistor pulls NB towards ground. QCS is a PNP transistor, so lowering its base voltage relative to its emitter turns it on.</li>
+<li><b>RS senses current.</b> Current through the 62 Ω resistor develops a voltage between VP and ES. That same voltage appears across QREG’s emitter and base.</li>
+<li><b>QREG corrects the current.</b> If current rises, QREG conducts more and pulls NB towards +30 V. That reduces QCS drive. If current falls, RSET can pull NB down again. This is local negative feedback.</li></ol>
+<p>Using the simulated 0.599 V across RS gives about 9.66 mA. Base currents explain why the measured collector current is slightly lower, about 9.58 mA at rest.</p></div></div>
+<details open><summary>How did we choose the resistors?</summary>
+<p>We aimed to reproduce the 9.585 mA that RCVAS supplied at idle. Start with an estimated 0.60 V across the sense resistor. Dividing 0.60 V by 0.009585 A gives 62.6 Ω, so try 62 Ω. This estimate ignores base current.</p>
+<p>At rest NB sits near +28.75 V. Allow roughly 1.2 mA through RSET for the QREG collector and QCS base currents. That gives 28.75 V ÷ 1.2 mA ≈ 24 kΩ. This is a trial operating point. We compared resistor pairs in simulation and selected this pair because the feed current came within 0.02% of B at room temperature.</p></details>
+<p class="note" id="stress"></p>
+<div class="bar"><a class="button" href="architecture.html#revision-c">Open Revision C</a><a href="architecture.html#revision-b">Compare Revision B</a></div>
+<details><summary>Show the full schematic and printable sheets</summary><div class="scroll"><img src="drawings/WF35-01-C-study.svg" alt="Experimental Revision C amplifier schematic with QREG and QCS highlighted"></div><a href="drawings/WF35-01-C-study-A4.pdf" download>A4 landscape PDF</a> · <a href="drawings/WF35-01-C-study-A3.pdf" download>A3 landscape PDF</a></details>
+</section>
+<section id="decision"><div class="kicker">04 &nbsp; / &nbsp; Design decisions</div><h2>Has Revision C earned its place?</h2>
+<p>We chose the 62 Ω and 24 kΩ pair to match Revision B’s standing feed current. That gives us a fairer comparison than simply increasing the current. Here are the proposed course targets at 1 kHz.</p>
+<div class="scroll"><table><thead><tr><th>Power</th><th>Target</th><th>B</th><th>Ideal</th><th>C</th><th>C result</th></tr></thead><tbody id="targets"></tbody></table></div>
+<p class="note"><b>Decision · Keep C for further development.</b> At 35 W the generic transistor circuit reduces THD by about a factor of twenty. At 30 W it still misses the 0.05% goal. The simulated DC output offset is about −33 mV, outside our proposed ±20 mV limit.</p>
+<p>Next investigate DC balance, transistor voltage and dissipation ratings, temperature drift and loop stability. The extra gain makes a compensation check particularly important. Keep the 150 pF capacitor provisional. This drawing is for simulation only.</p>
+<h3>Check your diagnosis</h3><p>If the 3 kΩ load is the main limitation, which observation best supports that explanation?</p>
+<div class="bar"><button data-answer="0">The bias preset turns smoothly</button><button data-answer="1">QVAS gains headroom at equal power</button><button data-answer="2">The new circuit has more parts</button></div><p id="result" role="status"></p>
+</section>
+<section id="spice"><div class="kicker">05 &nbsp; / &nbsp; LTspice practical</div><h2>Repeat the test yourself</h2>
+<p id="exportInfo"></p><div class="bar" id="downloads"><a class="button" id="file0" download>Revision B</a><a class="button" id="file1" download>Ideal source</a><a class="button" id="file2" download>Revision C</a><a id="csv" download>All 81 readings · CSV</a></div>
+<ol><li>Open each .cir file in LTspice and run it. Compare V(out) with V(in). The file uses the input amplitude found by ngspice for the selected power. Check the actual output in LTspice before comparing THD.</li>
+<li>Plot I(VTEST), the current entering BU through a zero-volt measuring source. Plot V(vas,evas) in another pane. In B, find the point where QVAS nearly runs out of voltage.</li>
+<li>Read the Fourier results in the SPICE error log. Compare harmonics 2–10. Different simulator defaults can shift the last digits. Repeat at 1, 30, 35 and 42 W and record which target fails first.</li></ol>
+<details><summary>Inspect the selected netlist</summary><pre id="deck"></pre></details>
+<details><summary>Measurement method and limitations</summary><p>We simulated 27 power settings per circuit, retuning input amplitude for each setting. AC load power is the mean square output after removing DC, divided by 8 Ω. Each run lasts 6 ms, with a maximum step of 0.25 µs for the final measurement. The last two cycles are resampled at 1,024 points per cycle for Fourier analysis. The screen shows 129 points over one cycle. Lines between sweep points guide the eye.</p><p>All transistors use the generic models from the project. No self-heating, device breakdown, reactive speaker load or protection is modelled. The ideal current source is a diagnostic reference. This single-frequency test cannot establish audio-band performance or stability.</p></details>
+<a href="#bench">Back to the bench ↑</a> · <a href="experiment-03.html">Next · Output transistor selection →</a></section></main>
+<script src="vas-results.js"></script><script src="experiment-02d.js"></script></body></html>
