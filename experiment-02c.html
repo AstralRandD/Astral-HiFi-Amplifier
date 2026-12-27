@@ -1,0 +1,59 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>W&amp;F 35 · 02C · The loaded VBE multiplier</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#173346;font:17px/1.55 system-ui,sans-serif}main,header>div{max-width:1160px;margin:auto;padding:24px}header{background:#112f40;color:white;border-bottom:5px solid #dca252}a{color:#08625e;font-weight:650}header a{color:#ffe1a7}h1,h2,h3,p{margin:0 0 12px}h1,h2{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(31px,5vw,55px);margin:18px 0}h2{font-size:31px}h3{font-size:19px}header p{max-width:780px;color:#deeaed}section{padding:24px;border:1px solid #cfdbd7;background:white;margin-bottom:20px;border-radius:12px}.grid,.meters,.row{display:grid;gap:18px;grid-template-columns:1fr 1fr}.meters{grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.meters div,.notice{padding:14px;background:#eef4f2;border-radius:7px}.meters b{display:block;font:bold 26px/1.4 monospace;color:#075c58}small,.meters,figcaption{font-size:14px}label{display:block;font-weight:650;margin:10px 0}input[type=range]{width:100%;accent-color:#006860}button,select,.button{max-width:100%;cursor:pointer;border:1px solid #c3d3d3;background:#edf4f2;color:#133547;border-radius:7px;font:600 15px system-ui;padding:10px;margin:3px 2px;text-decoration:none;display:inline-block}button:hover,.button:hover{background:#ffdea5}button:disabled{opacity:.55}.button{background:#15394b;color:white}.button:hover{color:#15394b}output{color:#963f17;font-weight:bold}figure{margin:0}svg,img{display:block;width:100%;height:auto}.chart{background:#112e3d;border-radius:8px;margin:10px auto}.notice{border-left:4px solid #d68131;background:#fff4df;margin:16px 0}details{margin:16px 0}summary{cursor:pointer;font-weight:bold}li{margin:10px 0}.zoom{overflow:auto;border:1px solid #dae1df}.zoom img{min-width:780px}sub{font-size:.65em}code{overflow-wrap:anywhere}pre{overflow:auto;background:#eef3f2;padding:12px;font-size:14px}
+@media(max-width:760px){.grid,.row{grid-template-columns:1fr}.meters{grid-template-columns:1fr 1fr}.meters b{font-size:21px}main,header>div,section{padding:13px}h2{font-size:25px}body{font-size:16px}}
+</style></head><body>
+<header><div><a href="index.html">Astral College · W&amp;F 35</a> &nbsp; / &nbsp; Experiment 02C
+<h1>Putting the V<sub>BE</sub> multiplier to work</h1>
+<p>Can one small transistor keep four bigger ones just conducting? Replace the ideal bias sources, then see what the drivers actually demand as the amplifier warms up.</p>
+<a href="experiment-02b.html">← 02B · Bias and heat</a> &nbsp; · &nbsp; <a href="architecture.html#revision-b">Revision B drawing</a> &nbsp; · &nbsp; <a href="#spice">LTspice practical</a></div></header>
+<main>
+<section><h2>Why am I doing this?</h2>
+<p>Revision A gave each driver a perfect copy of the voltage amplifier signal, shifted up or down by 1.30 V. Neither driver could load the voltage amplifier. That hid an important question. Where will the current come from?</p>
+<div class="grid"><figure><svg viewBox="520 80 620 860" style="max-height:435px" role="img" aria-label="Magnified detail of the bias transistor, preset, VAS and two driver bases"><image href="drawings/WF35-01-B-study.svg" width="1800" height="1170"/></svg><figcaption>Detail from the experimental drawing. Follow the amber area from BU down to VAS.</figcaption></figure>
+<div><h3>Trace the current with your finger</h3>
+<p>Start at +30 V. RCVAS feeds the upper driver base BU and the multiplier. QVAS draws current from the lower end, now also the lower driver base. CCOMP stays on the QVAS collector. There is no longer a buffer isolating this stage from the drivers.</p>
+<p>QDU and QOUTU contribute two base–emitter drops above the output. QDD and QOUTD contribute two below it. Add the small drops across both 0.22 Ω resistors. Four times 0.65 V gives a useful first guess, but each junction voltage depends on current and temperature.</p>
+<p><b>First try this.</b> Change RV1 from 250 Ω to 70 Ω. Watch the standing current and the distortion left after removing the sine wave.</p>
+<a href="#drawing">See the whole circuit ↓</a></div></div>
+<div class="notice"><b>Experimental Revision B · simulation only.</b> These are generic devices. The preset range, thermal behaviour, stability, output protection and transistor ratings have not been qualified for construction.</div></section>
+<section id="bench"><h2>1 · Set the standing current</h2>
+<p>Each setting recalls a simulation of the complete feedback amplifier. All devices start at 27 °C. The meters show DC with no input signal.</p>
+<div class="grid"><div><label for="trim">RV1 effective resistance · <output id="ohms"></output></label><input type="range" min="0" max="250" step="10" value="70" id="trim">
+<label><input type="checkbox" id="fault"> Lift the wiper contact</label>
+<small>The wiper is linked to the VAS end. Loss of contact leaves the entire 250 Ω track in circuit if the track and both end connections remain intact. Other failures can behave differently.</small></div>
+<div><button data-r="250">250 Ω · Less bias</button><button data-r="70">70 Ω · Trial</button><button data-r="0">0 Ω · More bias</button><button id="reset">Reset bench</button>
+<p id="ratio"></p></div></div>
+<div class="meters" aria-live="polite"><div>BU to VAS<b id="spread"></b></div><div>Mean idle current<b id="idle"></b></div><div>OUT offset<b id="offset"></b></div><div>RCVAS current<b id="feed"></b></div></div>
+<p id="drops"></p>
+<details><summary>Why doesn’t the resistor formula give exactly the right answer?</summary><p>Ignoring base current gives V<sub>BE</sub> × [1 + RCB / (RFIX + RV1)]. QBIAS also takes base current, adding approximately I<sub>B</sub> × RCB. The full calculation includes device loading. RCVAS current splits between the upper driver and multiplier, so it is different from the output standing current.</p><p id="nodes"></p></details>
+</section>
+<section><h2>2 · Look for crossover distortion</h2>
+<label>Input at 1 kHz <select id="drive"><option value="small">40 mV peak · near crossover</option><option value="large">1 V peak · near full power</option></select></label>
+<div class="grid"><figure><h3>Output error · one cycle</h3><svg id="wave" class="chart" viewBox="0 0 500 265" role="img" aria-label="Output residual against time"></svg><figcaption id="waveText"></figcaption></figure>
+<figure><h3>THD against standing current</h3><svg id="curve" class="chart" viewBox="0 0 500 265" role="img" aria-label="Distortion versus idle current, selected input level"></svg><figcaption>Each point represents one RV1 setting at 27 °C. Orange marks your selection. The small-signal plot uses a logarithmic vertical scale.</figcaption></figure></div>
+<div class="meters"><div>THD · H2–H10<b id="thd"></b></div><div>AC load power<b id="power"></b></div><div>Negative peak<b id="low"></b></div><div>Positive peak<b id="high"></b></div></div>
+<p id="finding"></p><details><summary>How were these numbers obtained?</summary><p>Precomputed ngspice runs use the original v0.1 generic device models. For each of 26 settings we sampled the final two cycles of a 6 ms transient at 1,024 points per cycle, with a maximum solver step of 0.25 µs. THD is the root sum of squares of harmonics 2–10 divided by the fundamental. Load power excludes DC. The trace shows one cycle of the remaining error, including higher harmonics, after subtracting DC and the fitted fundamental. It rescales automatically.</p><p>Compare the original ideal drive against Revision B at 70 Ω, both with a 1 V peak input. Revision A gives 34.65 W and 0.745% THD. Revision B gives 34.18 W and 1.001% THD. Revision A has no preset. The comparison includes the change of bias voltage as well as driver loading.</p></details></section>
+<section id="heat"><h2>3 · What if the heatsink gets hot?</h2>
+<p>With the signal removed, raise the temperature of the two drivers and the two output transistors together. Give QBIAS a different temperature to represent imperfect thermal contact.</p>
+<div class="grid"><div><label>Four transistor junctions · <output id="degrees"></output><input type="range" min="27" max="87" step="5" value="77" id="heatControl"></label>
+<label>QBIAS temperature <select id="coupling"><option value="0">Stays at room temperature</option><option value="1">Follows half the rise</option><option value="2" selected>Follows the full rise</option></select></label>
+<div class="notice" id="hot" aria-live="polite"></div><button id="compare">Repeat the 77 °C trial at 70 Ω</button></div>
+<figure><svg id="thermal" class="chart" viewBox="0 0 500 265" role="img" aria-label="Idle current against imposed junction temperature for three sensor temperatures"></svg><figcaption>Orange dashed — cold sensor. Gold dotted — half tracking. Green solid — full tracking. The white ring marks your reading.</figcaption></figure></div>
+<p id="contrast"></p>
+<details open><summary>Does this prove thermal runaway?</summary><p>Higher current increases dissipation, which can heat the junctions and increase current again. If the extra heat exceeds what the heatsink can remove, the temperature may keep rising. These DC runs impose temperatures. They reveal sensitivity, but cannot predict a warm-up time or prove stability. A real heatsink sensor lags the junctions. The next test needs thermal resistances, heat capacities and selected transistor models.</p></details>
+</section>
+<section id="drawing"><h2>4 · Find the changes on the drawing</h2><p>Trace BU → QBIAS → VAS. Matching labels C1 and FB connect across the drawing. Scroll sideways on a phone or open the vector sheet to enlarge it.</p>
+<div class="zoom"><img src="drawings/WF35-01-B-study.svg" alt="Revision B full amplifier with amber multiplier between the driver bases"></div>
+<a class="button" href="drawings/WF35-01-B-study-A4.pdf" download>A4 landscape PDF</a><a class="button" href="drawings/WF35-01-B-study-A3.pdf" download>A3 landscape PDF</a><a href="architecture.html#build-map">Compare Revision A</a></section>
+<section id="spice"><h2>5 · Check it in LTspice</h2>
+<p>Take your current RV1 and input settings into a room-temperature simulation. The temperature sliders above affect only the thermal plot. For an open wiper the exported resistor represents the intact full track.</p>
+<a class="button" id="op">Download DC operating point</a><a class="button" id="tran">Download transient test</a>
+<ol><li>Open the DC .cir file in LTspice and run it. Find BU, VAS, EOU, OUT and EOD in the operating point results. Subtract VAS from BU.</li>
+<li>Divide V(EOU,OUT) and V(OUT,EOD) separately by 0.22 Ω. Average those currents. Why do they differ? Check the DC current through the 8 Ω load and feedback divider.</li>
+<li>Run the transient file. Plot V(out) and inspect the SPICE error log for the Fourier analysis. Compare the same harmonic range. Solver settings and device implementations can shift the last digits.</li>
+<li>Repeat with 250 Ω and 70 Ω at both signal levels. Record THD, output power and idle current. Decide which trade-off you would investigate further.</li></ol>
+<details><summary>Read the selected transient netlist</summary><pre id="deck"></pre></details>
+<h3>Before we accept the change</h3><p>The model still misses 35 W at the reference input and shows DC offset. Investigate VAS current and headroom on both half cycles, driver turn-off, DC balance, compensation and stability before choosing hardware. A smaller notch alone cannot settle the design.</p>
+<a href="experiment-02b.html">Revisit 02B</a> · <a href="experiment-03.html">Continue to transistor selection →</a></section>
+</main><script src="bias-study.js"></script></body></html>

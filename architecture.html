@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>W&amp;F 35 · Interactive Amplifier Architecture | Astral College</title><link rel="stylesheet" href="architecture.css?v=4"><script defer src="architecture.js?v=4"></script></head>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>W&amp;F 35 · Interactive Amplifier Architecture | Astral College</title><link rel="stylesheet" href="architecture.css?v=4"><script defer src="architecture.js?v=5"></script></head>
 <body>
 <header><div class="wrap"><nav aria-label="Site navigation"><a href="https://astralcollege.org.uk/">Astral College</a><span>›</span><a href="index.html">Amplifier course</a><span>›</span><strong>Interactive architecture</strong><a class="right" href="dashboard.html">Engineering dashboard ↗</a></nav><div class="hero"><div><div class="course">W&amp;F 35 · Amplifier design</div><h1>The amplifier, at a glance.</h1><p>Follow the signal. Select any block to understand its job, explore the theory and open the corresponding laboratory.</p></div><div class="spec"><strong>35 W <small>/ channel</small></strong><span>8 Ω · ±30 V nominal · Class AB</span><small>Design target — not measured performance</small></div></div></div></header>
 <main class="wrap">
@@ -9,8 +9,10 @@
 <div class="diagram-scroll" tabindex="0" aria-label="Scrollable amplifier diagram"><div id="block-map" class="map" aria-label="One-channel functional block diagram"><canvas id="wires" aria-hidden="true"></canvas><div id="blocks"></div><div id="probes"></div></div>
 <div id="circuit-map" class="circuit-map" hidden><div class="circuit-image"><img src="handbook/images/wf35-fig-1-2.svg" alt="Handbook functional circuit with differential input, voltage amplification, bias, complementary emitter followers and feedback"><div id="circuit-zones"></div></div><p class="diagram-note">Handbook Figure 1.2 · educational functional drawing. Explicit drivers are omitted here. The v0.1 LTspice reference uses ideal ±1.30 V sources instead of the proposed VBE multiplier. <a href="https://astralcollege.org.uk/spice/lesson-13/">Open the actual reference circuit and downloads ↗</a></p></div>
 <div id="pcb-map" class="pcb-map" hidden><div class="pcb"><div class="sink">HEATSINK EDGE</div><span class="hole tl"></span><span class="hole tr"></span><span class="hole bl"></span><span class="hole br"></span><div id="pcb-zones"></div><div class="pcb-label">TT-02A · conceptual mono module</div></div><div class="pcb-note"><h3>From theory to copper</h3><p>Click a proposed functional region. Power devices belong near the heatsink; the low-level input needs a quiet return path, separate from load current.</p><p>This is a conceptual floor plan, not a routed PCB or a dimensioned production drawing. The final board size and component positions are not frozen.</p><a href="circuits.html">Open KiCad development drawings →</a><a href="book.html#chapter-11">Read Chapter 11 · PCB design →</a><a href="book.html#chapter-13">Read Chapter 13 · Stereo assembly →</a></div></div><div id="build-map" class="build-map" hidden>
-<div class="build-summary" aria-live="polite"><span id="buildCount">Stage 1 of 5 · revealing from the output end</span><h3 id="buildTitle">Output pair and load</h3><p id="buildDescription">Start at the speaker end: the 8 Ω target, complementary output pair and the known 0.22 Ω emitter resistors.</p></div>
+<div class="build-summary" id="newBias" hidden><span>WF35-01 · Experimental Revision B</span><h3>Replacing BUP and BDOWN</h3><p>RCVAS now feeds BU. QBIAS and its divider set the voltage down to the QVAS collector, which drives QDD directly. Generic devices, simulation only. Choose Revision A to resume the five original stages.</p></div>
+<div class="build-summary" id="originalBias" aria-live="polite"><span id="buildCount">Stage 1 of 5 · revealing from the output end</span><h3 id="buildTitle">Output pair and load</h3><p id="buildDescription">Start at the speaker end: the 8 Ω target, complementary output pair and the known 0.22 Ω emitter resistors.</p></div>
 <style>
+[hidden]#studySheet,[hidden]#newBias,[hidden]#originalBias,[hidden]#referenceSheet{display:none!important}
 #drawingTools{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;background:#173242;border-radius:6px;padding:12px;margin:12px auto 16px;max-width:1110px;color:#fff;font:600 14px Arial,sans-serif}
 #drawingTools label{display:grid;gap:5px;color:#e0e9ea;font-size:13px}
 #drawingTools :is(select,button,a){display:inline-flex;align-items:center;min-height:40px;padding:8px 12px;border:1px solid #aac0c5;border-radius:5px;font:700 14px Arial,sans-serif;background:white;color:#132e3f;text-decoration:none;cursor:pointer;box-sizing:border-box}
@@ -19,15 +21,16 @@
 #drawingTools button:disabled{opacity:.55}
 </style>
 <div id="drawingTools" role="group" aria-label="Print or download the circuit">
-<label>Drawing<select id="drawingScope"><option value="all">Complete circuit</option><option value="stage">Current stage</option></select></label>
+<label>Drawing<select id="drawingScope"><option value="all">Revision A · Complete circuit</option><option value="stage">Current stage</option><option value="B">Revision B · Loaded multiplier</option></select></label>
 <label>Paper<select id="drawingPaper"><option value="A4">A4 landscape</option><option value="A3">A3 landscape</option></select></label>
 <button type="button" id="drawingPrint" disabled>Print circuit</button>
 <a id="drawingPDF" download>Download PDF</a>
-<span role="status" id="drawingStatus"></span>
+<a href="experiment-02c.html">02C · Test the multiplier →</a><span role="status" id="drawingStatus"></span>
 </div>
-<div class="build-viewport"><div class="build-image"><img src="wf35-component-build.svg" alt="Component-level W&amp;F 35 v0.1 SPICE schematic showing named transistors, resistors and capacitor, their reference values and net connections; ideal bias sources and unfinished design areas are marked"><div id="buildMask" class="build-mask" aria-hidden="true"></div><div id="buildInfraMask" class="build-infra-mask" aria-hidden="true"></div></div></div>
+<div id="studySheet" hidden><div class="build-image"><img src="drawings/WF35-01-B-study.svg" alt="Experimental Revision B. QBIAS and its resistor network replace BUP and BDOWN between the driver bases."></div><p class="build-note">The amber area marks the new circuit. The five-stage reveal and the rest of the architecture model still describe Revision A.</p></div>
+<div id="referenceSheet"><div class="build-viewport"><div class="build-image"><img src="wf35-component-build.svg" alt="Component-level W&amp;F 35 v0.1 SPICE schematic showing named transistors, resistors and capacitor, their reference values and net connections; ideal bias sources and unfinished design areas are marked"><div id="buildMask" class="build-mask" aria-hidden="true"></div><div id="buildInfraMask" class="build-infra-mask" aria-hidden="true"></div></div></div>
 <div class="build-navigation"><button id="buildPrev" type="button">Previous section</button><div class="build-step-buttons" role="group" aria-label="Circuit build-up stage"><button type="button" data-build-step="0" aria-current="step">QOUT + RLOAD</button><button type="button" data-build-step="1">QDU/QDD + BUP/BDOWN</button><button type="button" data-build-step="2">QVAS + RC/CCOMP</button><button type="button" data-build-step="3">QIN/QFB + RF/RG</button><button type="button" data-build-step="4">VIN, rails + open work</button></div><button id="buildNext" type="button">Reveal next section</button></div>
-<p class="build-note"><strong>This view now shows components.</strong> Q and R designators, net names and values follow the v0.1 SPICE reference. Green marks the 0.22 Ω emitter resistors; amber marks provisional model values; dashed red marks ideal placeholders or work still to design. Generic transistor models are not selected hardware parts. This remains an experimental reference, not a construction-ready amplifier.</p>
+<p class="build-note"><strong>This view now shows components.</strong> Q and R designators, net names and values follow the v0.1 SPICE reference. Green marks the 0.22 Ω emitter resistors; amber marks provisional model values; dashed red marks ideal placeholders or work still to design. Generic transistor models are not selected hardware parts. This remains an experimental reference, not a construction-ready amplifier.</p></div>
 </div></div>
 <div class="mapfoot"><a href="#stagePanel" id="mapStatus">Select a stage to begin.</a><span>Signal pulses show direction, not elapsed electrical time.</span></div>
 </section>
@@ -62,7 +65,10 @@ document.addEventListener('DOMContentLoaded', () => {
     scope.options[1].textContent = 'Current stage ('+current+' of 5)';
     const stage = scope.value==='all' ? 5 : current;
     const size = paper.value;
-    const name = 'WF35-01-A-'+(stage===5?'complete':'stage-'+stage)+'-'+size;
+    const study = scope.value==='B';
+    el('studySheet').hidden = el('newBias').hidden = !study;
+    el('referenceSheet').hidden = el('originalBias').hidden = study;
+    const name = study ? 'WF35-01-B-study-'+size : 'WF35-01-A-'+(stage===5?'complete':'stage-'+stage)+'-'+size;
     pdf.href = 'drawings/'+name+'.pdf';
     pdf.download = name+'.pdf';
     const drawing = 'drawings/'+name.slice(0,-3)+'.svg';
@@ -86,7 +92,8 @@ document.addEventListener('DOMContentLoaded', () => {
   printButton.onclick = () => sheet.contentWindow.print();
   paper.onchange = scope.onchange = refreshDrawing;
   new MutationObserver(refreshDrawing).observe(el('buildCount'),{childList:true});
-  if(location.hash==='#build-map') {
+  if(location.hash==='#revision-b') scope.value='B';
+  if(location.hash==='#build-map' || location.hash==='#revision-b') {
     document.querySelector('[data-view="build"]').click();
     el('build-map').scrollIntoView();
   }
@@ -94,4 +101,3 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 </body></html>
-
