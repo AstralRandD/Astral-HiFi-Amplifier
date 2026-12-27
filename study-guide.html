@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student study guide · W&amp;F 35 | Astral College</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2ea;color:#153344;font:17px/1.55 system-ui,sans-serif}
+header{background:#133346;color:white;border-bottom:5px solid #d9a358}main,header>div{max-width:1040px;padding:22px;margin:auto}
+header a{color:#ffdfa6}a{color:#00685f;font-weight:650}p{margin:6px 0 14px}h1,h2{font-family:Georgia,serif;line-height:1.15;margin:10px 0}h1{font-size:clamp(30px,5vw,48px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:19px;margin:16px 0 5px}
+nav,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:10px 0}
+button,.btn,select{display:inline-block;cursor:pointer;max-width:100%;background:#e8f3ef;border:1px solid #b9d1cf;border-radius:7px;color:#124044;text-decoration:none;font:650 15px/1.4 system-ui;padding:10px 13px}
+.primary{background:#00685f;color:white;border-color:#00685f}button:hover,.btn:hover{background:#ffdea3;color:#163548}summary{cursor:pointer;font-weight:bold}
+section,.card,details{background:white;padding:22px;border-radius:12px;border:1px solid #d4ded8;margin:0 0 16px}
+progress{width:100%;accent-color:#00685f;display:block;height:13px;margin:10px 0}small,figcaption{font-size:14px;color:#46626b}
+#map{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}#map a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:9px;background:#eef5f4;border-radius:5px;font-size:15px}#map a[aria-current]{outline:2px solid #ab5224}#map span{margin-left:auto;white-space:nowrap}
+.badge{color:#973f16;text-transform:uppercase;font-weight:750;letter-spacing:1px;font-size:14px}
+.question{font-weight:650;color:#05685d;font-size:19px}.intro{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}figure{margin:0;text-align:center}figure svg{display:block;width:100%;height:235px;margin:auto;overflow:hidden}figcaption{text-align:left;padding:10px 0}
+.path{display:flex;gap:5px;align-items:center;margin:10px 0;font-size:14px;font-weight:600}.path span{flex:1;border-radius:4px;text-align:center;background:#eaf0f1;padding:7px 0}.path span.on{background:#ffdea3;color:#693510}
+.task{cursor:pointer;display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid #d9e4e0}.task input{flex-shrink:0;accent-color:#00685f;width:22px;height:22px;margin:3px 0}
+table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{border:1px solid #bed1cd;text-align:left;padding:4px}th{background:#e8f3ef;font-size:15px;overflow-wrap:anywhere}textarea{width:100%;padding:8px;border:1px solid #aac6c5;border-radius:5px;font:16px/1.35 system-ui;color:#153344;resize:vertical;display:block}td textarea{border:0;min-height:42px;padding:3px}
+.review{padding:15px;background:#faf3e5;border-radius:8px;margin-top:16px}.review h3{margin-top:0}.review textarea{margin:9px 0}#save.error{color:#a2370d}#current{scroll-margin-top:10px}footer{margin:15px 0}.paper{display:none}
+@media(max-width:720px){header>div,main,section,.card,details{padding:13px}.intro,#map{grid-template-columns:1fr;gap:6px}.intro figure{border-top:1px solid #ccd9d9;padding-top:12px}figure svg{height:190px}.bar{gap:6px}button,.btn,select{font-size:14px;padding:10px}body{font-size:16px}.path{font-size:12px;gap:3px}.path span{padding:6px 1px}th{font-size:12px}#jump{width:100%}}
+@page{size:A4 portrait;margin:14mm}
+@media print{
+header,.screen,footer,details,.bar,.card,nav{display:none!important}.paper{display:block}body,main,section{background:white;margin:0;padding:0;border:0;font:10pt/1.25 Arial;color:black}
+section+section{break-before:page}h2{font-size:19pt}h3,.question{font-size:11pt;margin:8px 0}p{margin:5px 0}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:4mm}figure svg{height:38mm}figcaption,.badge,.path,th{font-size:9pt}.task{padding:5px;gap:4px}.task input{width:12pt;height:12pt;margin:0}.review{padding:4px}textarea{display:none}.value{white-space:pre-wrap;overflow-wrap:anywhere;min-height:6mm}.review .value{min-height:22mm;border-bottom:1px solid #777}a{color:black}.path .on{border:1px solid black}.intro figure{padding:0;border:0}section{break-inside:auto}
+}
+</style></head>
+<body><header><div><a href="index.html">← W&amp;F 35 home</a> &nbsp; · &nbsp; <a href="book.html">Textbook</a> &nbsp; · &nbsp; <a href="architecture.html#build-map">Circuit build-up</a>
+<h1>Student study guide</h1><p>Design a 35 W amplifier from the loudspeaker backwards.</p></div></header>
+<main>
+<div class="card"><strong id="count">13 stages</strong><progress id="meter" max="52" value="0" aria-label="Tasks and reviews complete"></progress>
+<div class="bar"><a class="btn primary" href="#stage-1">Begin the course</a><button id="resume">Continue where I left off</button><button id="progress">View my progress</button></div>
+<small id="save" role="status">Progress and notes are saved in this browser on this device.</small></div>
+<details id="overview"><summary>All 13 stages and my progress</summary><p>Each stage has three tasks and a review. Revisit any stage without losing your notes. Stages 11 and 13 are planning exercises.</p><div id="map"></div></details>
+<details><summary>How to use this guide</summary><p>Have a calculator handy. Start with <a href="book.html#chapter-1">Chapter 1</a> for RMS values, power and the design brief. The course assumes basic Ohm’s law and transistor terminology. You can follow the browser demonstrations first and return for the LTspice tests.</p><p>Follow the study stages in order. Experiment numbers are reference labels. You will use the calculator in 03 before running 01. The orange highlight shows where you are in the signal path. We design from right to left, although the signal travels from input to output.</p><p>The textbook and first SPICE exercises use earlier reference circuits. Revision A has ideal driver sources, B adds the multiplier, and C changes the VAS load. The drawings remain experimental. Hardware practicals are pending.</p></details>
+<div class="bar"><label for="jump">Go to stage</label><select id="jump"></select></div>
+<div id="current"></div>
+<nav id="move" aria-label="Stage navigation"></nav>
+<div class="card"><h3>Print and keep your work</h3>
+<div class="bar"><button id="printStage">Print this stage</button><button id="printAll">Print complete study guide</button><a class="btn primary" href="WF35-Student-Workbook.pdf" download>Download complete PDF</a></div>
+<p>Print from this page to include your entries. The 16-page A4 PDF is a blank workbook with QR codes, a contents page and a progress record.</p>
+<button id="export">Save my notebook (.txt)</button>
+<small>Your notes stay on this device. Save a copy before clearing browser data.</small></div>
+<footer><a href="index.html">Amplifier home</a> · <a href="dashboard.html">Project dashboard</a> · Edition 1.0 · 27 December 2026</footer>
+<noscript>Enable JavaScript to use the notebook or <a href="WF35-Student-Workbook.pdf">read the complete workbook</a>.</noscript>
+</main>
+<script src="guide/data.js"></script><script src="guide/guide.js"></script></body></html>
