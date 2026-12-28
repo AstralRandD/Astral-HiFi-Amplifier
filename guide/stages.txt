@@ -72,13 +72,13 @@ VAS load|THD at 35 W|Min. QVAS VCE
 Explain why adjusting bias and changing the VAS load address different distortion mechanisms. Which evidence supports keeping Revision C, which targets still fail, and what tests must happen before accepting the amplifier?
 The differential input pair|Input pair|4|C 105 533 462 281|QIN receives the input. QFB receives feedback. The two PNP emitters meet at the tail.
 How does the amplifier know that its output is wrong?
-The input stage responds to the small difference between the incoming signal and a fraction of the output. It shares the tail current between two branches.
-SPICE 11 · Input pair|https://astralcollege.org.uk/spice/lesson-11/|Input pair on the map|architecture.html#diff
-Identify the two bases, shared emitters and collector loads in SPICE 11. Sketch the current split for matched devices.
-Predict what happens when the QIN base becomes more positive than the QFB base. Remember these are PNP devices.
-Follow C1 to QVAS in the full drawing. Compare your prediction with the isolated experiment or its proposed test.
+The PNP input pair compares the incoming signal with the feedback sample. We will predict its standing current, steer that current with millivolt-sized errors, examine its voltage gain and trace the direction of correction into the VAS.
+Input pair laboratory · steering|input-pair.html#steering|Input pair laboratory · waveforms|input-pair.html#waveforms|Input pair on the map|architecture.html#diff|Chapter 4|book.html#chapter-4|Optional LTspice experiment|input-pair.html#spice
+Identify QIN, QFB, RTAIL, RC1 and RC2; predict the balanced current and voltages and compare the bench readings.
+Steer the tail current with differential inputs from −60 to +60 mV; compare the 5, 10 and 50 mV peak waveforms and trace the correction sign.
+Investigate common-mode voltage and tail resistance; explain what the idealised bench omits and plan or perform the optional LTspice test.
 Input difference|QIN current trend|QFB current trend
-Why is the small difference between the base voltages more useful than either voltage alone?
+Why does changing the difference between the bases move C1 in the opposite direction? Explain the significance of current steering, the sign of the NPN VAS inversion, the effect of common mode and why the isolated bench cannot predict the integrated amplifier's exact offset or gain.
 Feedback and stability|Feedback path|5|C 1388 370 340 265|RF takes a sample from OUT to FB. RG completes the divider to ground. FB goes back to QFB.
 How does negative feedback set gain, and why can a clean waveform still conceal a stability problem?
 RF and RG return a fraction of the loaded output to the differential input pair. The feedback is corrective only while the sign and phase remain suitable. We will calculate the gain, compare Revision C at 1 kHz, and explore a separate two-pole stability model.
