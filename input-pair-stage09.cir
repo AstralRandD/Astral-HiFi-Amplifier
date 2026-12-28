@@ -1,0 +1,15 @@
+* W&F 35 Stage 09 - isolated PNP differential pair (educational model)
+* Generic matched PNP devices; C1 not loaded by integrated NPN VAS.
+VP VP 0 30
+VN VN 0 -30
+RTAIL VP TAIL 15k
+Q1 C1 IN TAIL PMINI
+Q2 C2 FB TAIL PMINI
+RC1 C1 VN 3.3k
+RC2 C2 VN 3.3k
+VIN IN 0 SINE(0 10m 1k)
+VREF FB 0 0
+.model PMINI PNP(IS=1e-14 BF=150 VAF=100 CJE=8p CJC=5p TF=0.5n)
+.tran 0 5m 2m 2u
+* For DC operating point: replace .tran above with .op
+.end
