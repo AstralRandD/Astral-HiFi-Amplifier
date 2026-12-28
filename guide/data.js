@@ -275,33 +275,45 @@ const stages=[
       324
     ],
     "caption": "QVAS provides voltage gain. Its collector is the VAS node. Its emitter returns through RVE.",
-    "q": "Which stage produces the large voltage swing?",
-    "intro": "The voltage amplifier stage, or VAS, must move the driver bases through most of the available supply range. Its own transistor also needs room to operate.",
+    "q": "How does the VAS generate voltage swing, and why did Revision C replace its collector feed resistor?",
+    "intro": "The voltage amplifier stage (VAS) translates the differential-pair signal into the large voltage swing that the drivers need. We begin with the isolated common-emitter circuit, follow the loaded Revision B current path, and compare it with the constant-current feed of Revision C.",
     "links": [
       [
-        "SPICE 10 · VAS",
-        "https://astralcollege.org.uk/spice/lesson-10/"
+        "Chapter 3 · VAS",
+        "book.html#chapter-3"
       ],
       [
         "Revision B",
         "architecture.html#revision-b"
       ],
       [
-        "Chapter 3",
-        "book.html#chapter-3"
+        "02D · RCVAS exercise",
+        "experiment-02d.html#diagnosis"
+      ],
+      [
+        "02D · Test bench",
+        "experiment-02d.html#bench"
+      ],
+      [
+        "02D · Current source",
+        "experiment-02d.html#source"
+      ],
+      [
+        "SPICE 10 · isolated VAS",
+        "https://astralcollege.org.uk/spice/lesson-10/"
       ]
     ],
     "tasks": [
-      "Study the isolated VAS in SPICE 10. Identify the collector, base and emitter of its amplifying transistor.",
-      "Open Revision B. Follow the path from +30 V through RCVAS, the multiplier and QVAS to RVE and the negative supply.",
-      "For BU at +26 V and at −22 V calculate the current through RCVAS using (30 V − BU) divided by 3 kΩ."
+      "Identify the isolated VAS terminals, predict its standing current, collector voltage and inverted voltage gain, then trace the loaded Revision B circuit.",
+      "Calculate and compare resistor feed current at different BU voltages; observe measured feed current and minimum QVAS VCE in Revision B at 1 W and 35 W.",
+      "Explain the Revision C current source and compare the three VAS loads at 35 W."
     ],
     "columns": [
       "BU voltage",
       "Across RCVAS",
       "Feed current"
     ],
-    "review": "What happens to the emitter voltage of QVAS as its current rises?"
+    "review": "What happens to QVAS's emitter voltage as current rises? Explain why the resistor-fed circuit struggles on the negative half-cycle, and why a nearly constant feed helps without proving the amplifier is ready for hardware."
   },
   {
     "title": "Why is it distorting?",
