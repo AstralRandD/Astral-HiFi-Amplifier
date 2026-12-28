@@ -465,7 +465,7 @@ const stages=[
   },
   {
     "title": "Power supply and protection",
-    "area": "Planning only",
+    "area": "Supply and protection requirements",
     "ch": "12",
     "rev": "C",
     "box": [
@@ -474,34 +474,46 @@ const stages=[
       465,
       556
     ],
-    "caption": "The +30 V line feeds collectors directly. The simulation assumes ideal rails. Protection has yet to be designed.",
+    "caption": "VP and VN supply the amplifier. The current model has ideal rails; practical supply and protection have not been validated.",
     "q": "What must a real supply and protection system cope with?",
-    "intro": "The practical supply, fault response and protection experiments are still open. Use this stage to write requirements for the design review.",
+    "intro": "The reference amplifier assumes perfect ±30 V rails. We will calculate ideal Class B demand, explore ripple and sag with a simplified model, estimate stored energy and specify protection requirements without building or fault-testing hardware.",
     "links": [
       [
-        "Ch. 12 · Supply",
+        "Supply laboratory · Demand",
+        "power-supply.html#demand"
+      ],
+      [
+        "Supply laboratory · Ripple",
+        "power-supply.html#ripple"
+      ],
+      [
+        "Supply laboratory · Protection",
+        "power-supply.html#protection"
+      ],
+      [
+        "Power supply on the map",
+        "architecture.html#supply"
+      ],
+      [
+        "Chapter 12 · Supply",
         "book.html#chapter-12"
       ],
       [
-        "Ch. 10 · Protection",
+        "Chapter 10 · Protection",
         "book.html#chapter-10"
-      ],
-      [
-        "Chapter 12",
-        "book.html#chapter-12"
       ]
     ],
     "tasks": [
-      "List the two rail voltages and the load current target. Distinguish speaker peak current from average supply current.",
-      "Describe the possible effect of rail sag on output swing. Mark your answer as a prediction.",
-      "List one observable symptom each for a DC output fault, overheating and excessive load current. Propose a review for each."
+      "Calculate single- and two-channel ideal supply demand at 35 W into 8 Ω; distinguish peak, RMS and average rail currents.",
+      "Compare reservoir ripple, rail troughs, available swing and stored energy for illustrative supply conditions; explain where clipping may occur.",
+      "Evaluate hypothetical DC, thermal, current and start/stop faults and write a protection design-review plan. No physical fault tests."
     ],
     "columns": [
       "Fault case",
       "Observable symptom",
       "Review needed"
     ],
-    "review": "Which assumptions in the simulation would conceal a problem with a real supply?"
+    "review": "Explain why an ideal ±30 V simulation cannot qualify a real power supply and protection system. Which numerical requirements have we established, which depend on the simplified model, and what evidence is still missing?"
   },
   {
     "title": "Bringing the stages together",
