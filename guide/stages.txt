@@ -27,13 +27,13 @@ Bias setting|Idle current|Handover shape
 Explain how bias removes the dead band. Why is the smoothest-looking trace not sufficient evidence for a good bias setting? Why must the standing current and temperature be controlled in a real amplifier?
 Choosing output transistors|Device selection|10|C 1220 470 325 510|Check the stress on each device individually. The two transistors share a heatsink in the thermal exercise.
 Will a transistor rated above 35 W necessarily survive?
-Current, voltage and temperature have to be considered together. A loudspeaker can draw current even when its terminal voltage is falling.
-03 · Device comparison|experiment-03.html#sheets|03 · Cooling|experiment-03.html#cooling
-Restore the design values in 03. Use Find maximum heating and compare the power there with full output.
-Select a candidate pair. Compare the resistor and 45° lag cases. Identify where voltage and current are both substantial.
-Inspect the cooling section. Record the model assumptions and one manufacturer limit you still need to verify.
+In Stages 01–03 we established the load requirements, the output pair and Class AB bias. Now we must choose real devices. A transistor’s power rating is not the amplifier’s output power rating. Current, voltage, simultaneous stress and junction temperature all matter.
+Experiment 03 · Output requirements|experiment-03.html#requirements|Experiment 03 · Parts drawer|experiment-03.html#sheets|Experiment 03 · Safe operating area|experiment-03.html#soa-analysis|Experiment 03 · Thermal design|experiment-03.html#cooling|Chapter 10|book.html#chapter-10
+Find the maximum heating for a resistive load and compare with the 35 W design setting. Record both readings.
+Compare two candidate pairs and then the resistor and 45° lag stress conditions. Record the manufacturer evidence and what remains unverified.
+Compare heatsink settings and junction temperatures for the chosen candidates. Identify an exercise thermal budget.
 Candidate pair|Peak stress|Evidence needed
-Why can the most demanding heating test occur below full output power?
+Which pair would you investigate next for W&F 35, and why? Distinguish voltage/current ratings from simultaneous SOA, average heat from instantaneous power, and model predictions from actual device evidence. State what must be checked before selecting components or committing to a PCB.
 Driving the output bases|Drivers|3|C 928 424 620 566|QDU drives QOUTU. QDD drives QOUTD. The Q prefix identifies a transistor.
 Where will nearly three amps of load current come from?
 The output devices need base current. Estimate that demand at the operating current before deciding what the previous stage must supply.
