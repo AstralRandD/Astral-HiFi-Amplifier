@@ -132,14 +132,22 @@ const stages=[
   ],
   "caption": "Check the stress on each device individually. The two transistors share a heatsink in the thermal exercise.",
   "q": "Will a transistor rated above 35 W necessarily survive?",
-  "intro": "Current, voltage and temperature have to be considered together. A loudspeaker can draw current even when its terminal voltage is falling.",
+  "intro": "In Stages 01–03 we established the load requirements, the output pair and Class AB bias. Now we must choose real devices. A transistor’s power rating is not the amplifier’s output power rating. Current, voltage, simultaneous stress and junction temperature all matter.",
   "links": [
    [
-    "03 · Device comparison",
+    "Experiment 03 · Output requirements",
+    "experiment-03.html#requirements"
+   ],
+   [
+    "Experiment 03 · Parts drawer",
     "experiment-03.html#sheets"
    ],
    [
-    "03 · Cooling",
+    "Experiment 03 · Safe operating area",
+    "experiment-03.html#soa-analysis"
+   ],
+   [
+    "Experiment 03 · Thermal design",
     "experiment-03.html#cooling"
    ],
    [
@@ -148,16 +156,16 @@ const stages=[
    ]
   ],
   "tasks": [
-   "Restore the design values in 03. Use Find maximum heating and compare the power there with full output.",
-   "Select a candidate pair. Compare the resistor and 45° lag cases. Identify where voltage and current are both substantial.",
-   "Inspect the cooling section. Record the model assumptions and one manufacturer limit you still need to verify."
+   "Find the maximum heating for a resistive load and compare with the 35 W design setting. Record both readings.",
+   "Compare two candidate pairs and then the resistor and 45° lag stress conditions. Record the manufacturer evidence and what remains unverified.",
+   "Compare heatsink settings and junction temperatures for the chosen candidates. Identify an exercise thermal budget."
   ],
   "columns": [
    "Candidate pair",
    "Peak stress",
    "Evidence needed"
   ],
-  "review": "Why can the most demanding heating test occur below full output power?"
+  "review": "Which pair would you investigate next for W&F 35, and why? Distinguish voltage/current ratings from simultaneous SOA, average heat from instantaneous power, and model predictions from actual device evidence. State what must be checked before selecting components or committing to a PCB."
  },
  {
   "title": "Driving the output bases",
