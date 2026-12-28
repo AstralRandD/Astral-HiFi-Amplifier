@@ -24,6 +24,10 @@ header,.screen,footer,details,.bar,.card,nav{display:none!important}.paper{displ
 section+section{break-before:page}h2{font-size:19pt}h3,.question{font-size:11pt;margin:8px 0}p{margin:5px 0}
 .intro{display:grid;grid-template-columns:1fr 1fr;gap:4mm}figure svg{height:38mm}figcaption,.badge,.path,th{font-size:9pt}.task{padding:5px;gap:4px}.task input{width:12pt;height:12pt;margin:0}.review{padding:4px}textarea{display:none}.value{white-space:pre-wrap;overflow-wrap:anywhere;min-height:6mm}.review .value{min-height:22mm;border-bottom:1px solid #777}a{color:black}.path .on{border:1px solid black}.intro figure{padding:0;border:0}section{break-inside:auto}
 }
+
+.stage1 .path{flex-wrap:wrap;gap:5px}.stage1 .path span{min-width:92px;flex:1;padding:8px 5px}.mapcaption,.stage1-url{font-size:14px;color:#46626b;overflow-wrap:anywhere}.formula-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.formula-grid>div{background:#eef5f4;padding:9px 12px;border-radius:5px;font-size:16px}.stage1-measurements th[scope=row]{font-weight:600;text-align:left;background:#f5f7f4;padding:9px}.stage1-measurements td{padding:4px}.stage1-measurements textarea{min-height:35px}.calculator-figure{margin:12px 0;border:1px solid #d4ded8;padding:5px;border-radius:7px;background:#faf7ef}.calculator-figure img{display:block;width:100%;height:auto}.calculator-figure figcaption{padding:8px}.callout-key{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;padding-left:28px;margin:8px 0}.stage1-page2{margin-top:24px;border-top:1px solid #d4ded8;padding-top:12px}.stage1 .review{margin-top:12px}
+@media(max-width:600px){.callout-key,.formula-grid{grid-template-columns:1fr}.stage1 .path span{min-width:68px}.stage1-measurements th{font-size:12px}}
+@media print{.stage1 .formula-grid>div{font-size:10pt;padding:5px}.stage1 .path span{min-width:0;font-size:8pt;padding:4px 2px}.stage1 .path{flex-wrap:nowrap}.stage1 .mapcaption,.stage1-url{font-size:9pt}.stage1-measurements .value{min-height:10mm}.stage1-page2{break-before:page;margin:0;border:0;padding:0}.calculator-figure{max-width:170mm;margin:4px auto;padding:3px;break-inside:avoid}.calculator-figure img{width:100%;height:auto}.calculator-figure figcaption{font-size:9pt;padding:3px}.callout-key{font-size:9pt;line-height:1.2;gap:2px 12px;margin:4px 0}.stage1 .review .value{min-height:15mm}.stage1 .task{font-size:9.5pt}.stage1 .review{margin-top:4px}.stage1 .review h3{margin-top:3px}.stage1 .review p{margin:3px 0}.stage1 h3{break-after:avoid}.stage1{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style></head>
 <body><header><div><a href="index.html">← W&amp;F 35 home</a> &nbsp; · &nbsp; <a href="book.html">Textbook</a> &nbsp; · &nbsp; <a href="architecture.html#build-map">Circuit build-up</a>
 <h1>Student study guide</h1><p>Design a 35 W amplifier from the loudspeaker backwards.</p></div></header>
@@ -37,11 +41,11 @@ section+section{break-before:page}h2{font-size:19pt}h3,.question{font-size:11pt;
 <div id="current"></div>
 <nav id="move" aria-label="Stage navigation"></nav>
 <div class="card"><h3>Print and keep your work</h3>
-<div class="bar"><button id="printStage">Print this stage</button><button id="printAll">Print complete study guide</button><a class="btn primary" href="WF35-Student-Workbook.pdf" download>Download complete PDF</a></div>
-<p>Print from this page to include your entries. The 16-page A4 PDF is a blank workbook with QR codes, a contents page and a progress record.</p>
+<div class="bar"><button id="printStage">Print this stage</button><button id="printAll">Print complete study guide</button><a class="btn primary" href="WF35-Student-Workbook.pdf" download>Download original PDF · 1.0</a></div>
+<p>Print from this page to include your entries. The original 16-page PDF is Edition 1.0. For the revised Stage 01 (trial 1.1), select Stage 01 and choose Print this stage; the two-page worksheet includes the annotated calculator. The other 12 stages remain unchanged.</p>
 <button id="export">Save my notebook (.txt)</button>
 <small>Your notes stay on this device. Save a copy before clearing browser data.</small></div>
-<footer><a href="index.html">Amplifier home</a> · <a href="dashboard.html">Project dashboard</a> · Edition 1.0 · 27 December 2026</footer>
+<footer><a href="index.html">Amplifier home</a> · <a href="dashboard.html">Project dashboard</a> · Stage 01 trial 1.1 · 28 December 2026</footer>
 <noscript>Enable JavaScript to use the notebook or <a href="WF35-Student-Workbook.pdf">read the complete workbook</a>.</noscript>
 </main>
-<script src="guide/data.js"></script><script src="guide/guide.js"></script></body></html>
+<script src="guide/data.js?v=1.1"></script><script src="guide/guide.js?v=1.1"></script></body></html>
