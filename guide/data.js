@@ -28,9 +28,9 @@ const stages=[
    ]
   ],
   "tasks": [
-   "Calculate the four predicted values by hand using the formulae below. Record them before opening the calculator.",
-   "Open Experiment 03 at the calculator. Click Restore design and check Each rail = 30 V, Load magnitude = 8 Ω and Resistive output = 35 W. Read the four result boxes (5–8) in Figure 2 and record them alongside your predictions.",
-   "Compare the two columns: do the readings agree to two decimal places? If not, check units, settings and rounding. Explain why the remaining rail headroom matters."
+   "Calculate the four predicted values using the formulae above. Record them before opening the calculator.",
+   "Click Restore design in Experiment 03. Confirm 30 V per rail, 8 Ω and 35 W, then record readings 5–8 from the calculator.",
+   "Compare the predictions with the calculator readings to two decimal places. Explain why rail headroom matters."
   ],
   "columns": [
    "Output power",
