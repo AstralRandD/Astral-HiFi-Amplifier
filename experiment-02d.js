@@ -75,13 +75,24 @@ function files(k){
  put('exportInfo','All three files are set for approximately '+power+' W into 8 Ω at 1 kHz. Select another power on the bench above to change the downloads.');
 }
 const row=(cells,active=false)=>'<tr'+(active?' class="chosen"':'')+'><th scope="row">'+cells[0]+'</th>'+cells.slice(1).map(t=>'<td>'+t+'</td>').join('')+'</tr>';
+function harmonicSpectrum(d,p){
+ if(!el('spectrum'))return;
+ const n=d.y.length-1,rms=Array.from({length:10},(_,j)=>{const h=j+1;let re=0,im=0;for(let i=0;i<n;i++){const a=2*Math.PI*h*i/n;re+=d.y[i]*Math.cos(a);im-=d.y[i]*Math.sin(a)}return Math.SQRT2*Math.hypot(re,im)/n}),fund=rms[0],res=Math.hypot(...rms.slice(1)),rp=rms.map(x=>100*x/fund),calc=100*res/fund;
+ put('spectrumCondition',names[mode]+' · '+p+' W');put('fundRms',fund.toFixed(4)+' V');put('distRms',(res*1000).toFixed(4)+' mV');put('specThd',pct(calc));put('specReference',pct(d.thd));
+ el('harmonicRows').innerHTML=rms.slice(1).map((v,i)=>row(['H'+(i+2),(1000*v).toFixed(6),rp[i+1].toFixed(7)+'%'])).join('');
+ const Y=q=>295-246*(Math.log10(Math.max(1e-6,q))+6)/7;
+ let s=label(73,20,'% of H1 · log scale','start')+label(282,341,'Harmonic number (1 kHz × n)');
+ for(let i=-6;i<=1;i++){const q=10**i;s+=line(73,Y(q),497,Y(q))+label(64,Y(q)+5,i<0?q.toFixed(-i):q,'end')}
+ for(let i=1;i<10;i++){const x=73+(i-.5)*424/9,y=Y(rp[i]);s+='<rect x="'+(x-12)+'" y="'+y+'" width="24" height="'+Math.max(0,295-y)+'" rx="2" fill="'+colors[mode]+'"/>'+label(x,316,i+1)}
+ el('spectrum').innerHTML=s;
+}
 function render(){
  const k=+el('level').value,p=powers[k],d=curves[mode][k],c=curves[2][k];
  if(p<28)el('expand').checked=false;
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.mode===mode)));
  put('watts',p+' W');el('level').setAttribute('aria-valuetext',p+' watts');
  put('thd',pct(d.thd));put('vin',f(d.a,4)+' V');put('low',f(d.lo,3)+' V');put('high',f(d.hi,3)+' V');
- powerGraph(k);scope(d);
+ powerGraph(k);scope(d);harmonicSpectrum(d,p);
  const tip=d.vce<.2?'The negative peak is flattening. Increase the power one step and compare the two peaks.':p<5?'The remaining error is hard to see on the full voltage scale. Switch to magnified distortion.':'Compare this reading with the other loads at the same power. Watch what happens to the minimum QVAS voltage.';
  put('finding',names[mode]+' at '+p+' W · QVAS has '+f(d.vce,3)+' V left at its closest approach to saturation. '+(p===42?'This is overload. Reduce the power to see the negative peak recover.':tip));
  el('compare').innerHTML=curves.map((arr,j)=>{
