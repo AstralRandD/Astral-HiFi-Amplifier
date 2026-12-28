@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1430" width="1800" height="1430">
+<title>W&amp;F 35 · Experimental Revision C, one channel</title>
+<style>text{font-family:Arial,sans-serif;font-size:21px;fill:#152d3c}.n{font-weight:bold}.h{font-weight:bold;font-size:26px}.a{fill:#a34016;font-weight:bold}.s{font-size:18px}</style>
+<rect width="1800" height="1430" fill="white"/><rect x="399" y="110" width="522" height="401" rx="16" fill="#fff1db" stroke="#bf5a23" stroke-dasharray="10 6" stroke-width="2"/>
+<g fill="none" stroke="#152d3c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 95H1730M50 1200H1730"/>
+<text x="50" y="68" stroke="none" class="h" text-anchor="start">VP   +30 V</text>
+<text x="50" y="1237" stroke="none" class="h" text-anchor="start">VN   −30 V</text>
+<text x="365" y="66" stroke="none" class="h" text-anchor="middle">01   Input pair</text>
+<text x="740" y="66" stroke="none" class="h" text-anchor="middle">02   VAS + bias</text>
+<text x="1070" y="66" stroke="none" class="h" text-anchor="middle">03   Drivers</text>
+<text x="1430" y="66" stroke="none" class="h" text-anchor="middle">04   Output</text>
+<path d="M335 95V355M1070 95V355M1370 95V355"/>
+<circle cx="335" cy="95" r="5.5" fill="#152d3c" stroke="none"/>
+<circle cx="510" cy="95" r="5.5" fill="#152d3c" stroke="none"/>
+<circle cx="760" cy="95" r="5.5" fill="#152d3c" stroke="none"/>
+<circle cx="1070" cy="95" r="5.5" fill="#152d3c" stroke="none"/>
+<circle cx="1370" cy="95" r="5.5" fill="#152d3c" stroke="none"/>
+<path d="M510 95V155M510 255V464M615 205H640V289H760M510 352H655M760 95V302M760 402V520"/>
+<g transform="translate(570 205) scale(-1 -1)"><circle cx="21" cy="0" r="46" fill="white"/><path d="M-45 0H0M0 -30V30M0 -14L60 -50M0 14L60 50"/>
+<path fill="#152d3c" d="M12 21l19 2 -8 13z"/></g>
+<text x="546" y="142" stroke="none" class="n" text-anchor="middle">QREG</text>
+<text x="543" y="211" stroke="none" class="s" text-anchor="middle">PNP</text>
+<g transform="translate(700 352) scale(1 -1)"><circle cx="21" cy="0" r="46" fill="white"/><path d="M-45 0H0M0 -30V30M0 -14L60 -50M0 14L60 50"/>
+<path fill="#152d3c" d="M12 21l19 2 -8 13z"/></g>
+<text x="795" y="359" stroke="none" class="n" text-anchor="start">QCS</text>
+<text x="727" y="358" stroke="none" class="s" text-anchor="middle">PNP</text>
+<circle cx="760" cy="289" r="5.5" fill="#152d3c" stroke="none"/>
+<circle cx="510" cy="352" r="5.5" fill="#152d3c" stroke="none"/>
+<rect x="746" y="155" width="28" height="70" fill="white"/>
+<text x="786" y="186" stroke="none" class="n" text-anchor="start">RS</text>
+<text x="786" y="211" stroke="none" class="v" text-anchor="start">62 Ω</text>
+<rect x="496" y="377" width="28" height="70" fill="white"/>
+<text x="536" y="408" stroke="none" class="n" text-anchor="start">RSET</text>
+<text x="536" y="433" stroke="none" class="v" text-anchor="start">24 kΩ</text>
+<path d="M510 464v12m-22 0h44m-37 9h30m-23 9h16"/>
+<text x="461" y="340" stroke="none" class="a" text-anchor="start">NB</text>
+<text x="776" y="291" stroke="none" class="a" text-anchor="start">ES</text>
+<g transform="translate(0 260)">
+<g transform="translate(180 425) scale(1 -1)"><circle cx="21" cy="0" r="46" fill="white"/><path d="M-45 0H0M0 -30V30M0 -14L60 -50M0 14L60 50"/>
+<path fill="#152d3c" d="M12 21l19 2 -8 13z"/></g>
+<text x="200" y="362" stroke="none" class="n" text-anchor="middle">QIN</text>
+<text x="207" y="431" stroke="none" class="s" text-anchor="middle">PNP</text>
+<g transform="translate(490 425) scale(-1 -1)"><circle cx="21" cy="0" r="46" fill="white"/><path d="M-45 0H0M0 -30V30M0 -14L60 -50M0 14L60 50"/>
+<path fill="#152d3c" d="M12 21l19 2 -8 13z"/></g>
+<text x="466" y="362" stroke="none" class="n" text-anchor="middle">QFB</text>
+<text x="463" y="431" stroke="none" class="s" text-anchor="middle">PNP</text>
+<path d="M240 375V315H430V375M335 315V95"/>
+<circle cx="335" cy="315" r="5.5" fill="#152d3c" stroke="none"/>
+<rect x="321" y="167" width="28" height="70" fill="white"/>
+<text x="309" y="198" stroke="none" class="n" text-anchor="end">RTAIL</text>
+<text x="309" y="223" stroke="none" class="v" text-anchor="end">15 kΩ</text>
+<path d="M135 425H80V556M80 624V660"/>
+<circle cx="80" cy="590" r="34"/>
+<path d="M58 590q11 -32 22 0t22 0"/>
+<path d="M80 660v12m-22 0h44m-37 9h30m-23 9h16"/>
+<text x="80" y="730" stroke="none" class="n" text-anchor="middle">VIN</text>
+<text x="80" y="756" stroke="none" class="v" text-anchor="middle">1 kHz</text>
+<path d="M535 425H549"/>
+<circle cx="549" cy="425" r="6" fill="white"/>
+<text x="549" y="411" stroke="none" class="n" text-anchor="middle">FB</text>
+<path d="M240 475V940M430 475V940"/>
+<rect x="226" y="768" width="28" height="70" fill="white"/>
+<text x="266" y="799" stroke="none" class="n" text-anchor="start">RC1</text>
+<text x="266" y="824" stroke="none" class="v" text-anchor="start">3.3 kΩ</text>
+<rect x="416" y="768" width="28" height="70" fill="white"/>
+<text x="456" y="799" stroke="none" class="n" text-anchor="start">RC2</text>
+<text x="456" y="824" stroke="none" class="v" text-anchor="start">3.3 kΩ</text>
+<circle cx="240" cy="940" r="5.5" fill="#152d3c" stroke="none"/>
+<circle cx="430" cy="940" r="5.5" fill="#152d3c" stroke="none"/>
+<circle cx="760" cy="940" r="5.5" fill="#152d3c" stroke="none"/>
+<circle cx="1070" cy="940" r="5.5" fill="#152d3c" stroke="none"/>
+<circle cx="1370" cy="940" r="5.5" fill="#152d3c" stroke="none"/>
+<path d="M240 602H310"/>
+<circle cx="240" cy="602" r="5.5" fill="#152d3c" stroke="none"/>
+<circle cx="310" cy="602" r="6" fill="white"/>
+<text x="310" y="588" stroke="none" class="n" text-anchor="middle">C1</text>
+<text x="451" y="550" stroke="none" class="n" text-anchor="start">C2</text>
+<path d="M760 260V385M760 485V710M760 810V940"/>
+<g transform="translate(700 435) scale(1 1)"><circle cx="21" cy="0" r="46" fill="white"/><path d="M-45 0H0M0 -30V30M0 -14L60 -50M0 14L60 50"/>
+<path fill="#152d3c" d="M49 43l-19 -2 8 -13z"/></g>
+<text x="720" y="372" stroke="none" class="n" text-anchor="middle">QBIAS</text>
+<text x="727" y="441" stroke="none" class="s" text-anchor="middle">NPN</text>
+<path d="M580 260H760M580 260V650H760M580 435H655"/>
+<rect x="566" y="305" width="28" height="70" fill="white"/>
+<text x="606" y="336" stroke="none" class="n" text-anchor="start">RCB</text>
+<text x="606" y="361" stroke="none" class="v" text-anchor="start">2.7 kΩ</text>
+<rect x="566" y="470" width="28" height="70" fill="white"/>
+<text x="606" y="501" stroke="none" class="n" text-anchor="start">RFIX</text>
+<text x="606" y="526" stroke="none" class="v" text-anchor="start">1 kΩ</text>
+<rect x="566" y="561" width="28" height="70" fill="white"/>
+<text x="606" y="586" stroke="none" class="n" text-anchor="start">RV1</text>
+<text x="606" y="617" stroke="none" class="v" text-anchor="start">250 Ω</text>
+<path d="M580 650H682V596H598"/>
+<path d="M610 588L598 596L610 604"/>
+<circle cx="580" cy="260" r="5.5" fill="#152d3c" stroke="none"/>
+<circle cx="580" cy="435" r="5.5" fill="#152d3c" stroke="none"/>
+<circle cx="580" cy="650" r="5.5" fill="#152d3c" stroke="none"/>
+<circle cx="760" cy="260" r="5.5" fill="#152d3c" stroke="none"/>
+<circle cx="760" cy="650" r="5.5" fill="#152d3c" stroke="none"/>
+<text x="592" y="417" stroke="none" class="a" text-anchor="start">BX</text>
+<text x="777" y="247" stroke="none" class="a" text-anchor="start">BU</text>
+<text x="777" y="638" stroke="none" class="a" text-anchor="start">VAS</text>
+<g transform="translate(700 760) scale(1 1)"><circle cx="21" cy="0" r="46" fill="white"/><path d="M-45 0H0M0 -30V30M0 -14L60 -50M0 14L60 50"/>
+<path fill="#152d3c" d="M49 43l-19 -2 8 -13z"/></g>
+<text x="789" y="760" stroke="none" class="n" text-anchor="start">QVAS</text>
+<text x="727" y="766" stroke="none" class="s" text-anchor="middle">NPN</text>
+<rect x="746" y="842" width="28" height="70" fill="white"/>
+<text x="786" y="873" stroke="none" class="n" text-anchor="start">RVE</text>
+<text x="786" y="898" stroke="none" class="v" text-anchor="start">270 Ω</text>
+<path d="M655 760H550M600 760V701H666M686 701H760M666 679V723M686 679V723"/>
+<circle cx="600" cy="760" r="5.5" fill="#152d3c" stroke="none"/>
+<circle cx="760" cy="701" r="5.5" fill="#152d3c" stroke="none"/>
+<circle cx="550" cy="760" r="6" fill="white"/>
+<text x="550" y="746" stroke="none" class="n" text-anchor="middle">C1</text>
+<text x="615" y="813" stroke="none" class="n" text-anchor="middle">CCOMP</text>
+<text x="615" y="837" stroke="none" class="v" text-anchor="middle">150 pF</text>
+<g transform="translate(1010 260) scale(1 1)"><circle cx="21" cy="0" r="46" fill="white"/><path d="M-45 0H0M0 -30V30M0 -14L60 -50M0 14L60 50"/>
+<path fill="#152d3c" d="M49 43l-19 -2 8 -13z"/></g>
+<text x="1030" y="197" stroke="none" class="n" text-anchor="middle">QDU</text>
+<text x="1037" y="266" stroke="none" class="s" text-anchor="middle">NPN</text>
+<g transform="translate(1010 650) scale(1 -1)"><circle cx="21" cy="0" r="46" fill="white"/><path d="M-45 0H0M0 -30V30M0 -14L60 -50M0 14L60 50"/>
+<path fill="#152d3c" d="M12 21l19 2 -8 13z"/></g>
+<text x="1030" y="587" stroke="none" class="n" text-anchor="middle">QDD</text>
+<text x="1037" y="656" stroke="none" class="s" text-anchor="middle">PNP</text>
+<path d="M1070 95V210M1070 700V940"/>
+<g transform="translate(1310 310) scale(1 1)"><circle cx="21" cy="0" r="46" fill="white"/><path d="M-45 0H0M0 -30V30M0 -14L60 -50M0 14L60 50"/>
+<path fill="#152d3c" d="M49 43l-19 -2 8 -13z"/></g>
+<text x="1330" y="247" stroke="none" class="n" text-anchor="middle">QOUTU</text>
+<text x="1337" y="316" stroke="none" class="s" text-anchor="middle">NPN</text>
+<g transform="translate(1310 600) scale(1 -1)"><circle cx="21" cy="0" r="46" fill="white"/><path d="M-45 0H0M0 -30V30M0 -14L60 -50M0 14L60 50"/>
+<path fill="#152d3c" d="M12 21l19 2 -8 13z"/></g>
+<text x="1330" y="683" stroke="none" class="n" text-anchor="middle">QOUTD</text>
+<text x="1337" y="606" stroke="none" class="s" text-anchor="middle">PNP</text>
+<path d="M1370 95V260M1370 650V940"/>
+<path d="M760 260H965M760 650H965M1070 310H1265M1070 600H1265"/>
+<text x="1140" y="297" stroke="none" class="n" text-anchor="start">BOUTU</text>
+<text x="1140" y="587" stroke="none" class="n" text-anchor="start">BOUTD</text>
+<path d="M1370 360V550M1370 455H1630V667"/>
+<circle cx="1370" cy="455" r="5.5" fill="#152d3c" stroke="none"/>
+<rect x="1356" y="371" width="28" height="70" fill="white"/>
+<text x="1396" y="402" stroke="none" class="n" text-anchor="start">REU</text>
+<text x="1396" y="427" stroke="none" class="v" text-anchor="start">0.22 Ω</text>
+<rect x="1356" y="470" width="28" height="70" fill="white"/>
+<text x="1396" y="501" stroke="none" class="n" text-anchor="start">RED</text>
+<text x="1396" y="526" stroke="none" class="v" text-anchor="start">0.22 Ω</text>
+<rect x="1616" y="531" width="28" height="70" fill="white"/>
+<text x="1656" y="562" stroke="none" class="n" text-anchor="start">RLOAD</text>
+<text x="1656" y="587" stroke="none" class="v" text-anchor="start">8 Ω</text>
+<path d="M1630 667v12m-22 0h44m-37 9h30m-23 9h16"/>
+<text x="1560" y="440" stroke="none" class="h" text-anchor="start">OUT</text>
+<path d="M1630 455V334H1570M1500 334H1460V145"/>
+<circle cx="1630" cy="455" r="5.5" fill="#152d3c" stroke="none"/>
+<rect x="1500" y="320" width="70" height="28"/>
+<text x="1535" y="300" stroke="none" class="n" text-anchor="middle">RF · 24 kΩ</text>
+<rect x="1446" y="175" width="28" height="70" fill="white"/>
+<text x="1486" y="206" stroke="none" class="n" text-anchor="start">RG</text>
+<text x="1486" y="231" stroke="none" class="v" text-anchor="start">1 kΩ</text>
+<path d="M1460 145H1660V190"/>
+<path d="M1660 190v12m-22 0h44m-37 9h30m-23 9h16"/>
+<path d="M1460 275H1425"/>
+<circle cx="1460" cy="275" r="5.5" fill="#152d3c" stroke="none"/>
+<circle cx="1425" cy="275" r="6" fill="white"/>
+<text x="1425" y="261" stroke="none" class="n" text-anchor="middle">FB</text>
+<text x="1620" y="809" stroke="none" class="n" text-anchor="middle">Nominal gain 25</text>
+<text x="1620" y="841" stroke="none" class="v" text-anchor="middle">1 + RF / RG</text>
+<path d="M30 1003H1770M1140 1003V1145M1500 1003V1145"/>
+<text x="54" y="1050" stroke="none" class="h" text-anchor="start">QREG and QCS replace the 3 kΩ VAS load</text>
+<text x="54" y="1090" stroke="none" class="v" text-anchor="start">C1 and FB labels join matching nodes. RV1 wiper is strapped to the VAS end.</text>
+<text x="54" y="1126" stroke="none" class="v" text-anchor="start">Generic transistors · No protection or self-heating model · For simulation only</text>
+<text x="1170" y="1050" stroke="none" class="h" text-anchor="start">Astral College</text>
+<text x="1170" y="1090" stroke="none" class="n" text-anchor="start">W&amp;F 35 · One channel</text>
+<text x="1170" y="1126" stroke="none" class="v" text-anchor="start">35 W / 8 Ω target</text>
+<text x="1530" y="1050" stroke="none" class="h" text-anchor="start">WF35-01 · Rev C</text>
+<text x="1530" y="1090" stroke="none" class="a" text-anchor="start">Experimental</text>
+<text x="1530" y="1126" stroke="none" class="v" text-anchor="start">27 Dec 2026</text>
+</g></g><circle cx="45" cy="842" r="23" fill="#9c3429" stroke="white" stroke-width="3"/><text x="45" y="850" text-anchor="middle" style="font:bold 24px Arial;fill:white">1</text><circle cx="327" cy="865" r="23" fill="#9c3429" stroke="white" stroke-width="3"/><text x="327" y="873" text-anchor="middle" style="font:bold 24px Arial;fill:white">2</text><circle cx="820" cy="1004" r="23" fill="#9c3429" stroke="white" stroke-width="3"/><text x="820" y="1012" text-anchor="middle" style="font:bold 24px Arial;fill:white">3</text><circle cx="946" cy="506" r="23" fill="#9c3429" stroke="white" stroke-width="3"/><text x="946" y="514" text-anchor="middle" style="font:bold 24px Arial;fill:white">4</text><circle cx="1297" cy="590" r="23" fill="#9c3429" stroke="white" stroke-width="3"/><text x="1297" y="598" text-anchor="middle" style="font:bold 24px Arial;fill:white">5</text><circle cx="1700" cy="711" r="23" fill="#9c3429" stroke="white" stroke-width="3"/><text x="1700" y="719" text-anchor="middle" style="font:bold 24px Arial;fill:white">6</text><circle cx="1552" cy="548" r="23" fill="#9c3429" stroke="white" stroke-width="3"/><text x="1552" y="556" text-anchor="middle" style="font:bold 24px Arial;fill:white">7</text><circle cx="846" cy="359" r="23" fill="#9c3429" stroke="white" stroke-width="3"/><text x="846" y="367" text-anchor="middle" style="font:bold 24px Arial;fill:white">8</text><circle cx="650" cy="674" r="23" fill="#9c3429" stroke="white" stroke-width="3"/><text x="650" y="682" text-anchor="middle" style="font:bold 24px Arial;fill:white">9</text></svg>
