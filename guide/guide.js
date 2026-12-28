@@ -512,10 +512,21 @@ $('current').oninput=e=>{
  if(!failed)$('save').textContent='Saved in this browser on this device.';
 };
 $('printStage').onclick=()=>window.print();
-let printing=false;
-function restore(){if(printing){$('current').innerHTML=stage(active);printing=false}}
-window.addEventListener('afterprint',restore);
-$('printAll').onclick=()=>{printing=true;$('current').innerHTML=all.map(stage).join('');try{window.print()}finally{restore()}};
+function showCompleteWorkbook(){
+ document.body.classList.add('complete-workbook');
+ document.title='Complete student workbook · W&F 35';
+ $('current').innerHTML=all.map(n=>stage(n)).join('');
+ $('current').querySelectorAll('textarea').forEach(el=>el.readOnly=true);
+ $('current').querySelectorAll('input').forEach(el=>el.disabled=true);
+ const btn=$('fullPrint'), status=$('fullPrintStatus');
+ const images=[...$('current').querySelectorAll('img')];
+ Promise.all(images.map(async img=>{try{await img.decode();return true}catch{return false}})).then(results=>{
+  const missing=results.filter(ok=>!ok).length;
+  status.textContent=missing?missing+' illustration(s) failed to load. Reload before printing.':all.length+' stages and '+images.length+' illustrations loaded. Ready to print or save as PDF.';
+  btn.disabled=missing>0;
+ });
+ btn.onclick=()=>window.print();
+}
 $('export').onclick=()=>{
  const text=all.map(n=>{
  const d=stages[n-1],v=state[n];
@@ -532,5 +543,5 @@ $('export').onclick=()=>{
  }).join('\n\n');
  const a=document.createElement('a');a.download='WF35-my-notebook.txt';a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 };
-window.addEventListener('hashchange',show);show();
+if(new URLSearchParams(location.search).get('print')==='all'){showCompleteWorkbook()}else{window.addEventListener('hashchange',show);show()}
 })();
