@@ -18,13 +18,13 @@ Input peak|Output peak|Conducting device
 Why is an emitter follower useful despite its voltage gain being close to one? Why does the output remain at zero briefly, and why does the fraction of the cycle affected fall when the input increases? The next stage will introduce Class AB bias.
 Crossover and Class AB|Output stage|2|C 1346 618 187 197|The two 0.22 Ω resistors give us a way to infer the output currents from small voltage drops.
 Can we remove the notch without wasting too much power?
-A little bias starts conduction before the other transistor switches off. More bias also increases the current drawn with no music playing.
-02 · Class AB|experiment-02.html|01 · Compare Class B|experiment-01.html
-Choose Class B with an 8 Ω load. Keep the signal and load unchanged for the next two readings.
-Compare Under-biased and Class AB. Magnify the zero crossing and look at the current in each transistor.
-Try Too much bias in the simulation. Record what happens to standing current and the overlap in conduction.
+In Stage 02 we saw the dead band in a Class B output pair. Class AB applies a small DC voltage between the two bases so that each transistor starts conducting before the other switches off. This can reduce crossover distortion, but it also draws standing (quiescent) current when there is no signal.
+Experiment 02 · Class AB setup|experiment-02.html#setup|01 · Compare Class B|experiment-01.html|Chapter 2|book.html#chapter-2
+Select Class B · no bias, check the fixed settings and record the first row at 0°.
+Repeat for Under-biased and Class AB · nominal. Compare the transfer curves and currents at 0°.
+Try Too much bias in the model and record the last row. Compare idle dissipation with nominal bias.
 Bias setting|Idle current|Handover shape
-Why is the smoothest looking trace insufficient evidence for a good bias setting?
+Explain how bias removes the dead band. Why is the smoothest-looking trace not sufficient evidence for a good bias setting? Why must the standing current and temperature be controlled in a real amplifier?
 Choosing output transistors|Device selection|10|C 1220 470 325 510|Check the stress on each device individually. The two transistors share a heatsink in the thermal exercise.
 Will a transistor rated above 35 W necessarily survive?
 Current, voltage and temperature have to be considered together. A loudspeaker can draw current even when its terminal voltage is falling.
