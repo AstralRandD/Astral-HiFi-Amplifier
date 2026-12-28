@@ -85,6 +85,40 @@ function stage(n){
  ${Object.keys(v).some(k=>/^m[0-2][0-2]$/.test(k)&&v[k])?'<details><summary>Previous Stage 02 entries (Edition 1.0)</summary><p>Original table entries are retained:</p><pre>'+esc([0,1,2].map(r=>[0,1,2].map(j=>v['m'+r+j]||'').join(' | ')).join('\\n'))+'</pre></details>':''}
  <div class="bar"><button onclick="window.print()">Print revised Stage 02</button><a href="book.html#chapter-2">Read Chapter 2</a><a href="experiment-01.html#spice">Optional LTspice practical</a><a href="#progress">All stages</a></div></div></section>`;
  }
+ if(n===3){
+ const lab='https://astralrandd.github.io/Astral-HiFi-Amplifier/experiment-02.html#setup';
+ const presets=['Class B · no bias (0.00 V)','Under-biased (1.20 V)','Class AB · nominal (1.40 V)','Too much bias (1.60 V)'];
+ const readings=['NPN / PNP at 0° (mA)','Idle device current (mA each)','Idle power · pair (W)','Illustrative harmonics (%)','Central trace shape'];
+ return `<section class="stage3"><div class="badge">W&amp;F 35 · Stage 03 / 13 · Revised trial 1.3</div>
+ <h2>Crossover and Class AB</h2><p class="question">${esc(d.q)}</p>
+ <p>${esc(d.intro)}</p>
+ <div class="path" aria-label="Simplified amplifier map, output pair highlighted"><span>Signal input</span> → <span>Input pair</span> → <span>Voltage amplifier (VAS)</span> → <span>Drivers</span> → <span class="on">Output pair</span> → <span>Load: 8 Ω</span></div>
+ <p class="mapcaption"><strong>Figure 1.</strong> We are still investigating the output pair. <a href="architecture.html#output">View the full amplifier map</a>. The bias circuit itself will be investigated later.</p>
+ <h3>1. Set up the Class AB experiment</h3>
+ <p>Open <a href="${lab}">Experiment 02 · The Class AB Output Stage</a>. This is workbook Stage 03, not Experiment 03. Find <strong>1 · Set up the experiment</strong> and click <strong>Class B · no bias</strong> (1), not Reset controls.</p>
+ <p class="stage1-url">${lab}</p>
+ <figure class="calculator-figure stage3-setup"><img src="guide/stage03-setup.svg" alt="Actual Class AB experiment setup showing Class B preset with zero base bias, 2 V peak, 25 degrees, 0.22 ohm resistors, 8 ohm load and tracking off."><figcaption><strong>Figure 2.</strong> Start here. These are the settings for the Class B baseline.</figcaption></figure>
+ <ol class="callout-key"><li>Four bias presets to compare</li><li>Base-to-base bias (changes with preset)</li><li>Driver-centre signal: 2 V peak</li><li>Junction temperature: 25 °C</li><li>Emitter resistor: 0.22 Ω each</li><li>Resistive load: 8 Ω</li><li>Temperature tracking: unchecked</li></ol>
+ <p>Leave settings 3–7 unchanged throughout. The preset buttons set them automatically. The 2 V peak signal is applied to the model driver centre, not the input of the complete 35 W amplifier.</p>
+ <div class="stage3-page2"><h3>2. Find the crossover and current readings</h3>
+ <p>In <a href="experiment-02.html#transistor-currents">2 · Follow the transistor currents</a>, pause animation if running and move the phase slider to <b>0°</b> (8). Observe the NPN/PNP status (9) and read the two currents (10). In <a href="experiment-02.html#crossover">4 · Magnifying the crossover region</a>, the orange line is actual output versus instantaneous drive; the dashed line is ideal. Examine the centre (11), where drive is zero.</p>
+ <figure class="calculator-figure stage3-result"><img src="guide/stage03-classb.svg" alt="Class B at zero degrees with both transistors off, orange transfer curve flat through zero and idle current zero."><figcaption><strong>Figure 3.</strong> Class B: both devices off at zero. The flat section of the orange line is the dead band.</figcaption></figure>
+ <figure class="calculator-figure stage3-result"><img src="guide/stage03-classab.svg" alt="Nominal Class AB at zero degrees; both devices conducting and the orange transfer curve is nearly straight."><figcaption><strong>Figure 4.</strong> Nominal Class AB: both devices conducting at zero; the transfer curve is nearly straight. Figures 3–4 show selected panels from the same simulator.</figcaption></figure>
+ <ol class="callout-key" start="8"><li>Phase slider: 0°</li><li>NPN / PNP conduction status</li><li>Instantaneous current in each device</li><li>Transfer curve near zero (orange)</li><li>Idle device current (each)</li><li>Idle power · transistor pair</li><li>Illustrative harmonics 2–9</li></ol></div>
+ <div class="stage3-page3"><h3>3. Make a controlled comparison</h3>
+ <p>Read boxes 12–14 in <a href="experiment-02.html#model-measurements">5 · Measurements from the model</a>. These show the standing current, the heat dissipated by the two transistors at idle, and a model harmonic percentage. Do not confuse idle power with average heating while a signal is applied.</p>
+ <p><b>Class B:</b> Return to the first preset and record row 1. <b>Under-biased:</b> click the second preset and record row 2. <b>Class AB · nominal:</b> click the third preset and record row 3. Check the phase is 0° each time. Does the flat part shrink? At nominal bias, briefly move the cursor to 90° and 270° to examine which device supplies the greater current; return to 0°.</p>
+ ${tick(0,d.tasks[0])}
+ ${tick(1,d.tasks[1])}
+ <p><b>Too much bias:</b> click the fourth preset and record row 4. Keep the same settings. Compare idle power and harmonic percentage with nominal Class AB. Does improving the trace justify the extra heat?</p>
+ ${tick(2,d.tasks[2])}
+ <table class="stage3-table"><thead><tr><th>Preset / base bias</th><th>NPN / PNP at 0° (mA)</th><th>Idle device current (mA each)</th><th>Idle pair power (W)</th><th>Model harmonics (%)</th><th>Central trace shape</th></tr></thead><tbody>${presets.map((p,i)=>'<tr><th scope="row">'+p+'</th>'+readings.map((m,j)=>'<td>'+field('bias'+i+j,p+' '+m,2)+'</td>').join('')+'</tr>').join('')}</tbody></table>
+ <p class="mapcaption">Use words such as flat, narrower flat section or nearly straight for the trace shape. Model harmonics are illustrative, not measured THD, and are not directly comparable with the finished amplifier’s distortion target.</p>
+ <div class="review"><h3>My engineering notebook</h3><p>${esc(d.review)}</p>${field('notes','Answer and personal notes',4)}${tick(3,'I can explain the trade-off between crossover distortion and standing current.')}</div>
+ <p><b>Important:</b> These are idealised browser experiments, not actual hardware bias settings. The real bias voltage, safe quiescent current and thermal stability remain to be designed and verified. Stage 04 will investigate output transistor selection and Stage 06 will return to thermal bias control.</p>
+ ${Object.keys(v).some(k=>/^m[0-2][0-2]$/.test(k)&&v[k])?'<details><summary>Previous Stage 03 entries (Edition 1.0)</summary><p>Original table entries are retained:</p><pre>'+esc([0,1,2].map(r=>[0,1,2].map(j=>v['m'+r+j]||'').join(' | ')).join('\\n'))+'</pre></details>':''}
+ <div class="bar"><button onclick="window.print()">Print revised Stage 03</button><a href="book.html#chapter-2">Read Chapter 2</a><a href="#progress">All stages</a></div></div></section>`;
+ }
  return `<section><div class="badge">W&amp;F 35 · Stage ${number(n)} / 13 · ${d.area}</div>
  <h2>${esc(d.title)}</h2><p class="question">${esc(d.q)}</p>
  <div class="path" aria-label="Signal direction">${['Input','VAS','Drivers','Outputs','Load'].map((p,i)=>'<span class="'+(paths[n-1].includes(i)?'on':'')+'">'+p+'</span>').join(' → ')}</div>
@@ -131,6 +165,7 @@ $('export').onclick=()=>{
  const d=stages[n-1],v=state[n];
  if(n===1)return [n+'. '+d.title,...d.tasks.concat('Review').map((s,i)=>(v['t'+i]?'[x] ':'[ ] ')+s),'Quantity | Prediction | Calculator reading',...['RMS voltage (V)','Peak voltage (V)','Peak current (A)','Rail headroom (V)'].map((m,i)=>[m,v['pred'+i]||'',v['read'+i]||''].join(' | ')),d.review,v.notes||'', 'Previous Edition 1.0 entries: '+[0,1,2].map(r=>[0,1,2].map(j=>v['m'+r+j]||'').join(' | ')).join('; ')].join('\n');
  if(n===2)return [n+'. '+d.title,...d.tasks.concat('Review').map((s,i)=>(v['t'+i]?'[x] ':'[ ] ')+s),'Phase | OUT V | signed load A | Q1 A magnitude | Q2 A magnitude',...['90°','270°'].map((p,i)=>[p,...[0,1,2,3].map(j=>v['peak'+i+j]||'')].join(' | ')),'Input peak | Both off % | µs per crossing | OUT V at 180°',...['2 V','5 V'].map((p,i)=>[p,...[0,1,2].map(j=>v['cross'+i+j]||'')].join(' | ')),d.review,v.notes||'','Previous Edition 1.0 entries: '+[0,1,2].map(r=>[0,1,2].map(j=>v['m'+r+j]||'').join(' | ')).join('; ')].join('\n');
+ if(n===3)return [n+'. '+d.title,...d.tasks.concat('Review').map((s,i)=>(v['t'+i]?'[x] ':'[ ] ')+s),'Preset / base bias | NPN/PNP at 0° mA | idle mA each | idle pair W | model harmonics % | central trace',...['Class B 0.00 V','Under-biased 1.20 V','Class AB 1.40 V','Too much bias 1.60 V'].map((p,i)=>[p,...[0,1,2,3,4].map(j=>v['bias'+i+j]||'')].join(' | ')),d.review,v.notes||'','Previous Edition 1.0 entries: '+[0,1,2].map(r=>[0,1,2].map(j=>v['m'+r+j]||'').join(' | ')).join('; ')].join('\n');
   return [n+'. '+d.title,...d.tasks.concat('Review').map((s,i)=>(v['t'+i]?'[x] ':'[ ] ')+s),d.columns.join(' | '),...[0,1,2].map(r=>d.columns.map((_,j)=>v['m'+r+j]||'').join(' | ')),d.review,v.notes||''].join('\n');
  }).join('\n\n');
  const a=document.createElement('a');a.download='WF35-my-notebook.txt';a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
