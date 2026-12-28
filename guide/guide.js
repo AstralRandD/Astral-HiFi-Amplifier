@@ -54,6 +54,37 @@ function stage(n){
  ${Object.keys(v).some(k=>/^m[0-2][0-2]$/.test(k)&&v[k])?'<details><summary>Previous Stage 01 entries (Edition 1.0)</summary><p>Original table entries are retained:</p><pre>'+esc([0,1,2].map(r=>[0,1,2].map(j=>v['m'+r+j]||'').join(' | ')).join('\\n'))+'</pre></details>':''}
  <div class="bar"><button onclick="window.print()">Print revised Stage 01</button><a href="book.html#chapter-1">Read Chapter 1</a><a href="#progress">All stages</a></div></div></section>`;
  }
+ if(n===2){
+ const lab='https://astralrandd.github.io/Astral-HiFi-Amplifier/experiment-01.html#signal-generator';
+ const phases=['90° · positive peak','270° · negative peak'];
+ const widths=['2 V peak','5 V peak'];
+ return `<section class="stage2"><div class="badge">W&amp;F 35 · Stage 02 / 13 · Revised trial 1.2</div>
+ <h2>The complementary output pair</h2><p class="question">${esc(d.q)}</p>
+ <p>${esc(d.intro)}</p>
+ <div class="path" aria-label="Simplified amplifier map, output pair highlighted"><span>Signal input</span> → <span>Input pair</span> → <span>Voltage amplifier (VAS)</span> → <span>Drivers</span> → <span class="on">Output pair</span> → <span>Load: 8 Ω</span></div>
+ <p class="mapcaption"><strong>Figure 1.</strong> The output pair is between the driver stage and the loudspeaker. <a href="architecture.html#output">View the full amplifier map</a>. The laboratory is an isolated, idealised Class B pair; the complete amplifier will use Class AB.</p>
+ <h3>1. Open the correct laboratory</h3>
+ <p><a href="${lab}">Experiment 01 · Complementary emitter follower — signal generator and oscilloscope</a>. It is Experiment <b>01</b>, even though we are studying workbook Stage <b>02</b>.</p><p class="stage1-url">${lab}</p>
+ <figure class="calculator-figure stage2-peak"><img src="guide/stage02-peak.svg" alt="Actual complementary emitter follower at 2 V peak, 1 kHz, 8 ohms and 90 degrees. Q1 is conducting, Q2 is off. Numbered controls 1 to 7."><figcaption><strong>Figure 2.</strong> The real laboratory at the positive peak. Blue trace = input voltage; orange = output voltage; white vertical line = the cursor marking the selected instant.</figcaption></figure>
+ <ol class="callout-key stage2-key"><li>2 V input-peak preset</li><li>Frequency: 1000 Hz (1 kHz)</li><li>Load: 8 Ω</li><li>Jump to 90° or 270°</li><li>IN, OUT and I readings</li><li>Which transistor is on</li><li>Zoom crossing</li></ol>
+ <h3>2. Which transistor conducts?</h3>
+ <p>Click <strong>Reset</strong>, select <strong>8 Ω</strong>, then click <strong>2 V</strong> under Try. Leave frequency at 1000 Hz. Click <strong>90°</strong> under Jump to, below the oscilloscope, and record OUT, I and the status badge. Repeat at <strong>270°</strong>. The I value is signed load current (positive towards ground through the load); the conducting transistor carries its magnitude in this model, the other carries zero. Do not look for separate current meters.</p>
+ <table class="stage2-table peak-table"><thead><tr><th>Phase</th><th>OUT (V)</th><th>I load (A,<br>signed)</th><th>Q1 current (A,<br>magnitude)</th><th>Q2 current (A,<br>magnitude)</th></tr></thead><tbody>${phases.map((p,i)=>'<tr><th scope="row">'+p+'</th>'+['OUT','load current','Q1 current','Q2 current'].map((m,j)=>'<td>'+field('peak'+i+j,p+' '+m,1)+'</td>').join('')+'</tr>').join('')}</tbody></table>
+ ${tick(0,d.tasks[0])}
+ <div class="stage2-page2"><h3>3. Investigate the handover</h3>
+ <p>Keep 2 V peak and click <strong>Zoom crossing</strong> (7). The scope centres on 180°, where the sine wave becomes zero. Drag the white cursor left and right across the shaded section, or use Cycle position above the scope. Watch the badge change from Q1 on to Both off to Q2 on. Look directly below the scope for the transfer graph and its conduction-time readout.</p>
+ <figure class="calculator-figure stage2-cross"><img src="guide/stage02-cross.svg" alt="Actual zoom crossing at 180 degrees. Both transistors are off. The shaded interval, transfer graph, and conduction-time readout are marked."><figcaption><strong>Figure 3.</strong> The zero-voltage crossing at 180°. Shading marks the interval when neither device conducts. The transfer graph (11) plots output voltage against input voltage, not time.</figcaption></figure>
+ <ol class="callout-key stage2-key" start="8"><li>Shaded both-off interval</li><li>Both off status badge</li><li>Conduction angles and time per crossing</li><li>Flat transfer region: −0.7 V to +0.7 V</li></ol>
+ <p>Read the line underneath the handover explanation (10). Record the percentage of the cycle during which both transistors are off, and the time in microseconds (µs) <em>per crossing</em>. Click 180° under Jump to again, then record OUT from reading 5 in the table below.</p>
+ ${tick(1,d.tasks[1])}
+ <h3>4. Increase the input to 5 V peak</h3>
+ <p>Click the <strong>5 V</strong> preset (this returns the scope to Two cycles), keep 8 Ω and 1 kHz, then click Zoom crossing again. Record the same readings. Use the measured percentages rather than the apparent width on the magnified graph, which auto-rescales. The threshold band stays 1.4 V wide in input voltage, but the larger signal passes through it more quickly.</p>
+ <table class="stage2-table"><thead><tr><th>Setting</th><th>Both off<br>(% of cycle)</th><th>Time per crossing<br>(µs)</th><th>OUT at 180°<br>(V)</th></tr></thead><tbody>${widths.map((p,i)=>'<tr><th scope="row">'+p+'</th>'+['off percentage','time per crossing','OUT at 180'].map((m,j)=>'<td>'+field('cross'+i+j,p+' '+m,1)+'</td>').join('')+'</tr>').join('')}</tbody></table>
+ ${tick(2,d.tasks[2])}
+ <div class="review"><h3>My engineering notebook</h3><p>${esc(d.review)}</p>${field('notes','Answer and personal notes',3)}${tick(3,'I can explain this result in my own words.')}</div>
+ ${Object.keys(v).some(k=>/^m[0-2][0-2]$/.test(k)&&v[k])?'<details><summary>Previous Stage 02 entries (Edition 1.0)</summary><p>Original table entries are retained:</p><pre>'+esc([0,1,2].map(r=>[0,1,2].map(j=>v['m'+r+j]||'').join(' | ')).join('\\n'))+'</pre></details>':''}
+ <div class="bar"><button onclick="window.print()">Print revised Stage 02</button><a href="book.html#chapter-2">Read Chapter 2</a><a href="experiment-01.html#spice">Optional LTspice practical</a><a href="#progress">All stages</a></div></div></section>`;
+ }
  return `<section><div class="badge">W&amp;F 35 · Stage ${number(n)} / 13 · ${d.area}</div>
  <h2>${esc(d.title)}</h2><p class="question">${esc(d.q)}</p>
  <div class="path" aria-label="Signal direction">${['Input','VAS','Drivers','Outputs','Load'].map((p,i)=>'<span class="'+(paths[n-1].includes(i)?'on':'')+'">'+p+'</span>').join(' → ')}</div>
@@ -99,6 +130,7 @@ $('export').onclick=()=>{
  const text=all.map(n=>{
  const d=stages[n-1],v=state[n];
  if(n===1)return [n+'. '+d.title,...d.tasks.concat('Review').map((s,i)=>(v['t'+i]?'[x] ':'[ ] ')+s),'Quantity | Prediction | Calculator reading',...['RMS voltage (V)','Peak voltage (V)','Peak current (A)','Rail headroom (V)'].map((m,i)=>[m,v['pred'+i]||'',v['read'+i]||''].join(' | ')),d.review,v.notes||'', 'Previous Edition 1.0 entries: '+[0,1,2].map(r=>[0,1,2].map(j=>v['m'+r+j]||'').join(' | ')).join('; ')].join('\n');
+ if(n===2)return [n+'. '+d.title,...d.tasks.concat('Review').map((s,i)=>(v['t'+i]?'[x] ':'[ ] ')+s),'Phase | OUT V | signed load A | Q1 A magnitude | Q2 A magnitude',...['90°','270°'].map((p,i)=>[p,...[0,1,2,3].map(j=>v['peak'+i+j]||'')].join(' | ')),'Input peak | Both off % | µs per crossing | OUT V at 180°',...['2 V','5 V'].map((p,i)=>[p,...[0,1,2].map(j=>v['cross'+i+j]||'')].join(' | ')),d.review,v.notes||'','Previous Edition 1.0 entries: '+[0,1,2].map(r=>[0,1,2].map(j=>v['m'+r+j]||'').join(' | ')).join('; ')].join('\n');
   return [n+'. '+d.title,...d.tasks.concat('Review').map((s,i)=>(v['t'+i]?'[x] ':'[ ] ')+s),d.columns.join(' | '),...[0,1,2].map(r=>d.columns.map((_,j)=>v['m'+r+j]||'').join(' | ')),d.review,v.notes||''].join('\n');
  }).join('\n\n');
  const a=document.createElement('a');a.download='WF35-my-notebook.txt';a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
