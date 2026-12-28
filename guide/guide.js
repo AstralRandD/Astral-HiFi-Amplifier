@@ -45,7 +45,7 @@ function stage(n){
  <p>Open <a href="${calc}">Experiment 03 · Output Requirements Calculator</a>. Look for the heading <strong>How hard must the output stage work?</strong> You can also use the calculator link from the Load panel of the amplifier map.</p>
  <p class="stage1-url">${calc}</p>
  <figure class="calculator-figure"><img src="guide/stage01-calculator.svg" alt="Actual calculator screenshot showing 30 V per rail, 8 ohms and 35 W output with numbered controls and result boxes."><figcaption><strong>Figure 2.</strong> Output Requirements Calculator at the design settings. The numbered markers correspond to the controls and readings below.</figcaption></figure>
- <ol class="callout-key"><li>Each rail: 30 V (±30 V total rails)</li><li>Load magnitude: 8 Ω</li><li>Resistive output: 35 W</li><li>Restore design — sets 1–3</li><li>RMS voltage</li><li>Peak voltage</li><li>Peak current</li><li>Rail headroom</li></ol>
+ <ol class="callout-key"><li>Each rail: 30 V per rail (±30 V relative to ground)</li><li>Load magnitude: 8 Ω</li><li>Resistive output: 35 W</li><li>Restore design — sets 1–3</li><li>RMS voltage</li><li>Peak voltage</li><li>Peak current</li><li>Rail headroom</li></ol>
  <p>Click <strong>Restore design</strong>, not Find maximum heating. Confirm the three settings before reading the values in the four boxes. Ignore the heating graph for now; we will return to it in Stage 04.</p>
  ${tick(1,d.tasks[1])}
  <h3>4. Compare and explain</h3><p>Return to your table. Copy each calculator reading into the corresponding right-hand column and compare it with your hand-calculated prediction. They should agree to the shown precision. This is a check of the mathematical model, not a measurement of a real amplifier.</p>
