@@ -88,15 +88,15 @@ Locate CCOMP and compare unity-crossing frequency and phase margin for the three
 Compare step overshoot and ringing, and specify the circuit-level tests required before choosing CCOMP.
 Nominal gain|Feedback peak|Actual input peak
 Why does a clean 1 kHz waveform tell us so little about stability? Explain the difference between closed-loop gain, loop gain, phase margin and ringing; identify the evidence still needed before confirming CCOMP.
-Power supply and protection|Planning only|12|C 945 78 465 556|The +30 V line feeds collectors directly. The simulation assumes ideal rails. Protection has yet to be designed.
+Power supply and protection|Supply and protection requirements|12|C 945 78 465 556|VP and VN supply the amplifier. The current model has ideal rails; practical supply and protection have not been validated.
 What must a real supply and protection system cope with?
-The practical supply, fault response and protection experiments are still open. Use this stage to write requirements for the design review.
-Ch. 12 · Supply|book.html#chapter-12|Ch. 10 · Protection|book.html#chapter-10
-List the two rail voltages and the load current target. Distinguish speaker peak current from average supply current.
-Describe the possible effect of rail sag on output swing. Mark your answer as a prediction.
-List one observable symptom each for a DC output fault, overheating and excessive load current. Propose a review for each.
+The reference amplifier assumes perfect ±30 V rails. We will calculate ideal Class B demand, explore ripple and sag with a simplified model, estimate stored energy and specify protection requirements without building or fault-testing hardware.
+Supply laboratory · Demand|power-supply.html#demand|Supply laboratory · Ripple|power-supply.html#ripple|Supply laboratory · Protection|power-supply.html#protection|Power supply on the map|architecture.html#supply|Chapter 12 · Supply|book.html#chapter-12|Chapter 10 · Protection|book.html#chapter-10
+Calculate single- and two-channel ideal supply demand at 35 W into 8 Ω; distinguish peak, RMS and average rail currents.
+Compare reservoir ripple, rail troughs, available swing and stored energy for illustrative supply conditions; explain where clipping may occur.
+Evaluate hypothetical DC, thermal, current and start/stop faults and write a protection design-review plan. No physical fault tests.
 Fault case|Observable symptom|Review needed
-Which assumptions in the simulation would conceal a problem with a real supply?
+Explain why an ideal ±30 V simulation cannot qualify a real power supply and protection system. Which numerical requirements have we established, which depend on the simplified model, and what evidence is still missing?
 Bringing the stages together|Complete channel|6|C 0 0 1800 1430|Revision C is a whole-channel study. Enlarge the drawing to follow the signal from QIN to OUT and back to QFB.
 Can you explain the whole amplifier in both directions?
 Design started at the loudspeaker. Now follow the signal in the opposite direction and distinguish the original reference from later experiments.
