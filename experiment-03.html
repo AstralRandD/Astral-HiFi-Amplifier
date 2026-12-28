@@ -21,7 +21,7 @@
 <p>Suppose the parts drawer contains a pair of transistors marked 65 W. Our amplifier delivers 35 W. Surely we have plenty in hand?</p>
 <p>Those numbers describe different things. The loudspeaker receives the 35 W. The transistors turn some of the power drawn from the supply into heat. The 65 W rating assumes we can hold the transistor case at 25 °C. Even then, some combinations of voltage and current can damage it.</p>
 <p><b>Your task</b> is to nominate a pair for further testing and identify what could rule it out. Start by predicting where the transistors run hottest. Will it be at full output, half output or somewhere else?</p></details>
-<section id="requirements"><div class="tag">01 &nbsp; / &nbsp; Start at the loudspeaker</div><h2>How hard must the output stage work?</h2>
+<section id="requirements"><div class="tag">01 &nbsp; / &nbsp; Output Requirements Calculator</div><h2>How hard must the output stage work?</h2>
 <p>Use a sine wave and a resistive load first. The two supply rails have equal magnitudes. The output swings above and below zero. Each transistor conducts for half a cycle in our ideal Class B model.</p>
 <div class="split"><div><div id="electrical"></div><div class="row"><button id="peak">Find maximum heating</button><button class="alt" id="reset">Restore design</button></div></div>
 <div class="panel"><b>Average heat in one transistor</b><svg id="heat" role="img" aria-label="Average transistor dissipation against resistive output power" viewBox="0 0 540 282"></svg><small>Gold marks maximum heating. White marks your setting. The curve extends to the ideal rail limit.</small></div></div>
