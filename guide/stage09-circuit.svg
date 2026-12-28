@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-label="PNP long-tailed pair circuit, isolated test and connection to VAS"><style>text{font-family:Arial,sans-serif;fill:#153344;font-size:17px}.b{font-weight:bold}.wire{stroke:#153344;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}.part{stroke:#153344;stroke-width:3;fill:white}.call{fill:#a34016}.num{fill:white;font-size:14px;font-weight:bold;text-anchor:middle;dominant-baseline:central}</style><rect width="900" height="420" rx="10" fill="#fffdf7"/>
+<text class="b" x="28" y="30">Isolated input pair · Revision C component values</text>
+<g class="wire"><path d="M100 56H775 M100 373H775 M450 56V80 M450 130V154H310V181 M450 154H590V181 M310 235V297 M590 235V297 M310 343V373 M590 343V373"/><path d="M210 208H244 M656 208H690 M310 269H375 M590 269H650"/></g>
+<g class="part"><rect x="437" y="80" width="26" height="50"/><rect x="297" y="297" width="26" height="46"/><rect x="577" y="297" width="26" height="46"/><circle cx="279" cy="208" r="39"/><circle cx="621" cy="208" r="39"/></g>
+<g class="wire"><path d="M244 208H267 M267 181V235 M267 195L310 181 M267 221L310 235 M656 208H633 M633 181V235 M633 195L590 181 M633 221L590 235"/></g>
+<path d="M280 190l15 -12 3 13z M620 190l-15 -12 -3 13z" fill="#153344"/>
+<g fill="#153344"><circle cx="450" cy="154" r="5"/><circle cx="310" cy="269" r="5"/><circle cx="590" cy="269" r="5"/><circle cx="450" cy="56" r="5"/><circle cx="310" cy="373" r="5"/><circle cx="590" cy="373" r="5"/></g>
+<text x="100" y="48" class="b">+30 V</text><text x="100" y="397" class="b">−30 V</text>
+<text x="475" y="101" class="b">RTAIL</text><text x="475" y="122">15 kΩ</text><text x="450" y="176" text-anchor="middle">TAIL</text>
+<text x="250" y="161" class="b">QIN (Q1)</text><text x="570" y="161" class="b">QFB (Q2)</text>
+<text x="195" y="201" class="b" text-anchor="end">IN</text><text x="195" y="223" text-anchor="end">Input base</text>
+<text x="705" y="201" class="b">FB</text><text x="705" y="223">Feedback base</text>
+<text x="215" y="318" class="b">RC1</text><text x="215" y="340">3.3 kΩ</text><text x="610" y="318" class="b">RC2</text><text x="610" y="340">3.3 kΩ</text>
+<text x="383" y="263" class="b">C1</text><text x="383" y="285" font-size="15">To QVAS base in amplifier</text><text x="658" y="275" class="b">C2</text>
+<g><circle class="call" cx="425" cy="105" r="11"/><text class="num" x="425" y="105">1</text><circle class="call" cx="238" cy="185" r="11"/><text class="num" x="238" y="185">2</text><circle class="call" cx="662" cy="185" r="11"/><text class="num" x="662" y="185">3</text><circle class="call" cx="350" cy="251" r="11"/><text class="num" x="350" y="251">4</text><circle class="call" cx="635" cy="251" r="11"/><text class="num" x="635" y="251">5</text></g>
+<text x="450" y="406" text-anchor="middle" font-size="14">C1 is unloaded here; in the integrated amplifier it also drives QVAS and CCOMP.</text></svg>
