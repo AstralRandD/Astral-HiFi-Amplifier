@@ -1,6 +1,6 @@
 Start with the loudspeaker|Output requirements|1|C 1480 654 290 378|RLOAD is the 8 Ω resistive test load representing the loudspeaker. The drawing crops the load from experimental Revision C.
 What must the amplifier deliver to produce 35 W in 8 Ω?
-We design from the loudspeaker backwards. Before choosing transistors, establish the voltage and current the loudspeaker needs. For this first exercise we use an ideal 8 Ω resistor and a sine wave, not a real loudspeaker.
+We design from the loudspeaker backwards. Before choosing transistors, establish the voltage and current the loudspeaker needs. For this first exercise we use an ideal 8 Ω resistor and a sine wave, not a real loudspeaker. The extended reading distinguishes rail margin from musical headroom, lower impedance and phase, and Quad's historical protection approach.
 Open the Output Requirements Calculator|experiment-03.html#requirements|Full amplifier map · Load|architecture.html#load
 Calculate the four predicted values using the formulae above. Record them before opening the calculator.
 Click Restore design in Experiment 03. Confirm 30 V per rail, 8 Ω and 35 W, then record readings 5–8 from the calculator.

@@ -12,7 +12,7 @@ const stages=[
     ],
     "caption": "RLOAD is the 8 Ω resistive test load representing the loudspeaker. The drawing crops the load from experimental Revision C.",
     "q": "What must the amplifier deliver to produce 35 W in 8 Ω?",
-    "intro": "We design from the loudspeaker backwards. Before choosing transistors, establish the voltage and current the loudspeaker needs. For this first exercise we use an ideal 8 Ω resistor and a sine wave, not a real loudspeaker.",
+    "intro": "We design from the loudspeaker backwards. Before choosing transistors, establish the voltage and current the loudspeaker needs. For this first exercise we use an ideal 8 Ω resistor and a sine wave, not a real loudspeaker. The extended reading distinguishes rail margin from musical headroom, lower impedance and phase, and Quad's historical protection approach.",
     "links": [
       [
         "Open the Output Requirements Calculator",
