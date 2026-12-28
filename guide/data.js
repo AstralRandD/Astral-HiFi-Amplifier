@@ -50,13 +50,13 @@ const stages=[
    325,
    510
   ],
-  "caption": "QOUTU and QOUTD share the job. Follow their emitters to the common output through REU and RED.",
+  "caption": "The output transistors share the load current, taking turns on the positive and negative half cycles.",
   "q": "Which transistor supplies the load on each half cycle?",
-  "intro": "A complementary emitter follower can deliver current to the load. First study an isolated pair so that you can see what happens at handover.",
+  "intro": "An emitter follower supplies load current from the power rails. The voltage at its output follows the input, but the current can be much larger than the current from the preceding stage. We will examine Q1 (upper NPN) and Q2 (lower PNP) and discover what happens between half cycles.",
   "links": [
    [
-    "01 · Emitter follower",
-    "experiment-01.html#bench"
+    "Experiment 01 · Signal generator and scope",
+    "experiment-01.html#signal-generator"
    ],
    [
     "01 · LTspice",
@@ -68,16 +68,16 @@ const stages=[
    ]
   ],
   "tasks": [
-   "Select 8 Ω and 2 V peak. Find the upper and lower transistor currents at 90° and 270°.",
-   "Choose Zoom crossing. Move the cursor through zero and describe the interval when neither device conducts.",
-   "Repeat at 5 V peak. Compare the size of the missing section with the height of the waveform."
+   "At 2 V peak, 8 Ω and 1 kHz, record OUT and I at 90° and 270°. Identify each transistor current.",
+   "Select Zoom crossing. Move the cursor through 180° and record the both-off duration and percentage.",
+   "Repeat with 5 V peak. Compare the percentage of the cycle with both devices off."
   ],
   "columns": [
    "Input peak",
    "Output peak",
    "Conducting device"
   ],
-  "review": "Why can a stage with a voltage gain close to one be useful?"
+  "review": "Why is an emitter follower useful despite its voltage gain being close to one? Why does the output remain at zero briefly, and why does the fraction of the cycle affected fall when the input increases? The next stage will introduce Class AB bias."
  },
  {
   "title": "Crossover and Class AB",
