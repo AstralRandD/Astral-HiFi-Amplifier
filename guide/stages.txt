@@ -44,14 +44,14 @@ Trace the two driver/output paths on Revision C, calculate the illustrative driv
 Assumed gain|Base current|Test conditions
 Why is a typical gain at low collector current insufficient for choosing an output transistor? Explain what the driver adds, why the VAS still needs a real current budget, and why the bias arrangement must accommodate four junctions. State what still needs measurement before the design is finalised.
 Bias and thermal tracking|Bias network|3|B 555 220 308 455|Revision B replaces the two ideal voltage sources with QBIAS and its divider. RV1 adjusts the spread.
-Why does adding drivers change the bias we need?
-There are now four base-emitter junctions. Their voltage drops vary with temperature. The bias transistor must respond as the output stage warms.
-02B · Bias and heat|experiment-02b.html|02C · Loaded circuit|experiment-02c.html#bench
-In 02B compare one output pair with the driver and output chain. Estimate the spread using 0.65 V per junction.
-In 02C compare 250 Ω with 70 Ω at 27 °C. Lift the simulated wiper contact, observe the result and restore it.
-At 70 Ω set the four junctions to 77 °C. Compare the cold sensor and full tracking. Record both readings.
+How can we maintain enough standing current to reduce crossover distortion without overheating?
+Stage 05 established that the driver and output chain has four base-emitter junctions. Here we investigate how the VBE multiplier establishes the standing current, how the loaded amplifier changes the result, and why thermal tracking matters.
+02B · Bias and heat|experiment-02b.html#bench-controls|02C · Loaded circuit|experiment-02c.html#bench
+Compare the isolated two- and four-junction stages and record the bias spread and standing current.
+Investigate RV1, wiper loss and small-signal crossover distortion in the loaded Revision B amplifier.
+Compare the imposed-temperature experiment with the time-dependent warm-up model.
 Sensor condition|Bias spread at 27 °C|Idle current at 77 °C
-Why does a temperature sweep alone fail to prove thermal stability?
+Why does a temperature sweep alone fail to prove thermal stability? Explain the bias–heat feedback loop and why tracking, heatsinking and verification on real hardware matter.
 The voltage amplifier|Voltage gain|3|B 520 640 455 324|QVAS provides voltage gain. Its collector is the VAS node. Its emitter returns through RVE.
 Which stage produces the large voltage swing?
 The voltage amplifier stage, or VAS, must move the driver bases through most of the available supply range. Its own transistor also needs room to operate.
