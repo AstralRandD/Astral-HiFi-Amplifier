@@ -327,12 +327,24 @@ const stages=[
       458
     ],
     "caption": "Revision C replaces RCVAS with QCS, QREG, RS and RSET. The multiplier below BU stays in place.",
-    "q": "Can a steadier current give QVAS more room to swing?",
-    "intro": "Compare at equal output power. The input needed for 35 W changes when we change the VAS load. THD means total harmonic distortion.",
+    "q": "How can we identify distortion, measure its harmonics and decide whether Revision C meets its targets?",
+    "intro": "Crossover distortion is associated with the handover between output devices; clipping and changing VAS headroom become important at high output. We will compare residual waveforms, calculate total harmonic distortion (THD), inspect a harmonic spectrum and compare the three VAS loads at equal output power.",
     "links": [
       [
-        "02D · Distortion bench",
+        "02C · Crossover error",
+        "experiment-02c.html#crossover-error"
+      ],
+      [
+        "02D · Test bench",
         "experiment-02d.html#bench"
+      ],
+      [
+        "02D · Harmonic spectrum",
+        "experiment-02d.html#harmonics"
+      ],
+      [
+        "02D · Design targets",
+        "experiment-02d.html#decision"
       ],
       [
         "02D · LTspice",
@@ -341,23 +353,19 @@ const stages=[
       [
         "Chapter 9",
         "book.html#chapter-9"
-      ],
-      [
-        "Revision B",
-        "architecture.html#revision-b"
       ]
     ],
     "tasks": [
-      "Start with Revision B at 1 W. Raise the output to 35 W. Compare the negative peak and the current into BU.",
-      "At 35 W switch between the resistor, ideal source and two PNPs. Record THD and minimum QVAS voltage for each.",
-      "Check the 30 W target. Download all three 35 W circuits and repeat in LTspice when available, or inspect the netlists."
+      "Compare crossover error at low input in 02C, then compare the output peaks as Revision B is driven from 1 W to overload in 02D.",
+      "Calculate THD using RMS harmonic components, compare the reconstructed spectra for Revision B and C at 35 W, and use magnified distortion to examine where the error occurs.",
+      "Assess Revision C against the 1, 30 and 35 W distortion targets, and plan or perform the equal-power LTspice comparison."
     ],
     "columns": [
       "VAS load",
       "THD at 35 W",
       "Min. QVAS VCE"
     ],
-    "review": "What changed between B and C, and why does that help us judge the multiplier's role?"
+    "review": "Explain why adjusting bias and changing the VAS load address different distortion mechanisms. Which evidence supports keeping Revision C, which targets still fail, and what tests must happen before accepting the amplifier?"
   },
   {
     "title": "The differential input pair",
