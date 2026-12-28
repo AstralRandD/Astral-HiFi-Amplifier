@@ -526,17 +526,25 @@ const stages=[
       1800,
       1430
     ],
-    "caption": "Revision C is a whole-channel study. Enlarge the drawing to follow the signal from QIN to OUT and back to QFB.",
+    "caption": "Revision C study drawing. The input pair drives the VAS, drivers and output pair; RF and RG return feedback.",
     "q": "Can you explain the whole amplifier in both directions?",
-    "intro": "Design started at the loudspeaker. Now follow the signal in the opposite direction and distinguish the original reference from later experiments.",
+    "intro": "We began at the loudspeaker and designed backwards. Now follow the signal forwards through Revision C, compare the three revisions, and assemble reliable evidence from saved whole-channel simulations and optional independent LTspice tests.",
     "links": [
       [
-        "SPICE 13 · Assembly",
-        "https://astralcollege.org.uk/spice/lesson-13/"
+        "Whole-amplifier laboratory · trace",
+        "whole-amplifier.html#trace"
       ],
       [
-        "Revision C",
-        "architecture.html#revision-c"
+        "Whole-amplifier laboratory · recorded results",
+        "whole-amplifier.html#bench"
+      ],
+      [
+        "Whole-amplifier laboratory · power reconstruction",
+        "whole-amplifier.html#accounting"
+      ],
+      [
+        "Optional LTspice",
+        "whole-amplifier.html#spice"
       ],
       [
         "Chapter 6",
@@ -547,29 +555,21 @@ const stages=[
         "book.html#chapter-7"
       ],
       [
-        "02D · Results",
+        "Original 02D",
         "experiment-02d.html#bench"
-      ],
-      [
-        "Revision A",
-        "architecture.html#build-map"
-      ],
-      [
-        "Revision B",
-        "architecture.html#revision-b"
       ]
     ],
     "tasks": [
-      "Open SPICE 13. Identify the two ideal sources in the original v0.1 model and the feedback divider.",
-      "Compare the three revisions. Record how each supplies the driver bases and what provides the VAS load.",
-      "Use Chapter 7 to plan a DC check, an AC power measurement and a distortion test. Label predictions and results separately."
+      "Trace IN through C1, QVAS, drivers, output and FB; compare the A/B/C bias and VAS feed arrangements.",
+      "Compare equal-power recorded results, derive AC power and explain which results are saved measurements, derived values or missing evidence.",
+      "Prepare or perform the independent DC and transient LTspice tests, record a design decision and state what still needs proof."
     ],
     "columns": [
       "Revision",
       "Driver bias",
       "VAS load"
     ],
-    "review": "If the output looks wrong, which two internal nodes would you compare first, and why?"
+    "review": "Explain the complete forward path and the feedback return; choose two internal nodes to inspect if output is wrong. Why is Revision C promising but not a verified hardware amplifier?"
   },
   {
     "title": "From design to test plan",
