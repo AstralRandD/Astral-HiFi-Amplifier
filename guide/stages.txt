@@ -62,14 +62,14 @@ Explain the Revision C current source and compare the three VAS loads at 35 W.
 BU voltage|Across RCVAS|Feed current
 What happens to QVAS's emitter voltage as current rises? Explain why the resistor-fed circuit struggles on the negative half-cycle, and why a nearly constant feed helps without proving the amplifier is ready for hardware.
 Why is it distorting?|VAS current source|9|C 393 86 532 458|Revision C replaces RCVAS with QCS, QREG, RS and RSET. The multiplier below BU stays in place.
-Can a steadier current give QVAS more room to swing?
-Compare at equal output power. The input needed for 35 W changes when we change the VAS load. THD means total harmonic distortion.
-02D · Distortion bench|experiment-02d.html#bench|02D · LTspice|experiment-02d.html#spice
-Start with Revision B at 1 W. Raise the output to 35 W. Compare the negative peak and the current into BU.
-At 35 W switch between the resistor, ideal source and two PNPs. Record THD and minimum QVAS voltage for each.
-Check the 30 W target. Download all three 35 W circuits and repeat in LTspice when available, or inspect the netlists.
+How can we identify distortion, measure its harmonics and decide whether Revision C meets its targets?
+Crossover distortion is associated with the handover between output devices; clipping and changing VAS headroom become important at high output. We will compare residual waveforms, calculate total harmonic distortion (THD), inspect a harmonic spectrum and compare the three VAS loads at equal output power.
+02C · Crossover error|experiment-02c.html#crossover-error|02D · Test bench|experiment-02d.html#bench
+Compare crossover error at low input in 02C, then compare the output peaks as Revision B is driven from 1 W to overload in 02D.
+Calculate THD using RMS harmonic components, compare the reconstructed spectra for Revision B and C at 35 W, and use magnified distortion to examine where the error occurs.
+Assess Revision C against the 1, 30 and 35 W distortion targets, and plan or perform the equal-power LTspice comparison.
 VAS load|THD at 35 W|Min. QVAS VCE
-What changed between B and C, and why does that help us judge the multiplier's role?
+Explain why adjusting bias and changing the VAS load address different distortion mechanisms. Which evidence supports keeping Revision C, which targets still fail, and what tests must happen before accepting the amplifier?
 The differential input pair|Input pair|4|C 105 533 462 281|QIN receives the input. QFB receives feedback. The two PNP emitters meet at the tail.
 How does the amplifier know that its output is wrong?
 The input stage responds to the small difference between the incoming signal and a fraction of the output. It shares the tail current between two branches.
