@@ -1,582 +1,582 @@
 const stages=[
- {
-  "title": "Start with the loudspeaker",
-  "area": "Output requirements",
-  "ch": "1",
-  "rev": "C",
-  "box": [
-   1480,
-   654,
-   290,
-   378
-  ],
-  "caption": "RLOAD is the 8 Ω resistive test load representing the loudspeaker. The drawing crops the load from experimental Revision C.",
-  "q": "What must the amplifier deliver to produce 35 W in 8 Ω?",
-  "intro": "We design from the loudspeaker backwards. Before choosing transistors, establish the voltage and current the loudspeaker needs. For this first exercise we use an ideal 8 Ω resistor and a sine wave, not a real loudspeaker.",
-  "links": [
-   [
-    "Open the Output Requirements Calculator",
-    "experiment-03.html#requirements"
-   ],
-   [
-    "Full amplifier map · Load",
-    "architecture.html#load"
-   ],
-   [
-    "Chapter 1",
-    "book.html#chapter-1"
-   ]
-  ],
-  "tasks": [
-   "Calculate the four predicted values using the formulae above. Record them before opening the calculator.",
-   "Click Restore design in Experiment 03. Confirm 30 V per rail, 8 Ω and 35 W, then record readings 5–8 from the calculator.",
-   "Compare the predictions with the calculator readings to two decimal places. Explain why rail headroom matters."
-  ],
-  "columns": [
-   "Output power",
-   "Peak voltage",
-   "Peak current"
-  ],
-  "review": "Why do we need a peak output of 23.66 V from ±30 V rails, and what must the remaining 6.34 V allow for?"
- },
- {
-  "title": "The complementary output pair",
-  "area": "Output stage",
-  "ch": "2",
-  "rev": "C",
-  "box": [
-   1220,
-   470,
-   325,
-   510
-  ],
-  "caption": "The output transistors share the load current, taking turns on the positive and negative half cycles.",
-  "q": "Which transistor supplies the load on each half cycle?",
-  "intro": "An emitter follower supplies load current from the power rails. The voltage at its output follows the input, but the current can be much larger than the current from the preceding stage. We will examine Q1 (upper NPN) and Q2 (lower PNP) and discover what happens between half cycles.",
-  "links": [
-   [
-    "Experiment 01 · Signal generator and scope",
-    "experiment-01.html#signal-generator"
-   ],
-   [
-    "01 · LTspice",
-    "experiment-01.html#spice"
-   ],
-   [
-    "Chapter 2",
-    "book.html#chapter-2"
-   ]
-  ],
-  "tasks": [
-   "At 2 V peak, 8 Ω and 1 kHz, record OUT and I at 90° and 270°. Identify each transistor current.",
-   "Select Zoom crossing. Move the cursor through 180° and record the both-off duration and percentage.",
-   "Repeat with 5 V peak. Compare the percentage of the cycle with both devices off."
-  ],
-  "columns": [
-   "Input peak",
-   "Output peak",
-   "Conducting device"
-  ],
-  "review": "Why is an emitter follower useful despite its voltage gain being close to one? Why does the output remain at zero briefly, and why does the fraction of the cycle affected fall when the input increases? The next stage will introduce Class AB bias."
- },
- {
-  "title": "Crossover and Class AB",
-  "area": "Output stage",
-  "ch": "2",
-  "rev": "C",
-  "box": [
-   1346,
-   618,
-   187,
-   197
-  ],
-  "caption": "The two 0.22 Ω resistors give us a way to infer the output currents from small voltage drops.",
-  "q": "Can we remove the notch without wasting too much power?",
-  "intro": "In Stage 02 we saw the dead band in a Class B output pair. Class AB applies a small DC voltage between the two bases so that each transistor starts conducting before the other switches off. This can reduce crossover distortion, but it also draws standing (quiescent) current when there is no signal.",
-  "links": [
-   [
-    "Experiment 02 · Class AB setup",
-    "experiment-02.html#setup"
-   ],
-   [
-    "01 · Compare Class B",
-    "experiment-01.html"
-   ],
-   [
-    "Chapter 2",
-    "book.html#chapter-2"
-   ]
-  ],
-  "tasks": [
-   "Select Class B · no bias, check the fixed settings and record the first row at 0°.",
-   "Repeat for Under-biased and Class AB · nominal. Compare the transfer curves and currents at 0°.",
-   "Try Too much bias in the model and record the last row. Compare idle dissipation with nominal bias."
-  ],
-  "columns": [
-   "Bias setting",
-   "Idle current",
-   "Handover shape"
-  ],
-  "review": "Explain how bias removes the dead band. Why is the smoothest-looking trace not sufficient evidence for a good bias setting? Why must the standing current and temperature be controlled in a real amplifier?"
- },
- {
-  "title": "Choosing output transistors",
-  "area": "Device selection",
-  "ch": "10",
-  "rev": "C",
-  "box": [
-   1220,
-   470,
-   325,
-   510
-  ],
-  "caption": "Check the stress on each device individually. The two transistors share a heatsink in the thermal exercise.",
-  "q": "Will a transistor rated above 35 W necessarily survive?",
-  "intro": "In Stages 01–03 we established the load requirements, the output pair and Class AB bias. Now we must choose real devices. A transistor’s power rating is not the amplifier’s output power rating. Current, voltage, simultaneous stress and junction temperature all matter.",
-  "links": [
-   [
-    "Experiment 03 · Output requirements",
-    "experiment-03.html#requirements"
-   ],
-   [
-    "Experiment 03 · Parts drawer",
-    "experiment-03.html#sheets"
-   ],
-   [
-    "Experiment 03 · Safe operating area",
-    "experiment-03.html#soa-analysis"
-   ],
-   [
-    "Experiment 03 · Thermal design",
-    "experiment-03.html#cooling"
-   ],
-   [
-    "Chapter 10",
-    "book.html#chapter-10"
-   ]
-  ],
-  "tasks": [
-   "Find the maximum heating for a resistive load and compare with the 35 W design setting. Record both readings.",
-   "Compare two candidate pairs and then the resistor and 45° lag stress conditions. Record the manufacturer evidence and what remains unverified.",
-   "Compare heatsink settings and junction temperatures for the chosen candidates. Identify an exercise thermal budget."
-  ],
-  "columns": [
-   "Candidate pair",
-   "Peak stress",
-   "Evidence needed"
-  ],
-  "review": "Which pair would you investigate next for W&F 35, and why? Distinguish voltage/current ratings from simultaneous SOA, average heat from instantaneous power, and model predictions from actual device evidence. State what must be checked before selecting components or committing to a PCB."
- },
- {
-  "title": "Driving the output bases",
-  "area": "Drivers",
-  "ch": "3",
-  "rev": "C",
-  "box": [
-   928,
-   424,
-   620,
-   566
-  ],
-  "caption": "QDU drives QOUTU. QDD drives QOUTD. The Q prefix identifies a transistor.",
-  "q": "Can the voltage amplifier drive the output pair directly?",
-  "intro": "The 8 Ω loudspeaker needs 2.96 A peak at 35 W, but the output transistor's base requires much less current. It still needs more than a small-signal voltage amplifier may comfortably deliver. Work backwards through the output transistor and its emitter-follower driver, and establish what a real driver must supply.",
-  "links": [
-   [
-    "Experiment 03 · Output requirements",
-    "experiment-03.html#requirements"
-   ],
-   [
-    "Experiment 03 · Driver current",
-    "experiment-03.html#drivers"
-   ],
-   [
-    "Experiment 03 · Parts drawer",
-    "experiment-03.html#sheets"
-   ],
-   [
-    "Revision C · Complete drawing",
-    "architecture.html#revision-c"
-   ],
-   [
-    "Experiment 03 · Optional LTspice model test",
-    "experiment-03.html#spice"
-   ],
-   [
-    "Chapter 3",
-    "book.html#chapter-3"
-   ]
-  ],
-  "tasks": [
-   "Calculate the estimated output base currents at gains 60, 30 and 15 before using the calculator.",
-   "Compare the estimates with the driver calculator at a 100 mA available-current assumption. Investigate the data-sheet gain and test conditions of two candidates.",
-   "Trace the two driver/output paths on Revision C, calculate the illustrative driver-base demand and identify the four base-emitter junctions."
-  ],
-  "columns": [
-   "Assumed gain",
-   "Base current",
-   "Test conditions"
-  ],
-  "review": "Why is a typical gain at low collector current insufficient for choosing an output transistor? Explain what the driver adds, why the VAS still needs a real current budget, and why the bias arrangement must accommodate four junctions. State what still needs measurement before the design is finalised."
- },
- {
-  "title": "Bias and thermal tracking",
-  "area": "Bias network",
-  "ch": "3",
-  "rev": "B",
-  "box": [
-   555,
-   220,
-   308,
-   455
-  ],
-  "caption": "Revision B replaces the two ideal voltage sources with QBIAS and its divider. RV1 adjusts the spread.",
-  "q": "Why does adding drivers change the bias we need?",
-  "intro": "There are now four base-emitter junctions. Their voltage drops vary with temperature. The bias transistor must respond as the output stage warms.",
-  "links": [
-   [
-    "02B · Bias and heat",
-    "experiment-02b.html"
-   ],
-   [
-    "02C · Loaded circuit",
-    "experiment-02c.html#bench"
-   ],
-   [
-    "Chapter 3",
-    "book.html#chapter-3"
-   ],
-   [
-    "02C · Heat",
-    "experiment-02c.html#heat"
-   ]
-  ],
-  "tasks": [
-   "In 02B compare one output pair with the driver and output chain. Estimate the spread using 0.65 V per junction.",
-   "In 02C compare 250 Ω with 70 Ω at 27 °C. Lift the simulated wiper contact, observe the result and restore it.",
-   "At 70 Ω set the four junctions to 77 °C. Compare the cold sensor and full tracking. Record both readings."
-  ],
-  "columns": [
-   "Sensor condition",
-   "Bias spread at 27 °C",
-   "Idle current at 77 °C"
-  ],
-  "review": "Why does a temperature sweep alone fail to prove thermal stability?"
- },
- {
-  "title": "The voltage amplifier",
-  "area": "Voltage gain",
-  "ch": "3",
-  "rev": "B",
-  "box": [
-   520,
-   640,
-   455,
-   324
-  ],
-  "caption": "QVAS provides voltage gain. Its collector is the VAS node. Its emitter returns through RVE.",
-  "q": "Which stage produces the large voltage swing?",
-  "intro": "The voltage amplifier stage, or VAS, must move the driver bases through most of the available supply range. Its own transistor also needs room to operate.",
-  "links": [
-   [
-    "SPICE 10 · VAS",
-    "https://astralcollege.org.uk/spice/lesson-10/"
-   ],
-   [
-    "Revision B",
-    "architecture.html#revision-b"
-   ],
-   [
-    "Chapter 3",
-    "book.html#chapter-3"
-   ]
-  ],
-  "tasks": [
-   "Study the isolated VAS in SPICE 10. Identify the collector, base and emitter of its amplifying transistor.",
-   "Open Revision B. Follow the path from +30 V through RCVAS, the multiplier and QVAS to RVE and the negative supply.",
-   "For BU at +26 V and at −22 V calculate the current through RCVAS using (30 V − BU) divided by 3 kΩ."
-  ],
-  "columns": [
-   "BU voltage",
-   "Across RCVAS",
-   "Feed current"
-  ],
-  "review": "What happens to the emitter voltage of QVAS as its current rises?"
- },
- {
-  "title": "Why is it distorting?",
-  "area": "VAS current source",
-  "ch": "9",
-  "rev": "C",
-  "box": [
-   393,
-   86,
-   532,
-   458
-  ],
-  "caption": "Revision C replaces RCVAS with QCS, QREG, RS and RSET. The multiplier below BU stays in place.",
-  "q": "Can a steadier current give QVAS more room to swing?",
-  "intro": "Compare at equal output power. The input needed for 35 W changes when we change the VAS load. THD means total harmonic distortion.",
-  "links": [
-   [
-    "02D · Distortion bench",
-    "experiment-02d.html#bench"
-   ],
-   [
-    "02D · LTspice",
-    "experiment-02d.html#spice"
-   ],
-   [
-    "Chapter 9",
-    "book.html#chapter-9"
-   ],
-   [
-    "Revision B",
-    "architecture.html#revision-b"
-   ]
-  ],
-  "tasks": [
-   "Start with Revision B at 1 W. Raise the output to 35 W. Compare the negative peak and the current into BU.",
-   "At 35 W switch between the resistor, ideal source and two PNPs. Record THD and minimum QVAS voltage for each.",
-   "Check the 30 W target. Download all three 35 W circuits and repeat in LTspice when available, or inspect the netlists."
-  ],
-  "columns": [
-   "VAS load",
-   "THD at 35 W",
-   "Min. QVAS VCE"
-  ],
-  "review": "What changed between B and C, and why does that help us judge the multiplier's role?"
- },
- {
-  "title": "The differential input pair",
-  "area": "Input pair",
-  "ch": "4",
-  "rev": "C",
-  "box": [
-   105,
-   533,
-   462,
-   281
-  ],
-  "caption": "QIN receives the input. QFB receives feedback. The two PNP emitters meet at the tail.",
-  "q": "How does the amplifier know that its output is wrong?",
-  "intro": "The input stage responds to the small difference between the incoming signal and a fraction of the output. It shares the tail current between two branches.",
-  "links": [
-   [
-    "SPICE 11 · Input pair",
-    "https://astralcollege.org.uk/spice/lesson-11/"
-   ],
-   [
-    "Input pair on the map",
-    "architecture.html#diff"
-   ],
-   [
-    "Chapter 4",
-    "book.html#chapter-4"
-   ]
-  ],
-  "tasks": [
-   "Identify the two bases, shared emitters and collector loads in SPICE 11. Sketch the current split for matched devices.",
-   "Predict what happens when the QIN base becomes more positive than the QFB base. Remember these are PNP devices.",
-   "Follow C1 to QVAS in the full drawing. Compare your prediction with the isolated experiment or its proposed test."
-  ],
-  "columns": [
-   "Input difference",
-   "QIN current trend",
-   "QFB current trend"
-  ],
-  "review": "Why is the small difference between the base voltages more useful than either voltage alone?"
- },
- {
-  "title": "Feedback and stability",
-  "area": "Feedback path",
-  "ch": "5",
-  "rev": "C",
-  "box": [
-   1388,
-   370,
-   340,
-   265
-  ],
-  "caption": "RF takes a sample from OUT to FB. RG completes the divider to ground. FB goes back to QFB.",
-  "q": "How do two resistors set the intended gain?",
-  "intro": "Negative feedback corrects error while sufficient loop gain remains. The return path also introduces frequency-dependent effects that can compromise stability.",
-  "links": [
-   [
-    "Feedback on the map",
-    "architecture.html#fb"
-   ],
-   [
-    "Ch. 8 · Stability",
-    "book.html#chapter-8"
-   ],
-   [
-    "Chapter 5",
-    "book.html#chapter-5"
-   ],
-   [
-    "02D · Results",
-    "experiment-02d.html#bench"
-   ]
-  ],
-  "tasks": [
-   "Find RF = 24 kΩ and RG = 1 kΩ. Calculate the nominal closed-loop gain as 1 + RF / RG.",
-   "For 23.66 V peak at OUT, calculate the feedback voltage. Compare with the drive required by Revision C in 02D.",
-   "Read Chapter 8. Identify CCOMP and describe one stability test needed before confirming its 150 pF value."
-  ],
-  "columns": [
-   "Nominal gain",
-   "Feedback peak",
-   "Actual input peak"
-  ],
-  "review": "Why does a clean 1 kHz waveform tell us so little about stability at higher frequencies?"
- },
- {
-  "title": "Power supply and protection",
-  "area": "Planning only",
-  "ch": "12",
-  "rev": "C",
-  "box": [
-   945,
-   78,
-   465,
-   556
-  ],
-  "caption": "The +30 V line feeds collectors directly. The simulation assumes ideal rails. Protection has yet to be designed.",
-  "q": "What must a real supply and protection system cope with?",
-  "intro": "The practical supply, fault response and protection experiments are still open. Use this stage to write requirements for the design review.",
-  "links": [
-   [
-    "Ch. 12 · Supply",
-    "book.html#chapter-12"
-   ],
-   [
-    "Ch. 10 · Protection",
-    "book.html#chapter-10"
-   ],
-   [
-    "Chapter 12",
-    "book.html#chapter-12"
-   ]
-  ],
-  "tasks": [
-   "List the two rail voltages and the load current target. Distinguish speaker peak current from average supply current.",
-   "Describe the possible effect of rail sag on output swing. Mark your answer as a prediction.",
-   "List one observable symptom each for a DC output fault, overheating and excessive load current. Propose a review for each."
-  ],
-  "columns": [
-   "Fault case",
-   "Observable symptom",
-   "Review needed"
-  ],
-  "review": "Which assumptions in the simulation would conceal a problem with a real supply?"
- },
- {
-  "title": "Bringing the stages together",
-  "area": "Complete channel",
-  "ch": "6",
-  "rev": "C",
-  "box": [
-   0,
-   0,
-   1800,
-   1430
-  ],
-  "caption": "Revision C is a whole-channel study. Enlarge the drawing to follow the signal from QIN to OUT and back to QFB.",
-  "q": "Can you explain the whole amplifier in both directions?",
-  "intro": "Design started at the loudspeaker. Now follow the signal in the opposite direction and distinguish the original reference from later experiments.",
-  "links": [
-   [
-    "SPICE 13 · Assembly",
-    "https://astralcollege.org.uk/spice/lesson-13/"
-   ],
-   [
-    "Revision C",
-    "architecture.html#revision-c"
-   ],
-   [
-    "Chapter 6",
-    "book.html#chapter-6"
-   ],
-   [
-    "Chapter 7",
-    "book.html#chapter-7"
-   ],
-   [
-    "02D · Results",
-    "experiment-02d.html#bench"
-   ],
-   [
-    "Revision A",
-    "architecture.html#build-map"
-   ],
-   [
-    "Revision B",
-    "architecture.html#revision-b"
-   ]
-  ],
-  "tasks": [
-   "Open SPICE 13. Identify the two ideal sources in the original v0.1 model and the feedback divider.",
-   "Compare the three revisions. Record how each supplies the driver bases and what provides the VAS load.",
-   "Use Chapter 7 to plan a DC check, an AC power measurement and a distortion test. Label predictions and results separately."
-  ],
-  "columns": [
-   "Revision",
-   "Driver bias",
-   "VAS load"
-  ],
-  "review": "If the output looks wrong, which two internal nodes would you compare first, and why?"
- },
- {
-  "title": "From design to test plan",
-  "area": "Planning only",
-  "ch": "14",
-  "rev": "C",
-  "box": [
-   1220,
-   470,
-   490,
-   520
-  ],
-  "caption": "OUT is the common reference for output offset, load power and distortion tests. These measurements answer different questions.",
-  "q": "What evidence is still missing before we can build?",
-  "intro": "Construction and commissioning practicals are pending. The course currently ends with a paper review of the proposed board, test points and acceptance criteria.",
-  "links": [
-   [
-    "Ch. 14 · Test plan",
-    "book.html#chapter-14"
-   ],
-   [
-    "Project tests",
-    "dashboard.html#tests"
-   ],
-   [
-    "Chapter 14",
-    "book.html#chapter-14"
-   ],
-   [
-    "Chapter 11",
-    "book.html#chapter-11"
-   ],
-   [
-    "Chapter 13",
-    "book.html#chapter-13"
-   ],
-   [
-    "02D · Results",
-    "experiment-02d.html#decision"
-   ]
-  ],
-  "tasks": [
-   "Review the proposed PCB in Chapter 11 and the stereo plan in Chapter 13. Mark two test points on a copy of the drawing.",
-   "Compare the proposed 35 W distortion and DC offset targets with Revision C. Record a pass and an unresolved result.",
-   "Write a list of tests still needed. Separate simulation results from measurements that require a reviewed prototype."
-  ],
-  "columns": [
-   "Test",
-   "Acceptance criterion",
-   "Evidence or gap"
-  ],
-  "review": "What must be resolved before a construction and commissioning manual can be issued?"
- }
+  {
+    "title": "Start with the loudspeaker",
+    "area": "Output requirements",
+    "ch": "1",
+    "rev": "C",
+    "box": [
+      1480,
+      654,
+      290,
+      378
+    ],
+    "caption": "RLOAD is the 8 Ω resistive test load representing the loudspeaker. The drawing crops the load from experimental Revision C.",
+    "q": "What must the amplifier deliver to produce 35 W in 8 Ω?",
+    "intro": "We design from the loudspeaker backwards. Before choosing transistors, establish the voltage and current the loudspeaker needs. For this first exercise we use an ideal 8 Ω resistor and a sine wave, not a real loudspeaker.",
+    "links": [
+      [
+        "Open the Output Requirements Calculator",
+        "experiment-03.html#requirements"
+      ],
+      [
+        "Full amplifier map · Load",
+        "architecture.html#load"
+      ],
+      [
+        "Chapter 1",
+        "book.html#chapter-1"
+      ]
+    ],
+    "tasks": [
+      "Calculate the four predicted values using the formulae above. Record them before opening the calculator.",
+      "Click Restore design in Experiment 03. Confirm 30 V per rail, 8 Ω and 35 W, then record readings 5–8 from the calculator.",
+      "Compare the predictions with the calculator readings to two decimal places. Explain why rail headroom matters."
+    ],
+    "columns": [
+      "Output power",
+      "Peak voltage",
+      "Peak current"
+    ],
+    "review": "Why do we need a peak output of 23.66 V from ±30 V rails, and what must the remaining 6.34 V allow for?"
+  },
+  {
+    "title": "The complementary output pair",
+    "area": "Output stage",
+    "ch": "2",
+    "rev": "C",
+    "box": [
+      1220,
+      470,
+      325,
+      510
+    ],
+    "caption": "The output transistors share the load current, taking turns on the positive and negative half cycles.",
+    "q": "Which transistor supplies the load on each half cycle?",
+    "intro": "An emitter follower supplies load current from the power rails. The voltage at its output follows the input, but the current can be much larger than the current from the preceding stage. We will examine Q1 (upper NPN) and Q2 (lower PNP) and discover what happens between half cycles.",
+    "links": [
+      [
+        "Experiment 01 · Signal generator and scope",
+        "experiment-01.html#signal-generator"
+      ],
+      [
+        "01 · LTspice",
+        "experiment-01.html#spice"
+      ],
+      [
+        "Chapter 2",
+        "book.html#chapter-2"
+      ]
+    ],
+    "tasks": [
+      "At 2 V peak, 8 Ω and 1 kHz, record OUT and I at 90° and 270°. Identify each transistor current.",
+      "Select Zoom crossing. Move the cursor through 180° and record the both-off duration and percentage.",
+      "Repeat with 5 V peak. Compare the percentage of the cycle with both devices off."
+    ],
+    "columns": [
+      "Input peak",
+      "Output peak",
+      "Conducting device"
+    ],
+    "review": "Why is an emitter follower useful despite its voltage gain being close to one? Why does the output remain at zero briefly, and why does the fraction of the cycle affected fall when the input increases? The next stage will introduce Class AB bias."
+  },
+  {
+    "title": "Crossover and Class AB",
+    "area": "Output stage",
+    "ch": "2",
+    "rev": "C",
+    "box": [
+      1346,
+      618,
+      187,
+      197
+    ],
+    "caption": "The two 0.22 Ω resistors give us a way to infer the output currents from small voltage drops.",
+    "q": "Can we remove the notch without wasting too much power?",
+    "intro": "In Stage 02 we saw the dead band in a Class B output pair. Class AB applies a small DC voltage between the two bases so that each transistor starts conducting before the other switches off. This can reduce crossover distortion, but it also draws standing (quiescent) current when there is no signal.",
+    "links": [
+      [
+        "Experiment 02 · Class AB setup",
+        "experiment-02.html#setup"
+      ],
+      [
+        "01 · Compare Class B",
+        "experiment-01.html"
+      ],
+      [
+        "Chapter 2",
+        "book.html#chapter-2"
+      ]
+    ],
+    "tasks": [
+      "Select Class B · no bias, check the fixed settings and record the first row at 0°.",
+      "Repeat for Under-biased and Class AB · nominal. Compare the transfer curves and currents at 0°.",
+      "Try Too much bias in the model and record the last row. Compare idle dissipation with nominal bias."
+    ],
+    "columns": [
+      "Bias setting",
+      "Idle current",
+      "Handover shape"
+    ],
+    "review": "Explain how bias removes the dead band. Why is the smoothest-looking trace not sufficient evidence for a good bias setting? Why must the standing current and temperature be controlled in a real amplifier?"
+  },
+  {
+    "title": "Choosing output transistors",
+    "area": "Device selection",
+    "ch": "10",
+    "rev": "C",
+    "box": [
+      1220,
+      470,
+      325,
+      510
+    ],
+    "caption": "Check the stress on each device individually. The two transistors share a heatsink in the thermal exercise.",
+    "q": "Will a transistor rated above 35 W necessarily survive?",
+    "intro": "In Stages 01–03 we established the load requirements, the output pair and Class AB bias. Now we must choose real devices. A transistor’s power rating is not the amplifier’s output power rating. Current, voltage, simultaneous stress and junction temperature all matter.",
+    "links": [
+      [
+        "Experiment 03 · Output requirements",
+        "experiment-03.html#requirements"
+      ],
+      [
+        "Experiment 03 · Parts drawer",
+        "experiment-03.html#sheets"
+      ],
+      [
+        "Experiment 03 · Safe operating area",
+        "experiment-03.html#soa-analysis"
+      ],
+      [
+        "Experiment 03 · Thermal design",
+        "experiment-03.html#cooling"
+      ],
+      [
+        "Chapter 10",
+        "book.html#chapter-10"
+      ]
+    ],
+    "tasks": [
+      "Find the maximum heating for a resistive load and compare with the 35 W design setting. Record both readings.",
+      "Compare two candidate pairs and then the resistor and 45° lag stress conditions. Record the manufacturer evidence and what remains unverified.",
+      "Compare heatsink settings and junction temperatures for the chosen candidates. Identify an exercise thermal budget."
+    ],
+    "columns": [
+      "Candidate pair",
+      "Peak stress",
+      "Evidence needed"
+    ],
+    "review": "Which pair would you investigate next for W&F 35, and why? Distinguish voltage/current ratings from simultaneous SOA, average heat from instantaneous power, and model predictions from actual device evidence. State what must be checked before selecting components or committing to a PCB."
+  },
+  {
+    "title": "Driving the output bases",
+    "area": "Drivers",
+    "ch": "3",
+    "rev": "C",
+    "box": [
+      928,
+      424,
+      620,
+      566
+    ],
+    "caption": "QDU drives QOUTU. QDD drives QOUTD. The Q prefix identifies a transistor.",
+    "q": "Can the voltage amplifier drive the output pair directly?",
+    "intro": "The 8 Ω loudspeaker needs 2.96 A peak at 35 W, but the output transistor's base requires much less current. It still needs more than a small-signal voltage amplifier may comfortably deliver. Work backwards through the output transistor and its emitter-follower driver, and establish what a real driver must supply.",
+    "links": [
+      [
+        "Experiment 03 · Output requirements",
+        "experiment-03.html#requirements"
+      ],
+      [
+        "Experiment 03 · Driver current",
+        "experiment-03.html#drivers"
+      ],
+      [
+        "Experiment 03 · Parts drawer",
+        "experiment-03.html#sheets"
+      ],
+      [
+        "Revision C · Complete drawing",
+        "architecture.html#revision-c"
+      ],
+      [
+        "Experiment 03 · Optional LTspice model test",
+        "experiment-03.html#spice"
+      ],
+      [
+        "Chapter 3",
+        "book.html#chapter-3"
+      ]
+    ],
+    "tasks": [
+      "Calculate the estimated output base currents at gains 60, 30 and 15 before using the calculator.",
+      "Compare the estimates with the driver calculator at a 100 mA available-current assumption. Investigate the data-sheet gain and test conditions of two candidates.",
+      "Trace the two driver/output paths on Revision C, calculate the illustrative driver-base demand and identify the four base-emitter junctions."
+    ],
+    "columns": [
+      "Assumed gain",
+      "Base current",
+      "Test conditions"
+    ],
+    "review": "Why is a typical gain at low collector current insufficient for choosing an output transistor? Explain what the driver adds, why the VAS still needs a real current budget, and why the bias arrangement must accommodate four junctions. State what still needs measurement before the design is finalised."
+  },
+  {
+    "title": "Bias and thermal tracking",
+    "area": "Bias network",
+    "ch": "3",
+    "rev": "B",
+    "box": [
+      555,
+      220,
+      308,
+      455
+    ],
+    "caption": "Revision B replaces the two ideal voltage sources with QBIAS and its divider. RV1 adjusts the spread.",
+    "q": "How can we maintain enough standing current to reduce crossover distortion without overheating?",
+    "intro": "Stage 05 established that the driver and output chain has four base-emitter junctions. Here we investigate how the VBE multiplier establishes the standing current, how the loaded amplifier changes the result, and why thermal tracking matters.",
+    "links": [
+      [
+        "02B · Bias and heat",
+        "experiment-02b.html#bench-controls"
+      ],
+      [
+        "02C · Loaded circuit",
+        "experiment-02c.html#bench"
+      ],
+      [
+        "Chapter 3",
+        "book.html#chapter-3"
+      ],
+      [
+        "02C · Heat",
+        "experiment-02c.html#heat"
+      ]
+    ],
+    "tasks": [
+      "Compare the isolated two- and four-junction stages and record the bias spread and standing current.",
+      "Investigate RV1, wiper loss and small-signal crossover distortion in the loaded Revision B amplifier.",
+      "Compare the imposed-temperature experiment with the time-dependent warm-up model."
+    ],
+    "columns": [
+      "Sensor condition",
+      "Bias spread at 27 °C",
+      "Idle current at 77 °C"
+    ],
+    "review": "Why does a temperature sweep alone fail to prove thermal stability? Explain the bias–heat feedback loop and why tracking, heatsinking and verification on real hardware matter."
+  },
+  {
+    "title": "The voltage amplifier",
+    "area": "Voltage gain",
+    "ch": "3",
+    "rev": "B",
+    "box": [
+      520,
+      640,
+      455,
+      324
+    ],
+    "caption": "QVAS provides voltage gain. Its collector is the VAS node. Its emitter returns through RVE.",
+    "q": "Which stage produces the large voltage swing?",
+    "intro": "The voltage amplifier stage, or VAS, must move the driver bases through most of the available supply range. Its own transistor also needs room to operate.",
+    "links": [
+      [
+        "SPICE 10 · VAS",
+        "https://astralcollege.org.uk/spice/lesson-10/"
+      ],
+      [
+        "Revision B",
+        "architecture.html#revision-b"
+      ],
+      [
+        "Chapter 3",
+        "book.html#chapter-3"
+      ]
+    ],
+    "tasks": [
+      "Study the isolated VAS in SPICE 10. Identify the collector, base and emitter of its amplifying transistor.",
+      "Open Revision B. Follow the path from +30 V through RCVAS, the multiplier and QVAS to RVE and the negative supply.",
+      "For BU at +26 V and at −22 V calculate the current through RCVAS using (30 V − BU) divided by 3 kΩ."
+    ],
+    "columns": [
+      "BU voltage",
+      "Across RCVAS",
+      "Feed current"
+    ],
+    "review": "What happens to the emitter voltage of QVAS as its current rises?"
+  },
+  {
+    "title": "Why is it distorting?",
+    "area": "VAS current source",
+    "ch": "9",
+    "rev": "C",
+    "box": [
+      393,
+      86,
+      532,
+      458
+    ],
+    "caption": "Revision C replaces RCVAS with QCS, QREG, RS and RSET. The multiplier below BU stays in place.",
+    "q": "Can a steadier current give QVAS more room to swing?",
+    "intro": "Compare at equal output power. The input needed for 35 W changes when we change the VAS load. THD means total harmonic distortion.",
+    "links": [
+      [
+        "02D · Distortion bench",
+        "experiment-02d.html#bench"
+      ],
+      [
+        "02D · LTspice",
+        "experiment-02d.html#spice"
+      ],
+      [
+        "Chapter 9",
+        "book.html#chapter-9"
+      ],
+      [
+        "Revision B",
+        "architecture.html#revision-b"
+      ]
+    ],
+    "tasks": [
+      "Start with Revision B at 1 W. Raise the output to 35 W. Compare the negative peak and the current into BU.",
+      "At 35 W switch between the resistor, ideal source and two PNPs. Record THD and minimum QVAS voltage for each.",
+      "Check the 30 W target. Download all three 35 W circuits and repeat in LTspice when available, or inspect the netlists."
+    ],
+    "columns": [
+      "VAS load",
+      "THD at 35 W",
+      "Min. QVAS VCE"
+    ],
+    "review": "What changed between B and C, and why does that help us judge the multiplier's role?"
+  },
+  {
+    "title": "The differential input pair",
+    "area": "Input pair",
+    "ch": "4",
+    "rev": "C",
+    "box": [
+      105,
+      533,
+      462,
+      281
+    ],
+    "caption": "QIN receives the input. QFB receives feedback. The two PNP emitters meet at the tail.",
+    "q": "How does the amplifier know that its output is wrong?",
+    "intro": "The input stage responds to the small difference between the incoming signal and a fraction of the output. It shares the tail current between two branches.",
+    "links": [
+      [
+        "SPICE 11 · Input pair",
+        "https://astralcollege.org.uk/spice/lesson-11/"
+      ],
+      [
+        "Input pair on the map",
+        "architecture.html#diff"
+      ],
+      [
+        "Chapter 4",
+        "book.html#chapter-4"
+      ]
+    ],
+    "tasks": [
+      "Identify the two bases, shared emitters and collector loads in SPICE 11. Sketch the current split for matched devices.",
+      "Predict what happens when the QIN base becomes more positive than the QFB base. Remember these are PNP devices.",
+      "Follow C1 to QVAS in the full drawing. Compare your prediction with the isolated experiment or its proposed test."
+    ],
+    "columns": [
+      "Input difference",
+      "QIN current trend",
+      "QFB current trend"
+    ],
+    "review": "Why is the small difference between the base voltages more useful than either voltage alone?"
+  },
+  {
+    "title": "Feedback and stability",
+    "area": "Feedback path",
+    "ch": "5",
+    "rev": "C",
+    "box": [
+      1388,
+      370,
+      340,
+      265
+    ],
+    "caption": "RF takes a sample from OUT to FB. RG completes the divider to ground. FB goes back to QFB.",
+    "q": "How do two resistors set the intended gain?",
+    "intro": "Negative feedback corrects error while sufficient loop gain remains. The return path also introduces frequency-dependent effects that can compromise stability.",
+    "links": [
+      [
+        "Feedback on the map",
+        "architecture.html#fb"
+      ],
+      [
+        "Ch. 8 · Stability",
+        "book.html#chapter-8"
+      ],
+      [
+        "Chapter 5",
+        "book.html#chapter-5"
+      ],
+      [
+        "02D · Results",
+        "experiment-02d.html#bench"
+      ]
+    ],
+    "tasks": [
+      "Find RF = 24 kΩ and RG = 1 kΩ. Calculate the nominal closed-loop gain as 1 + RF / RG.",
+      "For 23.66 V peak at OUT, calculate the feedback voltage. Compare with the drive required by Revision C in 02D.",
+      "Read Chapter 8. Identify CCOMP and describe one stability test needed before confirming its 150 pF value."
+    ],
+    "columns": [
+      "Nominal gain",
+      "Feedback peak",
+      "Actual input peak"
+    ],
+    "review": "Why does a clean 1 kHz waveform tell us so little about stability at higher frequencies?"
+  },
+  {
+    "title": "Power supply and protection",
+    "area": "Planning only",
+    "ch": "12",
+    "rev": "C",
+    "box": [
+      945,
+      78,
+      465,
+      556
+    ],
+    "caption": "The +30 V line feeds collectors directly. The simulation assumes ideal rails. Protection has yet to be designed.",
+    "q": "What must a real supply and protection system cope with?",
+    "intro": "The practical supply, fault response and protection experiments are still open. Use this stage to write requirements for the design review.",
+    "links": [
+      [
+        "Ch. 12 · Supply",
+        "book.html#chapter-12"
+      ],
+      [
+        "Ch. 10 · Protection",
+        "book.html#chapter-10"
+      ],
+      [
+        "Chapter 12",
+        "book.html#chapter-12"
+      ]
+    ],
+    "tasks": [
+      "List the two rail voltages and the load current target. Distinguish speaker peak current from average supply current.",
+      "Describe the possible effect of rail sag on output swing. Mark your answer as a prediction.",
+      "List one observable symptom each for a DC output fault, overheating and excessive load current. Propose a review for each."
+    ],
+    "columns": [
+      "Fault case",
+      "Observable symptom",
+      "Review needed"
+    ],
+    "review": "Which assumptions in the simulation would conceal a problem with a real supply?"
+  },
+  {
+    "title": "Bringing the stages together",
+    "area": "Complete channel",
+    "ch": "6",
+    "rev": "C",
+    "box": [
+      0,
+      0,
+      1800,
+      1430
+    ],
+    "caption": "Revision C is a whole-channel study. Enlarge the drawing to follow the signal from QIN to OUT and back to QFB.",
+    "q": "Can you explain the whole amplifier in both directions?",
+    "intro": "Design started at the loudspeaker. Now follow the signal in the opposite direction and distinguish the original reference from later experiments.",
+    "links": [
+      [
+        "SPICE 13 · Assembly",
+        "https://astralcollege.org.uk/spice/lesson-13/"
+      ],
+      [
+        "Revision C",
+        "architecture.html#revision-c"
+      ],
+      [
+        "Chapter 6",
+        "book.html#chapter-6"
+      ],
+      [
+        "Chapter 7",
+        "book.html#chapter-7"
+      ],
+      [
+        "02D · Results",
+        "experiment-02d.html#bench"
+      ],
+      [
+        "Revision A",
+        "architecture.html#build-map"
+      ],
+      [
+        "Revision B",
+        "architecture.html#revision-b"
+      ]
+    ],
+    "tasks": [
+      "Open SPICE 13. Identify the two ideal sources in the original v0.1 model and the feedback divider.",
+      "Compare the three revisions. Record how each supplies the driver bases and what provides the VAS load.",
+      "Use Chapter 7 to plan a DC check, an AC power measurement and a distortion test. Label predictions and results separately."
+    ],
+    "columns": [
+      "Revision",
+      "Driver bias",
+      "VAS load"
+    ],
+    "review": "If the output looks wrong, which two internal nodes would you compare first, and why?"
+  },
+  {
+    "title": "From design to test plan",
+    "area": "Planning only",
+    "ch": "14",
+    "rev": "C",
+    "box": [
+      1220,
+      470,
+      490,
+      520
+    ],
+    "caption": "OUT is the common reference for output offset, load power and distortion tests. These measurements answer different questions.",
+    "q": "What evidence is still missing before we can build?",
+    "intro": "Construction and commissioning practicals are pending. The course currently ends with a paper review of the proposed board, test points and acceptance criteria.",
+    "links": [
+      [
+        "Ch. 14 · Test plan",
+        "book.html#chapter-14"
+      ],
+      [
+        "Project tests",
+        "dashboard.html#tests"
+      ],
+      [
+        "Chapter 14",
+        "book.html#chapter-14"
+      ],
+      [
+        "Chapter 11",
+        "book.html#chapter-11"
+      ],
+      [
+        "Chapter 13",
+        "book.html#chapter-13"
+      ],
+      [
+        "02D · Results",
+        "experiment-02d.html#decision"
+      ]
+    ],
+    "tasks": [
+      "Review the proposed PCB in Chapter 11 and the stereo plan in Chapter 13. Mark two test points on a copy of the drawing.",
+      "Compare the proposed 35 W distortion and DC offset targets with Revision C. Record a pass and an unresolved result.",
+      "Write a list of tests still needed. Separate simulation results from measurements that require a reviewed prototype."
+    ],
+    "columns": [
+      "Test",
+      "Acceptance criterion",
+      "Evidence or gap"
+    ],
+    "review": "What must be resolved before a construction and commissioning manual can be issued?"
+  }
 ];
