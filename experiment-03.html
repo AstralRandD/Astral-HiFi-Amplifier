@@ -36,7 +36,7 @@
 <div class="scroll"><table><thead><tr><th>Investigate NPN / PNP</th><th>V<sub>CEO</sub></th><th>I<sub>C</sub></th><th>Power¹</th><th>θ<sub>JC</sub></th><th>Min h<sub>FE</sub> at I<sub>C</sub>, V<sub>CE</sub></th><th>Data sheets</th></tr></thead><tbody id="parts"></tbody></table></div>
 <small>¹ Case held at 25 °C. θ<sub>JC</sub> is junction-to-case thermal resistance in °C/W. The Toshiba value marked * is estimated from (150 − 25)/150. Gain is one specified test point per pair, not a guaranteed gain over the audio cycle.</small>
 <p class="call" id="selected"></p></section>
-<section><div class="tag">03 &nbsp; / &nbsp; Safe operating area</div><h2>What changes with a loudspeaker?</h2>
+<section id="soa-analysis"><div class="tag">03 &nbsp; / &nbsp; Safe operating area</div><h2>What changes with a loudspeaker?</h2>
 <p>Hold the voltage swing from section 1. Replace R with an impedance of the same magnitude and delay the current by 45°. Watch how the transistor can now carry current while the output is negative. A negative angle makes current lead.</p>
 <div class="split"><div><div id="reactive"></div><div class="row"><button id="resist">Resistor</button><button id="lag">45° lag</button></div><p class="read" id="point"></p></div>
 <div class="panel"><b id="soaTitle"></b><svg id="soa" viewBox="0 0 540 282" role="img" aria-label="Collector current against collector-emitter voltage with thermal ceiling and optional manufacturer SOA points"></svg><small>Green shows the conducting half-cycle. White marks the probe. Gold shows a thermal ceiling at the chosen case temperature. Pink shows any entered data-sheet curve.</small></div></div>
@@ -66,7 +66,7 @@
 <button id="net">Download LTspice test circuit</button><p id="netStatus" role="status"></p>
 <p>Open the .cir file in LTspice and run it. The circuit holds |V<sub>CE</sub>| at 5 V and sweeps base current. Plot <code>abs(I(Vsense))</code> to find the base current giving 1 A, then your required peak current. Divide collector current by base current. Compare the two polarities at 25 °C and 75 °C. Record the results and model revision below.</p>
 <small>This is a simulated gain test. It does not model the whole amplifier, self-heating or secondary breakdown. Model availability and syntax vary. Keep Toshiba’s files and licence with your work.</small></section>
-<section><div class="tag">07 &nbsp; / &nbsp; Engineering notebook</div><h2>Which pair deserves a bench trial?</h2>
+<section id="engineering-notebook"><div class="tag">07 &nbsp; / &nbsp; Engineering notebook</div><h2>Which pair deserves a bench trial?</h2>
 <p>Record at least two pairs under the same conditions. Repeat with 45° lag and a warmer enclosure. Explain why the pair with the biggest current rating might lose. If evidence is missing, say what you need before making a decision.</p>
 <label>Evidence for this run<textarea id="evidence" placeholder="SOA evidence, model results, package fit, cost and missing information"></textarea></label>
 <div class="row"><button id="capture">Record this run</button><button class="alt" id="undo">Remove last run</button></div>
