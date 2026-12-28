@@ -97,15 +97,15 @@ Compare reservoir ripple, rail troughs, available swing and stored energy for il
 Evaluate hypothetical DC, thermal, current and start/stop faults and write a protection design-review plan. No physical fault tests.
 Fault case|Observable symptom|Review needed
 Explain why an ideal ±30 V simulation cannot qualify a real power supply and protection system. Which numerical requirements have we established, which depend on the simplified model, and what evidence is still missing?
-Bringing the stages together|Complete channel|6|C 0 0 1800 1430|Revision C is a whole-channel study. Enlarge the drawing to follow the signal from QIN to OUT and back to QFB.
+Bringing the stages together|Complete channel|6|C 0 0 1800 1430|Revision C study drawing. The input pair drives the VAS, drivers and output pair; RF and RG return feedback.
 Can you explain the whole amplifier in both directions?
-Design started at the loudspeaker. Now follow the signal in the opposite direction and distinguish the original reference from later experiments.
-SPICE 13 · Assembly|https://astralcollege.org.uk/spice/lesson-13/|Revision C|architecture.html#revision-c
-Open SPICE 13. Identify the two ideal sources in the original v0.1 model and the feedback divider.
-Compare the three revisions. Record how each supplies the driver bases and what provides the VAS load.
-Use Chapter 7 to plan a DC check, an AC power measurement and a distortion test. Label predictions and results separately.
+We began at the loudspeaker and designed backwards. Now follow the signal forwards through Revision C, compare the three revisions, and assemble reliable evidence from saved whole-channel simulations and optional independent LTspice tests.
+Whole-amplifier laboratory · trace|whole-amplifier.html#trace|Whole-amplifier laboratory · recorded results|whole-amplifier.html#bench|Whole-amplifier laboratory · power reconstruction|whole-amplifier.html#accounting|Optional LTspice|whole-amplifier.html#spice|Chapter 6|book.html#chapter-6|Chapter 7|book.html#chapter-7|Original 02D|experiment-02d.html#bench
+Trace IN through C1, QVAS, drivers, output and FB; compare the A/B/C bias and VAS feed arrangements.
+Compare equal-power recorded results, derive AC power and explain which results are saved measurements, derived values or missing evidence.
+Prepare or perform the independent DC and transient LTspice tests, record a design decision and state what still needs proof.
 Revision|Driver bias|VAS load
-If the output looks wrong, which two internal nodes would you compare first, and why?
+Explain the complete forward path and the feedback return; choose two internal nodes to inspect if output is wrong. Why is Revision C promising but not a verified hardware amplifier?
 From design to test plan|Planning only|14|C 1220 470 490 520|OUT is the common reference for output offset, load power and distortion tests. These measurements answer different questions.
 What evidence is still missing before we can build?
 Construction and commissioning practicals are pending. The course currently ends with a paper review of the proposed board, test points and acceptance criteria.
