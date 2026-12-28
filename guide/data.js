@@ -573,7 +573,7 @@ const stages=[
   },
   {
     "title": "From design to test plan",
-    "area": "Planning only",
+    "area": "Engineering design review",
     "ch": "14",
     "rev": "C",
     "box": [
@@ -582,21 +582,25 @@ const stages=[
       490,
       520
     ],
-    "caption": "OUT is the common reference for output offset, load power and distortion tests. These measurements answer different questions.",
+    "caption": "OUT is the reference for offset, power and distortion; these are separate measures.",
     "q": "What evidence is still missing before we can build?",
-    "intro": "Construction and commissioning practicals are pending. The course currently ends with a paper review of the proposed board, test points and acceptance criteria.",
+    "intro": "The final stage turns our learning into an engineering review. We will reconcile the proposed targets with the model evidence, review layout and stereo organisation, diagnose hypothetical faults and prepare a test plan for future independently reviewed work.",
     "links": [
       [
-        "Ch. 14 · Test plan",
-        "book.html#chapter-14"
+        "Design review · evidence",
+        "design-review.html#evidence"
       ],
       [
-        "Project tests",
-        "dashboard.html#tests"
+        "Design review · layout",
+        "design-review.html#layout"
       ],
       [
-        "Chapter 14",
-        "book.html#chapter-14"
+        "Design review · fault scenarios",
+        "design-review.html#faults"
+      ],
+      [
+        "Design review · plan",
+        "design-review.html#gate"
       ],
       [
         "Chapter 11",
@@ -607,20 +611,24 @@ const stages=[
         "book.html#chapter-13"
       ],
       [
-        "02D · Results",
-        "experiment-02d.html#decision"
+        "Chapter 14",
+        "book.html#chapter-14"
+      ],
+      [
+        "Project tests",
+        "dashboard.html#tests"
       ]
     ],
     "tasks": [
-      "Review the proposed PCB in Chapter 11 and the stereo plan in Chapter 13. Mark two test points on a copy of the drawing.",
-      "Compare the proposed 35 W distortion and DC offset targets with Revision C. Record a pass and an unresolved result.",
-      "Write a list of tests still needed. Separate simulation results from measurements that require a reviewed prototype."
+      "Compare model results against the later proposed 02D targets, and review the conceptual PCB and stereo plan.",
+      "Diagnose hypothetical faults using competing explanations and specify what evidence would distinguish them.",
+      "Prepare a test and release-review plan distinguishing simulation results from future independently reviewed hardware evidence."
     ],
     "columns": [
       "Test",
       "Acceptance criterion",
       "Evidence or gap"
     ],
-    "review": "What must be resolved before a construction and commissioning manual can be issued?"
+    "review": "Explain the whole amplifier from the loudspeaker backwards. Identify what Revision C has demonstrated, the evidence still missing and the conditions that must be independently reviewed before a construction and commissioning manual can be issued."
   }
 ];

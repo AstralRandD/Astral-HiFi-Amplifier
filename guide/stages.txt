@@ -106,12 +106,12 @@ Compare equal-power recorded results, derive AC power and explain which results 
 Prepare or perform the independent DC and transient LTspice tests, record a design decision and state what still needs proof.
 Revision|Driver bias|VAS load
 Explain the complete forward path and the feedback return; choose two internal nodes to inspect if output is wrong. Why is Revision C promising but not a verified hardware amplifier?
-From design to test plan|Planning only|14|C 1220 470 490 520|OUT is the common reference for output offset, load power and distortion tests. These measurements answer different questions.
+From design to test plan|Engineering design review|14|C 1220 470 490 520|OUT is the reference for offset, power and distortion; these are separate measures.
 What evidence is still missing before we can build?
-Construction and commissioning practicals are pending. The course currently ends with a paper review of the proposed board, test points and acceptance criteria.
-Ch. 14 · Test plan|book.html#chapter-14|Project tests|dashboard.html#tests
-Review the proposed PCB in Chapter 11 and the stereo plan in Chapter 13. Mark two test points on a copy of the drawing.
-Compare the proposed 35 W distortion and DC offset targets with Revision C. Record a pass and an unresolved result.
-Write a list of tests still needed. Separate simulation results from measurements that require a reviewed prototype.
+The final stage turns our learning into an engineering review. We will reconcile the proposed targets with the model evidence, review layout and stereo organisation, diagnose hypothetical faults and prepare a test plan for future independently reviewed work.
+Design review · evidence|design-review.html#evidence|Design review · layout|design-review.html#layout|Design review · fault scenarios|design-review.html#faults|Design review · plan|design-review.html#gate|Chapter 11|book.html#chapter-11|Chapter 13|book.html#chapter-13|Chapter 14|book.html#chapter-14|Project tests|dashboard.html#tests
+Compare model results against the later proposed 02D targets, and review the conceptual PCB and stereo plan.
+Diagnose hypothetical faults using competing explanations and specify what evidence would distinguish them.
+Prepare a test and release-review plan distinguishing simulation results from future independently reviewed hardware evidence.
 Test|Acceptance criterion|Evidence or gap
-What must be resolved before a construction and commissioning manual can be issued?
+Explain the whole amplifier from the loudspeaker backwards. Identify what Revision C has demonstrated, the evidence still missing and the conditions that must be independently reviewed before a construction and commissioning manual can be issued.
