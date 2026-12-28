@@ -1,0 +1,12 @@
+W&F 35 Stage 07 - isolated VAS from Chapter 3.4, study deck
+* Educational isolated circuit; no bias spreader or drivers; not validated in LTspice.
+VPLUS VP 0 30
+VMINUS VN 0 -30
+VBASE BASE 0 SINE(-26.7 0.2 1k)
+RC VP VAS 3k
+QVAS VAS BASE EVAS NMINI
+RVE EVAS VN 270
+.model NMINI NPN(IS=1e-13 BF=100 VAF=100 IKF=0.1 CJE=15p CJC=8p)
+.temp 27
+.tran 0 5m 2m 0.5u
+.end
