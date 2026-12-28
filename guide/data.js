@@ -179,15 +179,27 @@ const stages=[
    566
   ],
   "caption": "QDU drives QOUTU. QDD drives QOUTD. The Q prefix identifies a transistor.",
-  "q": "Where will nearly three amps of load current come from?",
-  "intro": "The output devices need base current. Estimate that demand at the operating current before deciding what the previous stage must supply.",
+  "q": "Can the voltage amplifier drive the output pair directly?",
+  "intro": "The 8 Ω loudspeaker needs 2.96 A peak at 35 W, but the output transistor's base requires much less current. It still needs more than a small-signal voltage amplifier may comfortably deliver. Work backwards through the output transistor and its emitter-follower driver, and establish what a real driver must supply.",
   "links": [
    [
-    "03 · Driver current",
+    "Experiment 03 · Output requirements",
+    "experiment-03.html#requirements"
+   ],
+   [
+    "Experiment 03 · Driver current",
     "experiment-03.html#drivers"
    ],
    [
-    "03 · Model test",
+    "Experiment 03 · Parts drawer",
+    "experiment-03.html#sheets"
+   ],
+   [
+    "Revision C · Complete drawing",
+    "architecture.html#revision-c"
+   ],
+   [
+    "Experiment 03 · Optional LTspice model test",
     "experiment-03.html#spice"
    ],
    [
@@ -196,16 +208,16 @@ const stages=[
    ]
   ],
   "tasks": [
-   "Use 2.96 A peak. Calculate the approximate base current using assumed current gains of 60 and 30.",
-   "Compare your two estimates with the driver calculator. Note where the manufacturer's gain figure was measured.",
-   "Trace QDU to QOUTU and QDD to QOUTD. Count the base-emitter junctions from one driver base to the other."
+   "Calculate the estimated output base currents at gains 60, 30 and 15 before using the calculator.",
+   "Compare the estimates with the driver calculator at a 100 mA available-current assumption. Investigate the data-sheet gain and test conditions of two candidates.",
+   "Trace the two driver/output paths on Revision C, calculate the illustrative driver-base demand and identify the four base-emitter junctions."
   ],
   "columns": [
    "Assumed gain",
    "Base current",
    "Test conditions"
   ],
-  "review": "What goes wrong if we use a typical gain measured at a much smaller current?"
+  "review": "Why is a typical gain at low collector current insufficient for choosing an output transistor? Explain what the driver adds, why the VAS still needs a real current budget, and why the bias arrangement must accommodate four junctions. State what still needs measurement before the design is finalised."
  },
  {
   "title": "Bias and thermal tracking",
