@@ -10,16 +10,16 @@ const stages=[
    290,
    378
   ],
-  "caption": "RLOAD represents the loudspeaker. Start here and work back towards the input.",
+  "caption": "RLOAD is the 8 Ω resistive test load representing the loudspeaker. The drawing crops the load from experimental Revision C.",
   "q": "What must the amplifier deliver to produce 35 W in 8 Ω?",
-  "intro": "A sine wave reaches a higher peak than its RMS value. Those peaks determine the voltage swing and current the output pair must provide.",
+  "intro": "We design from the loudspeaker backwards. Before choosing transistors, establish the voltage and current the loudspeaker needs. For this first exercise we use an ideal 8 Ω resistor and a sine wave, not a real loudspeaker.",
   "links": [
    [
-    "03 · Requirements",
+    "Open the Output Requirements Calculator",
     "experiment-03.html#requirements"
    ],
    [
-    "Load on the map",
+    "Full amplifier map · Load",
     "architecture.html#load"
    ],
    [
@@ -28,16 +28,16 @@ const stages=[
    ]
   ],
   "tasks": [
-   "Set 35 W, 8 Ω and ±30 V in the requirements calculator. Write down your predictions before reading the results.",
-   "Calculate RMS voltage as √(power × resistance). Multiply by √2 for peak voltage, then divide by 8 Ω for peak current.",
-   "Compare with 16.73 V RMS, 23.66 V peak and 2.96 A peak. Subtract the peak voltage from 30 V."
+   "Calculate the four predicted values by hand using the formulae below. Record them before opening the calculator.",
+   "Open Experiment 03 at the calculator. Click Restore design and check Each rail = 30 V, Load magnitude = 8 Ω and Resistive output = 35 W. Read the four result boxes (5–8) in Figure 2 and record them alongside your predictions.",
+   "Compare the two columns: do the readings agree to two decimal places? If not, check units, settings and rounding. Explain why the remaining rail headroom matters."
   ],
   "columns": [
    "Output power",
    "Peak voltage",
    "Peak current"
   ],
-  "review": "Why is the difference between 30 V and 23.66 V important to the designer?"
+  "review": "Why do we need a peak output of 23.66 V from ±30 V rails, and what must the remaining 6.34 V allow for?"
  },
  {
   "title": "The complementary output pair",
