@@ -36,7 +36,7 @@
 <p id="drops"></p>
 <details><summary>Why doesn’t the resistor formula give exactly the right answer?</summary><p>Ignoring base current gives V<sub>BE</sub> × [1 + RCB / (RFIX + RV1)]. QBIAS also takes base current, adding approximately I<sub>B</sub> × RCB. The full calculation includes device loading. RCVAS current splits between the upper driver and multiplier, so it is different from the output standing current.</p><p id="nodes"></p></details>
 </section>
-<section><h2>2 · Look for crossover distortion</h2>
+<section id="crossover-error"><h2>2 · Look for crossover distortion</h2>
 <label>Input at 1 kHz <select id="drive"><option value="small">40 mV peak · near crossover</option><option value="large">1 V peak · near full power</option></select></label>
 <div class="grid"><figure><h3>Output error · one cycle</h3><svg id="wave" class="chart" viewBox="0 0 500 265" role="img" aria-label="Output residual against time"></svg><figcaption id="waveText"></figcaption></figure>
 <figure><h3>THD against standing current</h3><svg id="curve" class="chart" viewBox="0 0 500 265" role="img" aria-label="Distortion versus idle current, selected input level"></svg><figcaption>Each point represents one RV1 setting at 27 °C. Orange marks your selection. The small-signal plot uses a logarithmic vertical scale.</figcaption></figure></div>
