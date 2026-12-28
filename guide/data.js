@@ -380,11 +380,15 @@ const stages=[
     ],
     "caption": "QIN receives the input. QFB receives feedback. The two PNP emitters meet at the tail.",
     "q": "How does the amplifier know that its output is wrong?",
-    "intro": "The input stage responds to the small difference between the incoming signal and a fraction of the output. It shares the tail current between two branches.",
+    "intro": "The PNP input pair compares the incoming signal with the feedback sample. We will predict its standing current, steer that current with millivolt-sized errors, examine its voltage gain and trace the direction of correction into the VAS.",
     "links": [
       [
-        "SPICE 11 · Input pair",
-        "https://astralcollege.org.uk/spice/lesson-11/"
+        "Input pair laboratory · steering",
+        "input-pair.html#steering"
+      ],
+      [
+        "Input pair laboratory · waveforms",
+        "input-pair.html#waveforms"
       ],
       [
         "Input pair on the map",
@@ -393,19 +397,23 @@ const stages=[
       [
         "Chapter 4",
         "book.html#chapter-4"
+      ],
+      [
+        "Optional LTspice experiment",
+        "input-pair.html#spice"
       ]
     ],
     "tasks": [
-      "Identify the two bases, shared emitters and collector loads in SPICE 11. Sketch the current split for matched devices.",
-      "Predict what happens when the QIN base becomes more positive than the QFB base. Remember these are PNP devices.",
-      "Follow C1 to QVAS in the full drawing. Compare your prediction with the isolated experiment or its proposed test."
+      "Identify QIN, QFB, RTAIL, RC1 and RC2; predict the balanced current and voltages and compare the bench readings.",
+      "Steer the tail current with differential inputs from −60 to +60 mV; compare the 5, 10 and 50 mV peak waveforms and trace the correction sign.",
+      "Investigate common-mode voltage and tail resistance; explain what the idealised bench omits and plan or perform the optional LTspice test."
     ],
     "columns": [
       "Input difference",
       "QIN current trend",
       "QFB current trend"
     ],
-    "review": "Why is the small difference between the base voltages more useful than either voltage alone?"
+    "review": "Why does changing the difference between the bases move C1 in the opposite direction? Explain the significance of current steering, the sign of the NPN VAS inversion, the effect of common mode and why the isolated bench cannot predict the integrated amplifier's exact offset or gain."
   },
   {
     "title": "Feedback and stability",
