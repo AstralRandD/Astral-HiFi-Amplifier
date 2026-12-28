@@ -399,37 +399,41 @@ const stages=[
       265
     ],
     "caption": "RF takes a sample from OUT to FB. RG completes the divider to ground. FB goes back to QFB.",
-    "q": "How do two resistors set the intended gain?",
-    "intro": "Negative feedback corrects error while sufficient loop gain remains. The return path also introduces frequency-dependent effects that can compromise stability.",
+    "q": "How does negative feedback set gain, and why can a clean waveform still conceal a stability problem?",
+    "intro": "RF and RG return a fraction of the loaded output to the differential input pair. The feedback is corrective only while the sign and phase remain suitable. We will calculate the gain, compare Revision C at 1 kHz, and explore a separate two-pole stability model.",
     "links": [
       [
         "Feedback on the map",
         "architecture.html#fb"
       ],
       [
-        "Ch. 8 · Stability",
-        "book.html#chapter-8"
+        "02D · Revision C bench",
+        "experiment-02d.html#bench"
+      ],
+      [
+        "Feedback and stability laboratory",
+        "feedback-stability.html#loop"
       ],
       [
         "Chapter 5",
         "book.html#chapter-5"
       ],
       [
-        "02D · Results",
-        "experiment-02d.html#bench"
+        "Chapter 8",
+        "book.html#chapter-8"
       ]
     ],
     "tasks": [
-      "Find RF = 24 kΩ and RG = 1 kΩ. Calculate the nominal closed-loop gain as 1 + RF / RG.",
-      "For 23.66 V peak at OUT, calculate the feedback voltage. Compare with the drive required by Revision C in 02D.",
-      "Read Chapter 8. Identify CCOMP and describe one stability test needed before confirming its 150 pF value."
+      "Trace RF, RG and QFB; calculate nominal gain and input sensitivity and compare with Revision C at 1 W and 35 W.",
+      "Locate CCOMP and compare unity-crossing frequency and phase margin for the three illustrative pole settings.",
+      "Compare step overshoot and ringing, and specify the circuit-level tests required before choosing CCOMP."
     ],
     "columns": [
       "Nominal gain",
       "Feedback peak",
       "Actual input peak"
     ],
-    "review": "Why does a clean 1 kHz waveform tell us so little about stability at higher frequencies?"
+    "review": "Why does a clean 1 kHz waveform tell us so little about stability? Explain the difference between closed-loop gain, loop gain, phase margin and ringing; identify the evidence still needed before confirming CCOMP."
   },
   {
     "title": "Power supply and protection",
