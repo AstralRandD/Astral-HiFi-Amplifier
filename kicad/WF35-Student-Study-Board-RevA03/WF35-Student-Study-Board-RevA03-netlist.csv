@@ -1,0 +1,93 @@
+Reference,Value,Pad,Net
+TPN,−12V,1,VN
+TP0,0V,1,GND
+TPP,+12V,1,VP
+TP9,9 · BX,1,BX
+TP8B,8b · BU,1,BU
+TP8,8 · CS,1,CS
+TP7,7 · FB,1,FB
+TP6,6 · OUT,1,OUT
+TP5D,5b · EOD,1,EOD
+TP5U,5a · EOU,1,EOU
+TP4D,4b · BOUTD,1,BOUTD
+TP4U,4a · BOUTU,1,BOUTU
+TP3,3 · VAS,1,VAS
+TP2A,2b · C2,1,C2
+TP2,2 · C1,1,C1
+TP1,1 · IN,1,IN
+JP1,Remove link to measure current,1,CS
+JP1,Remove link to measure current,2,BU
+J3,8 Ω dummy load / output,1,OUT
+J3,8 Ω dummy load / output,2,GND
+J2,Bench supply · +12 / 0 / −12 V,1,VP
+J2,Bench supply · +12 / 0 / −12 V,2,GND
+J2,Bench supply · +12 / 0 / −12 V,3,VN
+J1,Audio input · IN / 0V,1,IN
+J1,Audio input · IN / 0V,2,GND
+C5,470 µF 25 V · − rail,1,GND
+C5,470 µF 25 V · − rail,2,VN
+C4,470 µF 25 V · + rail,1,VP
+C4,470 µF 25 V · + rail,2,GND
+C3,100 nF · − rail bypass,1,VN
+C3,100 nF · − rail bypass,2,GND
+C2,100 nF · + rail bypass,1,VP
+C2,100 nF · + rail bypass,2,GND
+C1,150 pF C0G · CCOMP,1,VAS
+C1,150 pF C0G · CCOMP,2,C1
+RV1,250 Ω · bias trim,1,W
+RV1,250 Ω · bias trim,2,VAS
+RV1,250 Ω · bias trim,3,VAS
+R10,0.22 Ω · RED 5 W,1,EOD
+R10,0.22 Ω · RED 5 W,2,OUT
+R9,0.22 Ω · REU 5 W,1,EOU
+R9,0.22 Ω · REU 5 W,2,OUT
+R12,1k · RG,1,FB
+R12,1k · RG,2,GND
+R11,24k · RF,1,OUT
+R11,24k · RF,2,FB
+R8,270 Ω · RVE,1,EVAS
+R8,270 Ω · RVE,2,VN
+R7,1k · RFIX,1,BX
+R7,1k · RFIX,2,W
+R6,2.7k · RCB,1,BU
+R6,2.7k · RCB,2,BX
+R5,24k · RSET,1,NB
+R5,24k · RSET,2,GND
+R4,62 Ω · RS,1,VP
+R4,62 Ω · RS,2,ES
+R3,3.3k · RC2,1,C2
+R3,3.3k · RC2,2,VN
+R2,3.3k · RC1,1,C1
+R2,3.3k · RC1,2,VN
+R1,15k · tail,1,VP
+R1,15k · tail,2,TAIL
+Q10,TIP42C · lower output,1,BOUTD
+Q10,TIP42C · lower output,2,VN
+Q10,TIP42C · lower output,3,EOD
+Q9,TIP41C · upper output,1,BOUTU
+Q9,TIP41C · upper output,2,VP
+Q9,TIP41C · upper output,3,EOU
+Q8,BD140 · lower driver,1,VAS
+Q8,BD140 · lower driver,2,VN
+Q8,BD140 · lower driver,3,BOUTD
+Q7,BD139 · upper driver,1,BU
+Q7,BD139 · upper driver,2,VP
+Q7,BD139 · upper driver,3,BOUTU
+Q6,BC560C · current source,1,CS
+Q6,BC560C · current source,2,NB
+Q6,BC560C · current source,3,ES
+Q5,BC560C · current regulator,1,NB
+Q5,BC560C · current regulator,2,ES
+Q5,BC560C · current regulator,3,VP
+Q4,BC550C · bias multiplier,1,BU
+Q4,BC550C · bias multiplier,2,BX
+Q4,BC550C · bias multiplier,3,VAS
+Q3,BC550C · VAS,1,VAS
+Q3,BC550C · VAS,2,C1
+Q3,BC550C · VAS,3,EVAS
+Q2,BC560C · feedback pair,1,C2
+Q2,BC560C · feedback pair,2,FB
+Q2,BC560C · feedback pair,3,TAIL
+Q1,BC560C · input pair,1,C1
+Q1,BC560C · input pair,2,IN
+Q1,BC560C · input pair,3,TAIL
