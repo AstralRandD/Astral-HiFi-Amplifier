@@ -50,3 +50,4 @@ The source circuit is labelled **“Generic transistors · No protection or self
 - `layout-preview.png` and `layout-preview.svg` — top-view layout preview.
 
 Source: [`guide/stage12-circuit.svg`](../../guide/stage12-circuit.svg) and [`vas-results.js`](../../vas-results.js) in this repository. Device package references: [onsemi BC550/BC560 datasheets](https://www.onsemi.com/download/data-sheet/pdf/bc550-d.pdf), [ST BD139/BD140 datasheet](https://www.st.com/resource/en/datasheet/bd139.pdf), and [ST TIP41C/TIP42C datasheet](https://www.st.com/resource/en/datasheet/tip41c.pdf).
+
