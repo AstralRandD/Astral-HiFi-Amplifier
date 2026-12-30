@@ -1,0 +1,104 @@
+Reference,Value,Pad,Net
+C1,150 pF C0G · CCOMP,1,VAS
+C1,150 pF C0G · CCOMP,2,C1
+C2,100 nF · + rail bypass,1,VP
+C2,100 nF · + rail bypass,2,GND
+C3,100 nF · − rail bypass,1,VN
+C3,100 nF · − rail bypass,2,GND
+C4,470 µF 25 V · + rail,1,VP
+C4,470 µF 25 V · + rail,2,GND
+C5,470 µF 25 V · − rail,1,GND
+C5,470 µF 25 V · − rail,2,VN
+H1,MountingHole_3.2mm_M3,,
+H2,MountingHole_3.2mm_M3,,
+H3,MountingHole_3.2mm_M3,,
+H4,MountingHole_3.2mm_M3,,
+J1,Audio input · IN / 0V,1,IN
+J1,Audio input · IN / 0V,2,GND
+J2,Bench supply · +12 / 0 / −12 V,1,VP
+J2,Bench supply · +12 / 0 / −12 V,2,GND
+J2,Bench supply · +12 / 0 / −12 V,3,VN
+J3,8 Ω dummy load / output,1,OUT
+J3,8 Ω dummy load / output,2,GND
+JP1,Remove link to measure current,1,CS
+JP1,Remove link to measure current,2,BU
+JP2,Input tail current link,1,VP
+JP2,Input tail current link,2,VP_TAIL
+JP3,VAS emitter return link,1,VN
+JP3,VAS emitter return link,2,VN_VAS
+Q1,BC560C · input pair,1,C1
+Q1,BC560C · input pair,2,IN
+Q1,BC560C · input pair,3,TAIL
+Q10,TIP42C · lower output,1,BOUTD
+Q10,TIP42C · lower output,2,VN
+Q10,TIP42C · lower output,3,EOD
+Q2,BC560C · feedback pair,1,C2
+Q2,BC560C · feedback pair,2,FB
+Q2,BC560C · feedback pair,3,TAIL
+Q3,BC550C · VAS,1,VAS
+Q3,BC550C · VAS,2,C1
+Q3,BC550C · VAS,3,EVAS
+Q4,BC550C · bias multiplier,1,BU
+Q4,BC550C · bias multiplier,2,BX
+Q4,BC550C · bias multiplier,3,VAS
+Q5,BC560C · current regulator,1,NB
+Q5,BC560C · current regulator,2,ES
+Q5,BC560C · current regulator,3,VP
+Q6,BC560C · current source,1,CS
+Q6,BC560C · current source,2,NB
+Q6,BC560C · current source,3,ES
+Q7,BD139 · upper driver,1,BU
+Q7,BD139 · upper driver,2,VP
+Q7,BD139 · upper driver,3,BOUTU
+Q8,BD140 · lower driver,1,VAS
+Q8,BD140 · lower driver,2,VN
+Q8,BD140 · lower driver,3,BOUTD
+Q9,TIP41C · upper output,1,BOUTU
+Q9,TIP41C · upper output,2,VP
+Q9,TIP41C · upper output,3,EOU
+R1,15k · tail,1,VP_TAIL
+R1,15k · tail,2,TAIL
+R10,0.22 Ω · RED 5 W,1,EOD
+R10,0.22 Ω · RED 5 W,2,OUT
+R11,24k · RF,1,OUT
+R11,24k · RF,2,FB
+R12,1k · RG,1,FB
+R12,1k · RG,2,GND
+R2,3.3k · RC1,1,C1
+R2,3.3k · RC1,2,VN
+R3,3.3k · RC2,1,C2
+R3,3.3k · RC2,2,VN
+R4,62 Ω · RS,1,VP
+R4,62 Ω · RS,2,ES
+R5,24k · RSET,1,NB
+R5,24k · RSET,2,GND
+R6,2.7k · RCB,1,BU
+R6,2.7k · RCB,2,BX
+R7,1k · RFIX,1,BX
+R7,1k · RFIX,2,W
+R8,270 Ω · RVE,1,EVAS
+R8,270 Ω · RVE,2,VN_VAS
+R9,0.22 Ω · REU 5 W,1,EOU
+R9,0.22 Ω · REU 5 W,2,OUT
+RV1,250 Ω · bias trim,1,W
+RV1,250 Ω · bias trim,2,VAS
+RV1,250 Ω · bias trim,3,VAS
+TP0,0V,1,GND
+TP1,1 · IN,1,IN
+TP2,2 · C1,1,C1
+TP2A,2b · C2,1,C2
+TP3,3 · VAS,1,VAS
+TP4D,4b · BOUTD,1,BOUTD
+TP4U,4a · BOUTU,1,BOUTU
+TP5D,5b · EOD,1,EOD
+TP5U,5a · EOU,1,EOU
+TP6,6 · OUT,1,OUT
+TP7,7 · FB,1,FB
+TP8,8 · CS,1,CS
+TP8B,8b · BU,1,BU
+TP9,9 · BX,1,BX
+TPG1,Local 0V ground test loop,1,GND
+TPG2,Local 0V ground test loop,1,GND
+TPG3,Local 0V ground test loop,1,GND
+TPN,−12V,1,VN
+TPP,+12V,1,VP
