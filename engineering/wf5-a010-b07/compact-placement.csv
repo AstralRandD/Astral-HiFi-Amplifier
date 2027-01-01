@@ -1,0 +1,15 @@
+ref,candidate,footprint,stage,x_mm,y_mm
+F1,5x20 fuse rating TBD,Fuse:Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal,Rail fuses,21,122
+F2,5x20 fuse rating TBD,Fuse:Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal,Rail fuses,21,134
+D1,1N4148 candidate,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,Bias clamp,62,114
+D2,1N4148 candidate,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,Bias clamp,79,114
+D3,1N4148 candidate,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,Bias clamp,62,125
+D4,1N4148 candidate,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,Bias clamp,79,125
+Q11,2N3904 candidate,Package_TO_SOT_THT:TO-92_Inline,Positive current limit,99,114
+R14,22R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Positive current limit,111,114
+R15,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Positive current limit,127,114
+D5,1N4148 candidate,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,Positive current limit,143,114
+Q12,2N3906 candidate,Package_TO_SOT_THT:TO-92_Inline,Negative current limit,99,128
+R16,22R,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Negative current limit,111,128
+R17,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,Negative current limit,127,128
+D6,1N4148 candidate,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,Negative current limit,143,128
