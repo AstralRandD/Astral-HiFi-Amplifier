@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WF5 Stereo · Chassis study | Astral Engineering</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e8;color:#182d38;font:17px/1.55 system-ui}
+main,nav{width:min(1080px,93%);margin:auto}header{background:#142c38;color:#fff5dc;border-bottom:4px solid #b58f52}
+nav,.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 0}a{color:inherit;text-underline-offset:4px}
+main{padding:26px 0}h1,h2{font:normal clamp(40px,6vw,68px)/1.1 Georgia;margin:4px 0 12px}h2{font-size:32px;margin-top:30px}
+p{max-width:78ch;margin:10px 0 18px}small{font:bold 13px/1.6 system-ui;color:#815224;letter-spacing:.12em;text-transform:uppercase}
+button{border:1px solid #74858a;background:#fffaf0;padding:11px 15px;color:#183542;border-radius:6px;cursor:pointer;font:600 15px system-ui}
+button[aria-pressed=true]{background:#164c50;color:white;border-color:#164c50}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c47728;outline-offset:4px}
+figure{margin:0;border:1px solid #cabfaa;background:white;border-radius:12px;overflow:hidden}
+img{width:100%;height:auto;display:block}figcaption{padding:14px 18px;font-size:15px}
+#tabs{display:flex;gap:6px;flex-wrap:wrap}.card{background:#fffdf7;border:1px solid #d5cab7;border-radius:12px;padding:clamp(12px,2vw,22px)}
+.study{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:center}svg{width:100%;display:block;font:600 8px system-ui;text-anchor:middle;fill:#fff}
+input{width:100%;accent-color:#206057}label{font-weight:600}output{float:right}#note{border-left:4px solid #bb8b43;padding:12px;background:#fff0d8}
+li{margin-bottom:10px}footer{font-size:15px;border-top:1px solid #acaca5;padding-top:15px}
+@media(max-width:740px){.study{grid-template-columns:1fr}button{padding:10px}nav{font-size:14px}}
+</style></head>
+<body><header><nav><a href="../../wf5-junior.html">← WF5 Junior</a><a href="./">Single-channel PCB</a></nav></header>
+<main><small>Astral Engineering &nbsp; / &nbsp; Mechanical study 02</small>
+<h1>WF5 Stereo</h1>
+<p>Two routed B07-R2 boards in a 350 × 270 × 100 mm case with a shared rear heatsink, toroidal transformer and analogue VU meters.</p>
+<div class="row"><div id="tabs"><button aria-pressed="true">Lid off</button><button aria-pressed="false">Overhead</button><button aria-pressed="false">Front panel</button></div><a href="#plan">Check the dimensions ↓</a></div>
+<figure><a id="zoom" href="stereo.jpg"><img id="pic" src="stereo.jpg" alt="Open WF5 stereo amplifier with a toroidal transformer at left and two boards at rear right"></a>
+<figcaption id="desc">Both channels face the shared rear heatsink. The toroidal transformer sits behind the power supply on the left. Tap for full resolution.</figcaption></figure>
+<p>Both 130 × 105 mm boards use the revised R2 placement. Each is turned through 90° so its output transistors face the rear. The front-panel view is carried over from the <a href="../wf5-stereo-study/">250 mm deep concept</a>. The lid-off and overhead views show the deeper chassis.</p>
+<h2 id="plan">What fits?</h2>
+<p>Moving the supply board 14 mm towards the rear clears the left meter body by 5 mm in plan. The gap to the transformer is now 12 mm. Try changing the case depth or transformer diameter. Only the scale drawing changes.</p>
+<div class="card study">
+<svg viewBox="-12 -23 374 320" id="drawing" role="img" aria-label="Scale plan of chassis showing power supply and toroid to the left, and amplifier boards at the right">
+<rect id="body" width="350" height="270" fill="#dee4e5" stroke="#253844" stroke-width="2"/>
+<rect width="350" height="5" fill="#253844"/>
+<rect x="115" y="-18" width="229" height="23" fill="#43515a"/>
+<text x="229" y="-5">Shared heatsink</text>
+<g fill="#283844"><text x="58" y="-6">REAR</text></g>
+<rect x="36" y="5" width="42" height="24" rx="2" fill="#495664"/><text x="57" y="19">Inlet</text>
+<g fill="#186158"><rect x="119" y="8" width="105" height="130"/><rect x="235" y="8" width="105" height="130"/></g>
+
+<text x="171.5" y="67">Left channel</text><text x="171.5" y="80">105 × 130</text>
+<text x="287.5" y="67">Right channel</text><text x="287.5" y="80">105 × 130</text>
+<circle id="toroid" cx="60" cy="88" r="50" fill="#364766"/>
+<text id="td" x="60" y="91">Ø100</text>
+<g id="fore" transform="translate(0 20)"><rect x="18" y="130" width="100" height="70" fill="#895b2f"/>
+<text x="68" y="161">Supply</text><text x="68" y="174">100 × 70</text>
+<g fill="#253844"><rect x="106" y="205" width="62" height="39" rx="2"/><rect x="182" y="205" width="62" height="39" rx="2"/><rect y="244" width="350" height="6"/></g>
+<text x="137" y="228">Left VU</text><text x="213" y="228">Right VU</text>
+<text id="dim" fill="#263b49" x="175" y="266">FRONT · 350 × 270 mm</text></g></svg>
+<div><label>Case depth <output id="dd">270 mm</output><input type="range" min="240" max="300" value="270" step="5" id="depth"></label>
+<label>Transformer diameter <output id="od">100 mm</output><input type="range" min="80" max="120" step="5" value="100" id="diam"></label>
+<p id="note" role="status"></p>
+<button id="restore">Reset to render</button>
+<p style="font-size:14px">All dimensions in millimetres. The transformer centre stays 60 mm from the left and 88 mm from the rear. A negative gap indicates overlap in plan. Outlines omit wiring and mounting hardware.</p></div>
+</div>
+<h2>Before choosing a case</h2>
+<ul><li>The two PCB outlines have 11 mm between them. The right PCB has 6 mm to the inner face of the 4 mm side wall. The top lips project over the outermost 1 mm of the right board in plan, well above the PCB. Check insertion and tool access.</li>
+<li>The 350 × 270 × 100 mm dimensions describe the case body. Allow about 305 mm overall depth for the knobs and rear fins, before adding cables. The feet add about 9 mm below.</li>
+<li>The left meter body ends 45 mm behind the front face. The supply board starts at 50 mm. Verify the actual terminals, cable bends and screwdriver access.</li>
+<li>The transformer is a nominal 100 mm diameter placeholder. The supply, mounting bar, panel hardware and cable paths are illustrative. The scale plan uses the rear inlet body only. Its projecting terminals and wiring need a separate clearance review.</li></ul>
+<p><a href="./">Explore the 130 × 105 mm PCB and download the KiCad project →</a></p><footer>This is a packaging study. Wiring is incomplete. Mains separation, earthing, transformer screening, transistor insulation, cooling, mechanical fit and amplifier protection have not been validated. No fabrication or power-up.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const names=['stereo','plan','../wf5-stereo-study/face'],captions=['Both channels face the shared rear heatsink. The toroidal transformer sits behind the power supply on the left.','Top view of the two enlarged board outlines, transformer, power supply and meter housings.','Silver fascia with the Aardvark, twin VU meters, power, phones, input, balance and volume.']
+const tabs=document.querySelectorAll('#tabs button')
+tabs.forEach((b,i)=>b.onclick=()=>{
+ tabs.forEach((t,j)=>t.setAttribute('aria-pressed',i===j))
+ el('zoom').href=el('pic').src=names[i]+'.jpg'
+ el('pic').alt=captions[i];el('desc').textContent=captions[i]+' Tap for full resolution.'
+})
+function measure(){
+ const d=+el('depth').value,w=+el('diam').value,r=w/2
+ el('dd').textContent=d+' mm';el('od').textContent=w+' mm'
+ el('body').setAttribute('height',d)
+ el('drawing').setAttribute('viewBox','-12 -23 374 '+(d+50))
+ el('fore').setAttribute('transform','translate(0 '+(d-250)+')')
+ el('toroid').setAttribute('r',r);el('td').textContent='Ø'+w
+ el('dim').textContent='FRONT · 350 × '+d+' mm'
+ const g=[d-208-r,59-r,56-r,59-r]
+ el('note').textContent='Transformer gaps in plan — '+['supply','left PCB','inner wall','inlet body'].map((s,i)=>s+' '+g[i]+' mm').join(', ')+'.'
+ el('toroid').setAttribute('fill',Math.min(...g)<=0?'#9e3d2d':'#364766')
+}
+el('restore').onclick=()=>{el('depth').value=270;el('diam').value=100;measure()}
+el('depth').oninput=el('diam').oninput=measure;measure()
+</script></body></html>

@@ -1,0 +1,57 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WF5 Junior · B07-R2 routing study</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f1e5;color:#142c3c;font:17px/1.55 system-ui}main{width:min(1030px,94%);margin:24px auto}a{color:#135953;text-underline-offset:4px}h1,h2{font:normal clamp(32px,5vw,52px)/1.1 Georgia;margin:18px 0 10px}h2{font-size:29px}
+p{max-width:78ch}nav,section,.key{display:flex;flex-wrap:wrap;gap:12px;align-items:center}nav{justify-content:space-between;font-size:15px}.warn{border-left:5px solid #ac512e;background:#ffebd9;padding:12px 16px}
+section{background:#102233;color:#fff6da;padding:12px;border-radius:12px}
+button,.get{border:1px solid #629995;background:#123640;color:white;border-radius:6px;padding:11px;font:600 15px system-ui;cursor:pointer}.get{display:inline-block;background:#125a50}
+button[aria-pressed=true]{background:#f6d397;color:#122b39}img,#view{width:100%;display:block}button:focus-visible,a:focus-visible{outline:3px solid #db821a;outline-offset:2px}
+.key{font-size:14px}.key b:before{content:"";display:inline-block;background:var(--c);width:16px;height:5px;vertical-align:middle;margin-right:6px}
+#caption{margin:0;font-size:14px;color:#e9dfc6}
+</style></head><body><main><nav><a href="../../wf5-junior.html">← WF5 Junior</a><a href="../wf5-b07-r1-120x100/">Compare 120 × 100 mm R1</a></nav>
+<h1>WF5 Junior · 130 × 105 mm</h1>
+<b>B07-R2 &nbsp; / &nbsp; Two-layer routing study</b>
+<p>We moved 64 of the 71 footprints and routed both layers again. The wider board gives the drivers and output stage more room. The fuse rows now sit 10 mm apart. All 19 test points and three measurement links remain.</p>
+<p><a class="get" href="stereo.html">See two channels in the 350 × 270 mm case →</a></p>
+<p class="warn"><strong>Engineering review only.</strong> Do not fabricate or power up this revision.</p>
+<h2 id="assembly">Populated board · 3D study</h2>
+<section aria-label="Rendered assembly">
+<button id="oblique" aria-pressed="true">Angled view</button><button id="overhead" aria-pressed="false">From above</button>
+<a href="angled.jpg" id="full" style="display:block;width:100%"><img id="assemblyPhoto" width="1680" height="1320" style="height:auto" src="angled.jpg" alt="Angled view of the WF5 Junior R2 board, with fuses, test points and shared heatsink"></a>
+<span style="font-size:14px">Tap the image for full resolution. Use the overhead view to locate the 19 test points.</span>
+</section>
+<p>These illustrations use the B07-R2 copper, silkscreen and footprint positions. The finned heatsink, sensor and plugs are conceptual. Component bodies and fuse assemblies are representative. The three measurement headers are shown open. Remote sensor wires and fastening hardware are omitted.</p>
+<p><strong>Check the output stage.</strong> The pin rows of Q9 and Q10 now sit 4.3 mm in from the right edge. The illustrated tab spacing is an estimate. Mounting, insulation and thermal contact still need a mechanical design. The illustrations do not establish fit.</p>
+<h2>Routed board · Copper layers</h2>
+<section>
+<button id="front" aria-pressed="true">Front</button><button id="rear" aria-pressed="false">Rear</button>
+<label><input type="checkbox" id="silk" checked> Show silkscreen</label>
+<a id="view" href="front.jpg"><img id="picture" src="front.jpg" width="1820" height="1470" style="height:auto" alt="Component side with routed copper and silkscreen"></a>
+<div class="key"><b style="--c:#f7a471">Positive supply</b><b style="--c:#7aaefa">Negative supply</b><b style="--c:#f4d05e">Output &amp; emitters</b><b style="--c:#73ded0">Other tracks</b><b style="--c:#a2bcc9">Ground tracks</b></div>
+<p id="caption">Tap the drawing for a larger view. The rear is viewed from underneath. The shaded areas show ground copper. Colours identify routes for review.</p>
+</section>
+<p><a class="get" href="WF5-Junior-B07-R2-130x105.zip" download>Download KiCad 10 project ↓</a> &nbsp; <a href="drc.json">KiCad report</a> · <a href="README.md">Engineering notes</a> · <a href="WF5-R2-Render-Sources.zip">Blender source files (ZIP)</a></p>
+<h2>What passed?</h2><p>KiCad 10.0.8 reported zero unconnected items, zero design-rule violations and zero schematic parity issues under the inherited project rules. The check was repeated on the extracted archive. The schematic is unchanged. The board uses 281 track segments, 12 vias and ground pours on both sides.</p>
+<h2>How does R2 compare?</h2>
+<p>The mounting holes are on a 120 × 95 mm pattern. Compared with R1, the board uses 13.75% more area. The total drawn track length grew from 2.04 to 2.18 metres, including branches. The feedback net grew from 93.61 to 101.25 mm. These figures exclude ground pours and via barrels.</p>
+<p><a href="placement-comparison.csv">Compare placement (CSV)</a> · <a href="track-lengths.csv">Compare track lengths (CSV)</a></p>
+<h2>What still needs checking?</h2><p>Review the long feedback path to Q2, the speaker return and ground currents, supply decoupling and stability. The existing Q4 sensor fault, protection and asymmetric startup checks remain open. Heatsink fit, thermal performance, connectors, fuse access and current capacity still need validation. No Gerbers are included.</p>
+</main><script>
+const el=id=>document.getElementById(id)
+let side='front'
+function show(){const silk=el('silk').checked,src=side+(silk?'':'-tracks')+'.jpg'
+for(const id of ['front','rear'])el(id).setAttribute('aria-pressed',String(id===side))
+el('view').href=src;el('picture').src=src;el('picture').alt=side+' copper '+(silk?'with':'without')+' silkscreen'}
+for(const id of ['front','rear'])el(id).onclick=()=>{side=id;show()}
+el('silk').onchange=show;show()
+
+function assembly(top){
+ const src=top?'top.jpg':'angled.jpg'
+ el('oblique').setAttribute('aria-pressed',String(!top))
+ el('overhead').setAttribute('aria-pressed',String(top))
+ el('assemblyPhoto').src=src
+ el('full').href=src
+ el('assemblyPhoto').alt=(top?'Overhead':'Angled')+' view of populated WF5 Junior R2 board with fuses, test points and shared heatsink'
+}
+el('oblique').onclick=()=>assembly(false)
+el('overhead').onclick=()=>assembly(true)
+</script></body></html>
