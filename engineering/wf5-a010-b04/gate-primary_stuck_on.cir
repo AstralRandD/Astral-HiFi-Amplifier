@@ -1,0 +1,60 @@
+B04 separate veto gate fixture
+VP VP 0 12
+VN VN 0 -12
+VA A 0 PWL(0 0 1m 0 1.001m 5 7m 5)
+VB B 0 PWL(0 0 1m 0 1.001m 5 5m 5 5.001m 0 7m 0)
+BNA NA 0 V=-V(A)
+BNB NB 0 V=-V(B)
+RPA A PAB 4.7k
+RPB B PBB 4.7k
+QPA PGD PAB PMID N3904
+QPB PMID PBB 0 N3904
+RPG PG PGD 100
+RPGS PG PS 1k
+DPG PG PS DZ12
+MP1 VP PG PS PS PM
+MP2 VPD PG PS PS PM
+CP1 PG PS 8n
+CP2 PG PS 8n
+RNA NA NAB 4.7k
+RNB NB NBB 4.7k
+QNA NGD NAB NMID P3906
+QNB NMID NBB 0 P3906
+RNG NG NGD 100
+RNGS NG NS 1k
+DNG NS NG DZ12
+MN1 VN NG NS NS NM
+MN2 VND NG NS NS NM
+CN1 NG NS 3n
+CN2 NG NS 3n
+RLOADP VPD 0 10
+RLOADN VND 0 10
+CP VPD 0 10n
+CN VND 0 10n
+.model DZ12 D(IS=1e-12 N=1 BV=12 IBV=1m)
+.model PM PMOS(VTO=-3 KP=7 RD=.012 RS=.012 LAMBDA=.001 CBD=300p CBS=300p)
+.model NM NMOS(VTO=2 KP=7 RD=.016 RS=.016 LAMBDA=.001 CBD=300p CBS=300p)
+* generic precision opamp envelope based on OPA2197 nominal class, NOT vendor model
+.subckt OPA_ENV IP IM OUT VP VN
+BGM 0 NDOM I=max(-.000318,min(.000318,.001*(V(IP)-V(IM))))
+RDOM NDOM 0 100meg
+CDOM NDOM 0 15.915p
+BOUT NOUT 0 V=max(V(VN)+.1,min(V(VP)-.1,V(NDOM)))
+RO NOUT OUT 20
+.ends OPA_ENV
+* LM393B class open collector envelope, 1 us pole, no actual startup certification.
+.subckt COMP_ENV IP IM OC VP G
+BCT NRAW 0 V=0.5*(1+tanh((V(IM)-V(IP))/.001))*0.5*(1+tanh((V(VP,G)-2)/.1))
+RCT NRAW NCTL 1k
+CCT NCTL 0 1n
+SCT OC G NCTL 0 CSW
+.model CSW SW(Ron=15 Roff=1e10 Vt=.5 Vh=.05)
+.ends COMP_ENV
+.model DREF D(IS=1e-12 N=1 BV=2.5 IBV=1m RS=1)
+.model DCL D(IS=2n N=1 RS=1 CJO=4p TT=4n)
+.model DSCH D(IS=1u N=1.05 RS=1 CJO=10p)
+.model DMAX D(IS=1e-12 N=1 BV=2.7 IBV=1m RS=2)
+.model N3904 NPN(IS=7e-15 BF=150 VAF=75 IKF=.1 CJE=8p CJC=4p TF=.35n TR=50n)
+.model P3906 PNP(IS=1e-14 BF=120 VAF=50 IKF=.08 CJE=12p CJC=5p TF=.5n TR=50n)
+
+.end
