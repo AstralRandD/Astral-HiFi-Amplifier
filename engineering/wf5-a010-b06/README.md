@@ -1,0 +1,4 @@
+# WF5 Junior A0.10 B06 — engineering candidate, 2027-01-01
+MANUFACTURING HOLD. No power-up. No fabrication. Open index.html for the review.
+Open WF5-Junior-B06-Review.kicad_sch and .kicad_pcb using KiCad 10. Keep the project and custom symbol library together. X1 is a deliberate unresolved interface, NOT a component. The PCB is placement-only without routing. ERC: 2 common-return power-output issues; DRC: 17 silk warnings + 499 unconnected. All 809 intended pin/net pairs matched, 331 footprints placed. No physical testing. Board 150 x 420 mm unoptimised. The huge component count is a reason to review architecture before routing; see index.html. Candidate BOM is not a shopping list.
+Sources: make-schematic.py, make-placement.py, check-netlist.py, reference netlist/board, B05B model scripts. Resistance-screen.py varies generic switch resistances only, not component-specific simulation.

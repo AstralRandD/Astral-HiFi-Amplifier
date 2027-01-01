@@ -1,0 +1,332 @@
+Reference,Candidate value,Footprint,Stage,Status
+C1,150 pF C0G · CCOMP,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,A2 VAS and current source,HOLD - engineering candidate
+JP1,Remove link to measure current,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,A2 VAS and current source,HOLD - engineering candidate
+JP3,VAS emitter return link,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,A2 VAS and current source,HOLD - engineering candidate
+Q3,BC550C · VAS,Package_TO_SOT_THT:TO-92_Inline,A2 VAS and current source,HOLD - engineering candidate
+Q5,BC560C · current regulator,Package_TO_SOT_THT:TO-92_Inline,A2 VAS and current source,HOLD - engineering candidate
+Q6,BC560C · current source,Package_TO_SOT_THT:TO-92_Inline,A2 VAS and current source,HOLD - engineering candidate
+R4,62 Ω · RS,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,A2 VAS and current source,HOLD - engineering candidate
+R5,24k · RSET,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,A2 VAS and current source,HOLD - engineering candidate
+R8,120 Ω · RVE,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,A2 VAS and current source,HOLD - engineering candidate
+TP3,VAS,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,A2 VAS and current source,HOLD - engineering candidate
+TP8,CS,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,A2 VAS and current source,HOLD - engineering candidate
+TP8B,BU,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,A2 VAS and current source,HOLD - engineering candidate
+C2,100 nF · + rail bypass,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,A6 Raw supply,HOLD - engineering candidate
+C3,100 nF · − rail bypass,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm,A6 Raw supply,HOLD - engineering candidate
+C4,470 µF 25 V · + rail,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,A6 Raw supply,HOLD - engineering candidate
+C5,470 µF 25 V · − rail,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,A6 Raw supply,HOLD - engineering candidate
+J2,Bench supply · +12 / 0 / −12 V,"Connector_Phoenix_MSTB:PhoenixContact_MSTBVA_2,5_3-G-5,08_1x03_P5.08mm_Vertical",A6 Raw supply,HOLD - engineering candidate
+TP0,GND,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,A6 Raw supply,HOLD - engineering candidate
+TPG2,GND,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,A6 Raw supply,HOLD - engineering candidate
+TPN,VN,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,A6 Raw supply,HOLD - engineering candidate
+TPP,VP,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,A6 Raw supply,HOLD - engineering candidate
+H1,MountingHole_3.2mm_M3,MountingHole:MountingHole_3.2mm_M3,A0 Mechanical,HOLD - engineering candidate
+H2,MountingHole_3.2mm_M3,MountingHole:MountingHole_3.2mm_M3,A0 Mechanical,HOLD - engineering candidate
+H3,MountingHole_3.2mm_M3,MountingHole:MountingHole_3.2mm_M3,A0 Mechanical,HOLD - engineering candidate
+H4,MountingHole_3.2mm_M3,MountingHole:MountingHole_3.2mm_M3,A0 Mechanical,HOLD - engineering candidate
+J1,Audio input · IN / 0V,"Connector_Phoenix_MSTB:PhoenixContact_MSTBVA_2,5_2-G-5,08_1x02_P5.08mm_Vertical",A1 Input pair,HOLD - engineering candidate
+JP2,Input tail current link,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,A1 Input pair,HOLD - engineering candidate
+Q1,BC560C · input pair,Package_TO_SOT_THT:TO-92_Inline,A1 Input pair,HOLD - engineering candidate
+Q2,BC560C · feedback pair,Package_TO_SOT_THT:TO-92_Inline,A1 Input pair,HOLD - engineering candidate
+R1,10k · tail,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,A1 Input pair,HOLD - engineering candidate
+R2,3.3k · RC1,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,A1 Input pair,HOLD - engineering candidate
+R3,3.3k · RC2,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,A1 Input pair,HOLD - engineering candidate
+TP1,IN,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,A1 Input pair,HOLD - engineering candidate
+TP2,C1,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,A1 Input pair,HOLD - engineering candidate
+TP2A,C2,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,A1 Input pair,HOLD - engineering candidate
+TPG1,GND,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,A1 Input pair,HOLD - engineering candidate
+J3,8 Ω dummy load / output,"Connector_Phoenix_MSTB:PhoenixContact_MSTBVA_2,5_2-G-5,08_1x02_P5.08mm_Vertical",A5 Feedback and load,HOLD - engineering candidate
+R11,24k · RF,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,A5 Feedback and load,HOLD - engineering candidate
+R12,1k · RG,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,A5 Feedback and load,HOLD - engineering candidate
+TP7,FB,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,A5 Feedback and load,HOLD - engineering candidate
+TPG3,GND,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,A5 Feedback and load,HOLD - engineering candidate
+R123,100k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,A5 Feedback and load,HOLD - engineering candidate
+J4,Remote Q4 BD139 C/B/E soldered leads,Connector_Wire:SolderWire-0.25sqmm_1x03_P4.2mm_D0.65mm_OD1.7mm_Relief,A3 Removable bias sensor,HOLD - engineering candidate
+R6,2.7k · RCB,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,A3 Removable bias sensor,HOLD - engineering candidate
+R7,1k · RFIX,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,A3 Removable bias sensor,HOLD - engineering candidate
+RV1,250R bias trim (candidate),Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical,A3 Removable bias sensor,HOLD - engineering candidate
+TP9,BX,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,A3 Removable bias sensor,HOLD - engineering candidate
+D101,1N4148W candidate,Diode_SMD:D_SOD-123,A3 Removable bias sensor,HOLD - engineering candidate
+D102,1N4148W candidate,Diode_SMD:D_SOD-123,A3 Removable bias sensor,HOLD - engineering candidate
+D103,1N4148W candidate,Diode_SMD:D_SOD-123,A3 Removable bias sensor,HOLD - engineering candidate
+D104,1N4148W candidate,Diode_SMD:D_SOD-123,A3 Removable bias sensor,HOLD - engineering candidate
+Q7,BD139 · upper driver,Package_TO_SOT_THT:TO-126-3_Vertical,A4 Output stage,HOLD - engineering candidate
+Q8,BD140 · lower driver,Package_TO_SOT_THT:TO-126-3_Vertical,A4 Output stage,HOLD - engineering candidate
+Q9,MJE15030G candidate,Package_TO_SOT_THT:TO-220-3_Vertical,A4 Output stage,HOLD - engineering candidate
+Q10,MJE15031G candidate,Package_TO_SOT_THT:TO-220-3_Vertical,A4 Output stage,HOLD - engineering candidate
+R9,0.22 Ω · REU 5 W,Resistor_THT:R_Axial_Power_L25.0mm_W9.0mm_P27.94mm,A4 Output stage,HOLD - engineering candidate
+R10,0.22 Ω · RED 5 W,Resistor_THT:R_Axial_Power_L25.0mm_W9.0mm_P27.94mm,A4 Output stage,HOLD - engineering candidate
+TP4D,BOUTD,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,A4 Output stage,HOLD - engineering candidate
+TP4U,BOUTU,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,A4 Output stage,HOLD - engineering candidate
+TP5D,EOD,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,A4 Output stage,HOLD - engineering candidate
+TP5U,EOU,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,A4 Output stage,HOLD - engineering candidate
+TP6,OUT,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,A4 Output stage,HOLD - engineering candidate
+R101,.05,Resistor_SMD:R_2512_6332Metric,B1 Rail shunts and limit,HOLD - engineering candidate
+R102,0.33,Resistor_SMD:R_2512_6332Metric,B1 Rail shunts and limit,HOLD - engineering candidate
+R103,0.33,Resistor_SMD:R_2512_6332Metric,B1 Rail shunts and limit,HOLD - engineering candidate
+R104,22,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B1 Rail shunts and limit,HOLD - engineering candidate
+Q101,MMBT3906,Package_TO_SOT_SMD:SOT-23,B1 Rail shunts and limit,HOLD - engineering candidate
+R105,22,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B1 Rail shunts and limit,HOLD - engineering candidate
+Q102,MMBT3904,Package_TO_SOT_SMD:SOT-23,B1 Rail shunts and limit,HOLD - engineering candidate
+D105,1N4148W,Diode_SMD:D_SOD-123,B1 Rail shunts and limit,HOLD - engineering candidate
+D106,1N4148W,Diode_SMD:D_SOD-123,B1 Rail shunts and limit,HOLD - engineering candidate
+R118,100k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B1 Rail shunts and limit,HOLD - engineering candidate
+R119,100k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B1 Rail shunts and limit,HOLD - engineering candidate
+R120,.05,Resistor_SMD:R_2512_6332Metric,B1 Rail shunts and limit,HOLD - engineering candidate
+R121,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B1 Rail shunts and limit,HOLD - engineering candidate
+R122,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B1 Rail shunts and limit,HOLD - engineering candidate
+C101,1e-08,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,B1 Rail shunts and limit,HOLD - engineering candidate
+C102,1e-08,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,B1 Rail shunts and limit,HOLD - engineering candidate
+Q103,FQP47P06 candidate,Package_TO_SOT_THT:TO-220-3_Vertical,B2 Positive primary bank,HOLD - engineering candidate
+Q104,FQP47P06 candidate,Package_TO_SOT_THT:TO-220-3_Vertical,B2 Positive primary bank,HOLD - engineering candidate
+R106,1k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B2 Positive primary bank,HOLD - engineering candidate
+D107,12V Zener candidate,Diode_SMD:D_SOD-123,B2 Positive primary bank,HOLD - engineering candidate
+R107,4.7k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B2 Positive primary bank,HOLD - engineering candidate
+Q105,MMBT3904,Package_TO_SOT_SMD:SOT-23,B2 Positive primary bank,HOLD - engineering candidate
+R108,180,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B2 Positive primary bank,HOLD - engineering candidate
+Q106,FQP47P06 candidate,Package_TO_SOT_THT:TO-220-3_Vertical,B3 Positive backup bank,HOLD - engineering candidate
+Q107,FQP47P06 candidate,Package_TO_SOT_THT:TO-220-3_Vertical,B3 Positive backup bank,HOLD - engineering candidate
+R109,1k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B3 Positive backup bank,HOLD - engineering candidate
+D108,12V Zener candidate,Diode_SMD:D_SOD-123,B3 Positive backup bank,HOLD - engineering candidate
+R110,4.7k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B3 Positive backup bank,HOLD - engineering candidate
+Q108,MMBT3904,Package_TO_SOT_SMD:SOT-23,B3 Positive backup bank,HOLD - engineering candidate
+R111,180,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B3 Positive backup bank,HOLD - engineering candidate
+Q109,FQP30N06L candidate,Package_TO_SOT_THT:TO-220-3_Vertical,B4 Negative primary bank,HOLD - engineering candidate
+Q110,FQP30N06L candidate,Package_TO_SOT_THT:TO-220-3_Vertical,B4 Negative primary bank,HOLD - engineering candidate
+R112,1k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B4 Negative primary bank,HOLD - engineering candidate
+D109,12V Zener candidate,Diode_SMD:D_SOD-123,B4 Negative primary bank,HOLD - engineering candidate
+R113,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B4 Negative primary bank,HOLD - engineering candidate
+Q111,MMBT3906,Package_TO_SOT_SMD:SOT-23,B4 Negative primary bank,HOLD - engineering candidate
+R114,180,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B4 Negative primary bank,HOLD - engineering candidate
+R203,360,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B4 Negative primary bank,HOLD - engineering candidate
+R204,4.7k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B4 Negative primary bank,HOLD - engineering candidate
+Q124,MMBT3904 candidate,Package_TO_SOT_SMD:SOT-23,B4 Negative primary bank,HOLD - engineering candidate
+R205,47k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B4 Negative primary bank,HOLD - engineering candidate
+U117,PC817B candidate,Package_DIP:DIP-4_W7.62mm,B4 Negative primary bank,HOLD - engineering candidate
+Q112,FQP30N06L candidate,Package_TO_SOT_THT:TO-220-3_Vertical,B5 Negative backup bank,HOLD - engineering candidate
+Q113,FQP30N06L candidate,Package_TO_SOT_THT:TO-220-3_Vertical,B5 Negative backup bank,HOLD - engineering candidate
+R115,1k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B5 Negative backup bank,HOLD - engineering candidate
+D110,12V Zener candidate,Diode_SMD:D_SOD-123,B5 Negative backup bank,HOLD - engineering candidate
+R116,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B5 Negative backup bank,HOLD - engineering candidate
+Q114,MMBT3906,Package_TO_SOT_SMD:SOT-23,B5 Negative backup bank,HOLD - engineering candidate
+R117,180,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B5 Negative backup bank,HOLD - engineering candidate
+R206,360,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B5 Negative backup bank,HOLD - engineering candidate
+R207,4.7k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B5 Negative backup bank,HOLD - engineering candidate
+Q125,MMBT3904 candidate,Package_TO_SOT_SMD:SOT-23,B5 Negative backup bank,HOLD - engineering candidate
+R208,47k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,B5 Negative backup bank,HOLD - engineering candidate
+U118,PC817B candidate,Package_DIP:DIP-4_W7.62mm,B5 Negative backup bank,HOLD - engineering candidate
+R124,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C1 Primary sense,HOLD - engineering candidate
+R125,100k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C1 Primary sense,HOLD - engineering candidate
+R126,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C1 Primary sense,HOLD - engineering candidate
+R127,100000,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C1 Primary sense,HOLD - engineering candidate
+R128,2.2k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C1 Primary sense,HOLD - engineering candidate
+D111,BAT54H candidate,Diode_SMD:D_SOD-123,C1 Primary sense,HOLD - engineering candidate
+D112,2.7V Zener candidate,Diode_SMD:D_SOD-123,C1 Primary sense,HOLD - engineering candidate
+R129,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C1 Primary sense,HOLD - engineering candidate
+R130,100k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C1 Primary sense,HOLD - engineering candidate
+R131,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C1 Primary sense,HOLD - engineering candidate
+R132,100000,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C1 Primary sense,HOLD - engineering candidate
+R133,2.2k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C1 Primary sense,HOLD - engineering candidate
+D113,BAT54H candidate,Diode_SMD:D_SOD-123,C1 Primary sense,HOLD - engineering candidate
+D114,2.7V Zener candidate,Diode_SMD:D_SOD-123,C1 Primary sense,HOLD - engineering candidate
+R134,2.2k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C1 Primary sense,HOLD - engineering candidate
+D115,LM4040A25 candidate,Package_TO_SOT_SMD:SOT-23,C1 Primary sense,HOLD - engineering candidate
+C103,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,C1 Primary sense,HOLD - engineering candidate
+R135,180k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C1 Primary sense,HOLD - engineering candidate
+R136,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C1 Primary sense,HOLD - engineering candidate
+R137,4.7k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C1 Primary sense,HOLD - engineering candidate
+U101,OPA2197,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,C1 Primary sense,HOLD - engineering candidate
+C107,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,C1 Primary sense,HOLD - engineering candidate
+C108,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,C1 Primary sense,HOLD - engineering candidate
+U103,LM393B,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,C1 Primary sense,HOLD - engineering candidate
+C111,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,C1 Primary sense,HOLD - engineering candidate
+D116,1N4148W,Diode_SMD:D_SOD-123,C3 Primary latch,HOLD - engineering candidate
+R138,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C3 Primary latch,HOLD - engineering candidate
+R139,47k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C3 Primary latch,HOLD - engineering candidate
+Q115,MMBT3904,Package_TO_SOT_SMD:SOT-23,C3 Primary latch,HOLD - engineering candidate
+R140,47k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C3 Primary latch,HOLD - engineering candidate
+R141,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C3 Primary latch,HOLD - engineering candidate
+Q116,MMBT3906,Package_TO_SOT_SMD:SOT-23,C3 Primary latch,HOLD - engineering candidate
+R142,22k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C3 Primary latch,HOLD - engineering candidate
+R143,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C3 Primary latch,HOLD - engineering candidate
+R144,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C3 Primary latch,HOLD - engineering candidate
+Q117,MMBT3904,Package_TO_SOT_SMD:SOT-23,C3 Primary latch,HOLD - engineering candidate
+D117,1N4148W,Diode_SMD:D_SOD-123,C3 Primary latch,HOLD - engineering candidate
+R145,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C3 Primary latch,HOLD - engineering candidate
+D126,1N4148W,Diode_SMD:D_SOD-123,C3 Primary latch,HOLD - engineering candidate
+R177,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C3 Primary latch,HOLD - engineering candidate
+R146,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+R147,100k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+R148,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+R149,100000,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+R150,2.2k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+D118,BAT54H candidate,Diode_SMD:D_SOD-123,C2 Backup sense,HOLD - engineering candidate
+D119,2.7V Zener candidate,Diode_SMD:D_SOD-123,C2 Backup sense,HOLD - engineering candidate
+R151,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+R152,100k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+R153,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+R154,100000,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+R155,2.2k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+D120,BAT54H candidate,Diode_SMD:D_SOD-123,C2 Backup sense,HOLD - engineering candidate
+D121,2.7V Zener candidate,Diode_SMD:D_SOD-123,C2 Backup sense,HOLD - engineering candidate
+R156,2.2k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+D122,LM4040A25 candidate,Package_TO_SOT_SMD:SOT-23,C2 Backup sense,HOLD - engineering candidate
+C104,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+R157,267k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+R158,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+R159,28.7k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+R160,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+R161,4.7k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+R162,4.7k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+R163,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+Q118,MMBT3904,Package_TO_SOT_SMD:SOT-23,C2 Backup sense,HOLD - engineering candidate
+R164,4.7k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+R165,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+C105,1n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+R166,4700,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+C106,1n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+R167,4.7k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+R168,4.7k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+R178,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+U102,OPA2197,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,C2 Backup sense,HOLD - engineering candidate
+C109,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+C110,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+U104,LM393B,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,C2 Backup sense,HOLD - engineering candidate
+C112,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+U105,LM393B,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,C2 Backup sense,HOLD - engineering candidate
+C113,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+U106,LM393B,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,C2 Backup sense,HOLD - engineering candidate
+C114,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,C2 Backup sense,HOLD - engineering candidate
+D123,1N4148W,Diode_SMD:D_SOD-123,C4 Backup latch,HOLD - engineering candidate
+R169,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C4 Backup latch,HOLD - engineering candidate
+R170,47k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C4 Backup latch,HOLD - engineering candidate
+Q119,MMBT3904,Package_TO_SOT_SMD:SOT-23,C4 Backup latch,HOLD - engineering candidate
+R171,47k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C4 Backup latch,HOLD - engineering candidate
+R172,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C4 Backup latch,HOLD - engineering candidate
+Q120,MMBT3906,Package_TO_SOT_SMD:SOT-23,C4 Backup latch,HOLD - engineering candidate
+R173,22k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C4 Backup latch,HOLD - engineering candidate
+R174,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C4 Backup latch,HOLD - engineering candidate
+R175,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C4 Backup latch,HOLD - engineering candidate
+Q121,MMBT3904,Package_TO_SOT_SMD:SOT-23,C4 Backup latch,HOLD - engineering candidate
+D124,1N4148W,Diode_SMD:D_SOD-123,C4 Backup latch,HOLD - engineering candidate
+R176,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C4 Backup latch,HOLD - engineering candidate
+D125,1N4148W,Diode_SMD:D_SOD-123,C4 Backup latch,HOLD - engineering candidate
+D127,1N4148W,Diode_SMD:D_SOD-123,C4 Backup latch,HOLD - engineering candidate
+R179,22,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C5 Fast foldback,HOLD - engineering candidate
+Q122,MMBT3904,Package_TO_SOT_SMD:SOT-23,C5 Fast foldback,HOLD - engineering candidate
+R180,22,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C5 Fast foldback,HOLD - engineering candidate
+Q123,MMBT3906,Package_TO_SOT_SMD:SOT-23,C5 Fast foldback,HOLD - engineering candidate
+D128,1N4148W,Diode_SMD:D_SOD-123,C5 Fast foldback,HOLD - engineering candidate
+D129,1N4148W,Diode_SMD:D_SOD-123,C5 Fast foldback,HOLD - engineering candidate
+R181,1000,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C5 Fast foldback,HOLD - engineering candidate
+R182,1000,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C5 Fast foldback,HOLD - engineering candidate
+C115,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,D1 Independent 5V supplies,HOLD - engineering candidate
+C116,10u,Capacitor_SMD:C_1206_3216Metric,D1 Independent 5V supplies,HOLD - engineering candidate
+C117,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,D1 Independent 5V supplies,HOLD - engineering candidate
+C118,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,D1 Independent 5V supplies,HOLD - engineering candidate
+C119,10u,Capacitor_SMD:C_1206_3216Metric,D1 Independent 5V supplies,HOLD - engineering candidate
+C120,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,D1 Independent 5V supplies,HOLD - engineering candidate
+U107,TMR 1-1211 candidate,Converter_DCDC:Converter_DCDC_TRACO_TMR-1-xxxx_Single_THT,D1 Independent 5V supplies,HOLD - engineering candidate
+U108,TMR 1-1211 candidate,Converter_DCDC:Converter_DCDC_TRACO_TMR-1-xxxx_Single_THT,D1 Independent 5V supplies,HOLD - engineering candidate
+R183,33.2k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,D2 Primary supervisor,HOLD - engineering candidate
+R184,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,D2 Primary supervisor,HOLD - engineering candidate
+D130,2.7V Zener candidate,Diode_SMD:D_SOD-123,D2 Primary supervisor,HOLD - engineering candidate
+R185,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,D2 Primary supervisor,HOLD - engineering candidate
+R186,53.6k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,D2 Primary supervisor,HOLD - engineering candidate
+D131,2.7V Zener candidate,Diode_SMD:D_SOD-123,D2 Primary supervisor,HOLD - engineering candidate
+U109,LM393B,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,D2 Primary supervisor,HOLD - engineering candidate
+C121,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,D2 Primary supervisor,HOLD - engineering candidate
+R187,4.7k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,D2 Primary supervisor,HOLD - engineering candidate
+R188,100k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,D2 Primary supervisor,HOLD - engineering candidate
+C122,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,D2 Primary supervisor,HOLD - engineering candidate
+U110,LM393B,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,D2 Primary supervisor,HOLD - engineering candidate
+C123,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,D2 Primary supervisor,HOLD - engineering candidate
+R189,4.7k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,D2 Primary supervisor,HOLD - engineering candidate
+C124,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,D2 Primary supervisor,HOLD - engineering candidate
+C125,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,D2 Primary supervisor,HOLD - engineering candidate
+R190,47k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,D2 Primary supervisor,HOLD - engineering candidate
+R191,47k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,D2 Primary supervisor,HOLD - engineering candidate
+R192,47k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,D2 Primary supervisor,HOLD - engineering candidate
+TP101,P_GOOD,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,D2 Primary supervisor,HOLD - engineering candidate
+TP102,P_ARMED,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,D2 Primary supervisor,HOLD - engineering candidate
+TP103,PEN5,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,D2 Primary supervisor,HOLD - engineering candidate
+TP104,RAILTRIP,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,D2 Primary supervisor,HOLD - engineering candidate
+U111,SN74HC14 candidate,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,D2 Primary supervisor,HOLD - engineering candidate
+U112,SN74HC08 candidate,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,D2 Primary supervisor,HOLD - engineering candidate
+R193,33.2k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,D3 Backup supervisor,HOLD - engineering candidate
+R194,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,D3 Backup supervisor,HOLD - engineering candidate
+D132,2.7V Zener candidate,Diode_SMD:D_SOD-123,D3 Backup supervisor,HOLD - engineering candidate
+R195,10k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,D3 Backup supervisor,HOLD - engineering candidate
+R196,53.6k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,D3 Backup supervisor,HOLD - engineering candidate
+D133,2.7V Zener candidate,Diode_SMD:D_SOD-123,D3 Backup supervisor,HOLD - engineering candidate
+U113,LM393B,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,D3 Backup supervisor,HOLD - engineering candidate
+C126,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,D3 Backup supervisor,HOLD - engineering candidate
+R197,4.7k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,D3 Backup supervisor,HOLD - engineering candidate
+R198,100k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,D3 Backup supervisor,HOLD - engineering candidate
+C127,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,D3 Backup supervisor,HOLD - engineering candidate
+U114,LM393B,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,D3 Backup supervisor,HOLD - engineering candidate
+C128,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,D3 Backup supervisor,HOLD - engineering candidate
+R199,4.7k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,D3 Backup supervisor,HOLD - engineering candidate
+C129,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,D3 Backup supervisor,HOLD - engineering candidate
+C130,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,D3 Backup supervisor,HOLD - engineering candidate
+R200,47k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,D3 Backup supervisor,HOLD - engineering candidate
+R201,47k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,D3 Backup supervisor,HOLD - engineering candidate
+R202,47k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,D3 Backup supervisor,HOLD - engineering candidate
+TP105,B_GOOD,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,D3 Backup supervisor,HOLD - engineering candidate
+TP106,B_ARMED,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,D3 Backup supervisor,HOLD - engineering candidate
+TP107,BEN5,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,D3 Backup supervisor,HOLD - engineering candidate
+TP108,RAILTRIPB,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,D3 Backup supervisor,HOLD - engineering candidate
+U115,SN74HC14 candidate,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,D3 Backup supervisor,HOLD - engineering candidate
+U116,SN74HC08 candidate,Package_SO:SOIC-14_3.9x8.7mm_P1.27mm,D3 Backup supervisor,HOLD - engineering candidate
+C131,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,E1 Primary drive / clamps,HOLD - engineering candidate
+C132,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,E1 Primary drive / clamps,HOLD - engineering candidate
+C133,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,E1 Primary drive / clamps,HOLD - engineering candidate
+C134,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,E1 Primary drive / clamps,HOLD - engineering candidate
+U119,ADG1412 candidate,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,E1 Primary drive / clamps,HOLD - engineering candidate
+U120,ADG1411 candidate,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,E1 Primary drive / clamps,HOLD - engineering candidate
+C135,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,E2 Backup drive / clamps,HOLD - engineering candidate
+C136,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,E2 Backup drive / clamps,HOLD - engineering candidate
+C137,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,E2 Backup drive / clamps,HOLD - engineering candidate
+C138,100n,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,E2 Backup drive / clamps,HOLD - engineering candidate
+U121,ADG1412 candidate,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,E2 Backup drive / clamps,HOLD - engineering candidate
+U122,ADG1411 candidate,Package_SO:TSSOP-16_4.4x5mm_P0.65mm,E2 Backup drive / clamps,HOLD - engineering candidate
+R209,100,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,E3 Load isolation,HOLD - engineering candidate
+R210,100k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,E3 Load isolation,HOLD - engineering candidate
+Q126,AO3400A candidate,Package_TO_SOT_SMD:SOT-23,E3 Load isolation,HOLD - engineering candidate
+D134,SS14 candidate,Diode_SMD:D_SMA,E3 Load isolation,HOLD - engineering candidate
+R211,100,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,E3 Load isolation,HOLD - engineering candidate
+R212,100k,Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,E3 Load isolation,HOLD - engineering candidate
+Q127,AO3400A candidate,Package_TO_SOT_SMD:SOT-23,E3 Load isolation,HOLD - engineering candidate
+D135,SS14 candidate,Diode_SMD:D_SMA,E3 Load isolation,HOLD - engineering candidate
+K101,G5LE-1 DC5 candidate,Relay_THT:Relay_SPDT_Omron-G5LE-1,E3 Load isolation,HOLD - engineering candidate
+K102,G5LE-1 DC5 candidate,Relay_THT:Relay_SPDT_Omron-G5LE-1,E3 Load isolation,HOLD - engineering candidate
+TP109,SIG,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP110,IN,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP111,OUT,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP112,LOAD,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP113,LOAD_OK_P,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP114,LOAD_OK_B,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP115,P5,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP116,B5,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP117,PEN5,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP118,BEN5,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP119,LPLAT,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP120,LBLAT,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP121,SA,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP122,SB,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP123,RA,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP124,RB,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP125,PREF25,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP126,BREF25,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP127,VPD,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP128,VND,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP129,VPR,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP130,VNR,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP131,PAG,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP132,PBG,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP133,NAG,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP134,NBG,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP135,PAS,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP136,PBS,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP137,NAS,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate
+TP138,NBS,TestPoint:TestPoint_Loop_D2.50mm_Drill1.0mm,F1 Test access,HOLD - engineering candidate

@@ -1,0 +1,83 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2027-01-01T15:15:43",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.7",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/489f9f34-99ca-4cc3-88bb-8543969e6dac",
+            "violations": [
+                {
+                    "description": "Pins of type Power output and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol #FLG03 Pin 1 [Power output, Line]",
+                            "pos": {
+                                "x": 373.38,
+                                "y": 109.22
+                            },
+                            "uuid": "a61c812f-4568-4a90-8f73-07fd9f5fbb11"
+                        },
+                        {
+                            "description": "Symbol U107 Pin 6 [-VOUT, Power output, Line]",
+                            "pos": {
+                                "x": 919.48,
+                                "y": 726.44
+                            },
+                            "uuid": "fbc4c98a-c498-46b0-b5e5-e3ac4dc9a455"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Power output and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U107 Pin 6 [-VOUT, Power output, Line]",
+                            "pos": {
+                                "x": 919.48,
+                                "y": 726.44
+                            },
+                            "uuid": "fbc4c98a-c498-46b0-b5e5-e3ac4dc9a455"
+                        },
+                        {
+                            "description": "Symbol U108 Pin 6 [-VOUT, Power output, Line]",
+                            "pos": {
+                                "x": 1010.92,
+                                "y": 726.44
+                            },
+                            "uuid": "d016aabc-f4fb-43b8-8872-845969cd0efe"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_to_pin"
+                }
+            ]
+        }
+    ],
+    "source": "WF5-Junior-B06-Review.kicad_sch"
+}
