@@ -1,0 +1,33 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WF5 Junior · B07-R1 routing study</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f1e5;color:#142c3c;font:17px/1.55 system-ui}main{width:min(1030px,94%);margin:24px auto}a{color:#135953;text-underline-offset:4px}h1,h2{font:normal clamp(32px,5vw,52px)/1.1 Georgia;margin:18px 0 10px}h2{font-size:29px}
+p{max-width:78ch}nav,section,.key{display:flex;flex-wrap:wrap;gap:12px;align-items:center}nav{justify-content:space-between;font-size:15px}.warn{border-left:5px solid #ac512e;background:#ffebd9;padding:12px 16px}
+section{background:#102233;color:#fff6da;padding:12px;border-radius:12px}
+button,.get{border:1px solid #629995;background:#123640;color:white;border-radius:6px;padding:11px;font:600 15px system-ui;cursor:pointer}.get{display:inline-block;background:#125a50}
+button[aria-pressed=true]{background:#f6d397;color:#122b39}img,#view{width:100%;display:block}button:focus-visible,a:focus-visible{outline:3px solid #db821a;outline-offset:2px}
+.key{font-size:14px}.key b:before{content:"";display:inline-block;background:var(--c);width:16px;height:5px;vertical-align:middle;margin-right:6px}
+#caption{margin:0;font-size:14px;color:#e9dfc6}
+</style></head><body><main><nav><a href="../../wf5-junior.html">← WF5 Junior</a><a href="../wf5-b07-compact-120x100/">Original placement study</a></nav>
+<h1>WF5 Junior · 120 × 100 mm</h1>
+<b>B07-R1 &nbsp; / &nbsp; Two-layer routing study</b>
+<p>All 103 connections have been routed. The 71 footprints, 19 test points and three measurement links are in their original compact positions. Turn the board over to see the Aardvark and JB 2027.</p>
+<p class="warn"><strong>Engineering review only.</strong> Do not fabricate or power up this revision.</p>
+<section>
+<button id="front" aria-pressed="true">Front</button><button id="rear" aria-pressed="false">Rear</button>
+<label><input type="checkbox" id="silk" checked> Show silkscreen</label>
+<a id="view" href="front.jpg"><img id="picture" src="front.jpg" width="1680" height="1400" style="height:auto" alt="Component side with routed copper and silkscreen"></a>
+<div class="key"><b style="--c:#f7a471">Positive supply</b><b style="--c:#7aaefa">Negative supply</b><b style="--c:#f4d05e">Output &amp; emitters</b><b style="--c:#73ded0">Other tracks</b><b style="--c:#a2bcc9">Ground tracks</b></div>
+<p id="caption">Tap the drawing for a larger view. The rear is viewed from underneath. The shaded areas show ground copper. Colours identify routes for review.</p>
+</section>
+<p><a class="get" href="WF5-Junior-B07-R1-120x100.zip" download>Download KiCad 10 project ↓</a> &nbsp; <a href="drc.json">KiCad report</a> · <a href="README.md">Engineering notes</a></p>
+<h2>What passed?</h2><p>KiCad 10.0.8 reported zero unconnected items, zero design-rule violations and zero schematic parity issues under the inherited project rules. The check was repeated on the extracted archive. The schematic is unchanged. The board uses 282 track segments, 11 vias and ground pours on both sides.</p>
+<h2>What still needs checking?</h2><p>Review the long feedback path to Q2, the speaker return and ground currents, supply decoupling and stability. The existing Q4 sensor fault, protection and asymmetric startup checks remain open. Heatsink fit, thermal performance, connectors, fuse access and current capacity still need validation. No Gerbers are included.</p>
+</main><script>
+const el=id=>document.getElementById(id)
+let side='front'
+function show(){const silk=el('silk').checked,src=side+(silk?'':'-tracks')+'.jpg'
+for(const id of ['front','rear'])el(id).setAttribute('aria-pressed',String(id===side))
+el('view').href=src;el('picture').src=src;el('picture').alt=side+' copper '+(silk?'with':'without')+' silkscreen'}
+for(const id of ['front','rear'])el(id).onclick=()=>{side=id;show()}
+el('silk').onchange=show;show()
+</script></body></html>
