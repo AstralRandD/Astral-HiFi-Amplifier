@@ -1,0 +1,141 @@
+WF35 A0.7 remote thermal sensor - GENERIC FEASIBILITY ONLY
+* Generic devices, no protection or thermal feedback
+VPLUS VP 0 12
+VMINUS VN 0 -12
+VIN IN 0 SINE(0 0.35 1k)
+* STAGE A: PNP differential pair, with resistive tail and collector loads.
+RTAIL VP_TAIL TAIL 10000
+QIN C1 IN TAIL PMINI
+QFB C2 FB TAIL PMINI
+RC1 C1 VN 3300
+RC2 C2 VN 3300
+* STAGE B: NPN voltage amplifier, 120ohm emitter and selected VAS load.
+QVAS VAS C1 EVAS NMINI
+RVE EVAS VN_VAS 120
+RS VP ES 62
+QREG NB ES VP PMINI
+QCS CS NB ES PMINI
+RSET NB 0 24k
+VTEST CS BU 0
+VTAIL VP VP_TAIL 0
+VVAS VN VN_VAS 0
+CPLUS VP 0 470u
+CMINUS 0 VN 470u
+CBP VP 0 100n
+CBN VN 0 100n
+CCOMP VAS C1 150p
+QBIAS QB_C QB_B QB_E SENSE TEMP=27
+RCABLE_C BU QB_C 0.1
+RCABLE_B BX QB_B 0.1
+RCABLE_E VAS QB_E 0.1
+.model SENSE NPN(IS=1e-13 BF=100 VAF=100 IKF=0.6 CJE=30p CJC=18p)
+RCB BU BX 2700
+RFIX BX W 1k
+RTRIM W VAS 40
+* VAS is now the lower driver base (formerly BD)
+QDU VP BU BOUTU NDRIVER TEMP=27.0
+QDD VN VAS BOUTD PDRIVER TEMP=27.0
+QOUTU VP BOUTU EOU NPOWER TEMP=27
+QOUTD VN BOUTD EOD PPOWER TEMP=27
+REU EOU OUT 0.22
+RED EOD OUT 0.22
+RLOAD OUT 0 8
+* STAGE D: overall negative feedback; nominal gain 1 + 24k/1k = 25.
+RF OUT FB 24k
+RG FB 0 1k
+.model NMINI NPN(IS=1e-13 BF=100 VAF=100 IKF=0.1 CJE=15p CJC=8p)
+.model PMINI PNP(IS=1e-13 BF=100 VAF=100 IKF=0.1 CJE=15p CJC=8p)
+.model NDRIVER NPN(IS=1e-13 BF=100 VAF=100 IKF=0.6 CJE=30p CJC=18p)
+.model PDRIVER PNP(IS=1e-13 BF=100 VAF=100 IKF=0.6 CJE=30p CJC=18p)
+.model NPOWER NPN(IS=1e-13 BF=60 VAF=100 IKF=5 CJE=100p CJC=50p)
+.model PPOWER PNP(IS=1e-13 BF=60 VAF=100 IKF=5 CJE=100p CJC=50p)
+.temp 27
+
+
+.ic v(latch)=0 v(bn)=0 v(bp)=12 v(lc)=12
+* A0.10 protection candidate B02
+* U1A/U1B OPA2197 candidate, gain 10 via matched resistor network.
+R21 OUT UA_N 10k
+R22 UA_N SA 100k
+* Ratio-matched networks required (not validated).
+R23 EOU UA_P 10k
+R24 UA_P 0 100k
+XU1A UA_P UA_N SA VP VN OPA_ENV
+R25 EOD UB_N 10k
+R26 UB_N SB 100k
+R27 OUT UB_P 10k
+R28 UB_P 0 100k
+XU1B UB_P UB_N SB VP VN OPA_ENV
+* U2 LM393B candidate. LM4040-2.5 candidate and divider.
+* Generic avalanche approximation to the precision shunt reference.
+R46 VP REF25 9.1k
+D10 0 REF25 DREF
+.model DREF D(IS=1e-12 N=1 BV=2.5 IBV=1m RS=1)
+R29 REF25 REF 180k
+R30 REF 0 10k
+* U1 outputs clamp at U2 input for negative excursion and excessive voltage.
+R31 SA CA 2.2k
+R32 SB CB 2.2k
+D5 0 CA DSCH
+D6 0 CB DSCH
+D7 0 CA DZ5
+D8 0 CB DZ5
+* Open collector outputs wire-AND, release only if both current drops high.
+XU2A CA REF TRIP VP 0 COMP_ENV
+XU2B CB REF TRIP VP 0 COMP_ENV
+R33 VP TRIP 4.7k
+* SCR-like discrete latch. Latch high after overcurrent, reset by power cycle.
+D9 TRIP SET DCL
+R34 SET BN 10k
+R35 BN 0 47k
+Q11 LC BN 0 N3904
+R36 VP BP 47k
+R37 LC BP 10k
+Q12 LATCH BP VP P3906
+R38 LATCH BN 22k
+R39 LATCH 0 10k
+* Level shifted shunt. Q13 pulls down the Q14 base; Q14 supplies MOSFET gate current.
+R40 LATCH BD 22k
+R41 BD 0 47k
+Q13 PD BD 0 N3904
+R42 PD HP 4.7k
+R43 VP HP 47k
+R44 VP HE 10k
+Q14 HB HP HE P3906
+R45 HB VAS 100k
+M15 BU HB VAS VAS NMOS_SW
+C6 VP 0 100n
+C7 VN 0 100n
+C8 VP 0 100n
+DZ VAS HB DZ5
+.model NMOS_SW NMOS(VTO=1.5 KP=.12 LAMBDA=.02 CGSO=15p CGDO=5p CBD=5p CBS=5p RD=.5 RS=.5)
+.model DZ5 D(IS=1e-12 N=1.5 BV=5.1 IBV=1m RS=2 CJO=30p)
+* Passive fast clamp across BU–VAS (generic 4 junctions, candidate 1N4148 family).
+D1 BU DC1 DGUARD
+D2 DC1 DC2 DGUARD
+D3 DC2 DC3 DGUARD
+D4 DC3 VAS DGUARD
+.model DGUARD D(IS=0.8n N=1.73 RS=0.568 CJO=4p TT=4n)
+.model DCL D(IS=2n N=1 RS=1 CJO=4p TT=4n)
+.model DSCH D(IS=1u N=1.05 RS=1 CJO=10p)
+.model N3904 NPN(IS=7e-15 BF=150 VAF=75 IKF=.1 CJE=8p CJC=4p TF=.35n TR=50n)
+.model P3906 PNP(IS=1e-14 BF=120 VAF=50 IKF=.08 CJE=12p CJC=5p TF=.5n TR=50n)
+* Generic precision op amp: dominant-pole 100k open-loop, 10 MHz GBW,
+* rail clip, finite slew via transconductance limit; output resistance 20 ohm.
+.subckt OPA_ENV IP IM OUT VP VN
+BGM 0 NDOM I=max(-.000318,min(.000318,0.001*(V(IP)-V(IM))))
+RDOM NDOM 0 100meg
+CDOM NDOM 0 15.915p
+BOUT NOUT 0 V=max(V(VN)+.1,min(V(VP)-.1,V(NDOM)))
+RO NOUT OUT 20
+.ends OPA_ENV
+* Approximate comparator: 1 us pole and open-collector sink switch.
+.subckt COMP_ENV IP IM OC VP G
+BCT NRAW 0 V=0.5*(1+tanh((V(IM)-V(IP))/.001))
+RCT NRAW NCTL 1k
+CCT NCTL 0 9.999999999999999e-10
+SCT OC G NCTL 0 CSW
+.model CSW SW(Ron=15 Roff=1e10 Vt=.5 Vh=.05)
+.ends COMP_ENV
+.tran .2u 6m 0 .2u
+.end

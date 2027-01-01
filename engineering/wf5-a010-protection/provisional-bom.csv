@@ -1,0 +1,56 @@
+Reference,Candidate value,Footprint candidate,Status
+R21,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+R22,100k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+R23,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+R24,100k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+U1,OPA2197 candidate,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,DNP - engineering review only
+R25,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+R26,100k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+R27,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+R28,100k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+R29,180k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+R30,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+R46,9.1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+D10,LM4040-2.5 candidate,Package_TO_SOT_SMD:SOT-23,DNP - engineering review only
+R31,2.2k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+R32,2.2k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+U2,LM393B candidate,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,DNP - engineering review only
+D5,BAT85 cand.,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,DNP - engineering review only
+D6,BAT85 cand.,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,DNP - engineering review only
+D7,5.1 V Z,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,DNP - engineering review only
+D8,5.1 V Z,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,DNP - engineering review only
+C6,100n,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm,DNP - engineering review only
+C7,100n,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm,DNP - engineering review only
+C8,100n,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm,DNP - engineering review only
+R33,4.7k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+D9,1N4148,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,DNP - engineering review only
+R34,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+R35,47k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+Q11,MMBT3904,Package_TO_SOT_SMD:SOT-23,DNP - engineering review only
+Q12,MMBT3906,Package_TO_SOT_SMD:SOT-23,DNP - engineering review only
+R36,47k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+R37,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+R38,22k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+R39,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+R40,22k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+R41,47k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+Q13,MMBT3904,Package_TO_SOT_SMD:SOT-23,DNP - engineering review only
+R42,4.7k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+R43,47k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+R44,10k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+Q14,MMBT3906,Package_TO_SOT_SMD:SOT-23,DNP - engineering review only
+R45,100k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,DNP - engineering review only
+Q15,BSS138 candidate,Package_TO_SOT_SMD:SOT-23,DNP - engineering review only
+D11,5.1 V Z,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,DNP - engineering review only
+D1,1N4148 cand.,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,DNP - engineering review only
+D2,1N4148 cand.,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,DNP - engineering review only
+D3,1N4148 cand.,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,DNP - engineering review only
+D4,1N4148 cand.,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,DNP - engineering review only
+TP20,SA,TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm,DNP - engineering review only
+TP21,SB,TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm,DNP - engineering review only
+TP22,REF,TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm,DNP - engineering review only
+TP23,TRIP,TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm,DNP - engineering review only
+TP24,LATCH,TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm,DNP - engineering review only
+TP25,HB,TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm,DNP - engineering review only
+TP26,GND,TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm,DNP - engineering review only
+TP27,VAS,TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm,DNP - engineering review only
