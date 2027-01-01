@@ -1,0 +1,72 @@
+reference,x_mm,y_mm,orientation_deg,value,footprint
+C1,38,40,90.0,150 pF C0G · CCOMP,C_Disc_D5.0mm_W2.5mm_P5.00mm
+C2,17,60,90.0,100 nF · + rail bypass,C_Disc_D5.0mm_W2.5mm_P5.00mm
+C3,23,60,90.0,100 nF · − rail bypass,C_Disc_D5.0mm_W2.5mm_P5.00mm
+C4,7,57,0.0,470 µF 25 V · + rail,CP_Radial_D8.0mm_P3.50mm
+C5,28,57,0.0,470 µF 25 V · − rail,CP_Radial_D8.0mm_P3.50mm
+D1,38.5,85,0.0,1N4148 candidate,D_DO-35_SOD27_P7.62mm_Horizontal
+D2,51,85,0.0,1N4148 candidate,D_DO-35_SOD27_P7.62mm_Horizontal
+D3,38.5,93,0.0,1N4148 candidate,D_DO-35_SOD27_P7.62mm_Horizontal
+D4,51,93,0.0,1N4148 candidate,D_DO-35_SOD27_P7.62mm_Horizontal
+D5,100,84,0.0,1N4148 candidate,D_DO-35_SOD27_P7.62mm_Horizontal
+D6,100,93,0.0,1N4148 candidate,D_DO-35_SOD27_P7.62mm_Horizontal
+F1,10.5,85,0.0,Rating TBD,Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal
+F2,10.5,93.7,0.0,Rating TBD,Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal
+H1,5,5,0.0,MountingHole_3.2mm_M3,MountingHole_3.2mm_M3
+H2,115,5,0.0,MountingHole_3.2mm_M3,MountingHole_3.2mm_M3
+H3,5,95,0.0,MountingHole_3.2mm_M3,MountingHole_3.2mm_M3
+H4,115,95,0.0,MountingHole_3.2mm_M3,MountingHole_3.2mm_M3
+J1,7,17,0.0,Audio input · IN / 0V,"PhoenixContact_MSTBVA_2,5_2-G-5,08_1x02_P5.08mm_Vertical"
+J2,7,74,0.0,Bench supply · +12 / 0 / −12 V,"PhoenixContact_MSTBVA_2,5_3-G-5,08_1x03_P5.08mm_Vertical"
+J3,113,68,180.0,8 Ω dummy load / output,"PhoenixContact_MSTBVA_2,5_2-G-5,08_1x02_P5.08mm_Vertical"
+J4,49.5,49,0.0,Remote Q4 BD139 C/B/E soldered leads,SolderWire-0.25sqmm_1x03_P4.2mm_D0.65mm_OD1.7mm_Relief
+JP1,48,16,0.0,Remove link to measure current,PinHeader_1x02_P2.54mm_Vertical
+JP2,30,36,0.0,Input tail current link,PinHeader_1x02_P2.54mm_Vertical
+JP3,45,54,0.0,VAS emitter return link,PinHeader_1x02_P2.54mm_Vertical
+Q1,11,27,0.0,BC560C · input pair,TO-92_Inline
+Q10,114.6,44,-90.0,TIP42C · lower output,TO-220-3_Vertical
+Q11,65,84,0.0,2N3904 candidate,TO-92_Inline
+Q12,65,93,0.0,2N3906 candidate,TO-92_Inline
+Q2,24,27,0.0,BC560C · feedback pair,TO-92_Inline
+Q3,43,41,0.0,BC550C · VAS,TO-92_Inline
+Q5,38,24,0.0,BC560C · current regulator,TO-92_Inline
+Q6,46,24,0.0,BC560C · current source,TO-92_Inline
+Q7,75,20,180.0,BD139 · upper driver,TO-126-3_Vertical
+Q8,75,44,180.0,BD140 · lower driver,TO-126-3_Vertical
+Q9,114.6,20,-90.0,TIP41C · upper output,TO-220-3_Vertical
+R1,23,16,0.0,10k · tail,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+R10,81,44,0.0,0.22 Ω · RED 5 W,R_Axial_Power_L25.0mm_W9.0mm_P27.94mm
+R11,84,65,0.0,24k · RF,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+R12,70,65,0.0,1k · RG,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+R14,75,84,0.0,22R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+R15,87,84,0.0,1k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+R16,75,93,0.0,22R,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+R17,87,93,0.0,1k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+R2,8,35,0.0,3.3k · RC1,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+R3,18,41,0.0,3.3k · RC2,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+R4,54,23,0.0,62 Ω · RS,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+R5,54,28,0.0,24k · RSET,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+R6,51,36,0.0,2.7k · RCB,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+R7,51,43,0.0,1k · RFIX,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+R8,36,50,0.0,120 Ω · RVE,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+R9,81,20,0.0,0.22 Ω · REU 5 W,R_Axial_Power_L25.0mm_W9.0mm_P27.94mm
+RV1,61,64,0.0,250 Ω · bias trim,Potentiometer_Bourns_3296W_Vertical
+TP0,16,65,0.0,0V,TestPoint_Loop_D2.50mm_Drill1.0mm
+TP1,12,46,0.0,1 · IN,TestPoint_Loop_D2.50mm_Drill1.0mm
+TP2,20,46,0.0,2 · C1,TestPoint_Loop_D2.50mm_Drill1.0mm
+TP2A,28,46,0.0,2b · C2,TestPoint_Loop_D2.50mm_Drill1.0mm
+TP3,38,57,0.0,3 · VAS,TestPoint_Loop_D2.50mm_Drill1.0mm
+TP4D,72,53,0.0,4b · BOUTD,TestPoint_Loop_D2.50mm_Drill1.0mm
+TP4U,72,29,0.0,4a · BOUTU,TestPoint_Loop_D2.50mm_Drill1.0mm
+TP5D,93,56,0.0,5b · EOD,TestPoint_Loop_D2.50mm_Drill1.0mm
+TP5U,83,56,0.0,5a · EOU,TestPoint_Loop_D2.50mm_Drill1.0mm
+TP6,103,56,0.0,6 · OUT,TestPoint_Loop_D2.50mm_Drill1.0mm
+TP7,67,72,0.0,7 · FB,TestPoint_Loop_D2.50mm_Drill1.0mm
+TP8,39,16,0.0,8 · CS,TestPoint_Loop_D2.50mm_Drill1.0mm
+TP8B,59,16,0.0,8b · BU,TestPoint_Loop_D2.50mm_Drill1.0mm
+TP9,55,70,0.0,9 · BX,TestPoint_Loop_D2.50mm_Drill1.0mm
+TPG1,5,46,0.0,Local 0V ground test loop,TestPoint_Loop_D2.50mm_Drill1.0mm
+TPG2,62,51,0.0,Local 0V ground test loop,TestPoint_Loop_D2.50mm_Drill1.0mm
+TPG3,114,56,0.0,Local 0V ground test loop,TestPoint_Loop_D2.50mm_Drill1.0mm
+TPN,27,65,0.0,−12V,TestPoint_Loop_D2.50mm_Drill1.0mm
+TPP,7,65,0.0,+12V,TestPoint_Loop_D2.50mm_Drill1.0mm

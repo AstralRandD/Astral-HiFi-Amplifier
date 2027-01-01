@@ -1,0 +1,15 @@
+{
+  "board_mm": [
+    120,
+    100
+  ],
+  "footprints": 71,
+  "testpoints": 19,
+  "measurement_links": 3,
+  "pad_net_assignments": 140,
+  "net_assignments_unchanged": true,
+  "tracks": 0,
+  "zones": 0,
+  "bounding_box_overlaps": [],
+  "out_of_outline": []
+}
