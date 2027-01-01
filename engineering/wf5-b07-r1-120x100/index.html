@@ -12,6 +12,15 @@ button[aria-pressed=true]{background:#f6d397;color:#122b39}img,#view{width:100%;
 <b>B07-R1 &nbsp; / &nbsp; Two-layer routing study</b>
 <p>All 103 connections have been routed. The 71 footprints, 19 test points and three measurement links are in their original compact positions. Turn the board over to see the Aardvark and JB 2027.</p>
 <p class="warn"><strong>Engineering review only.</strong> Do not fabricate or power up this revision.</p>
+<h2 id="assembly">Populated board · 3D study</h2>
+<section aria-label="Rendered assembly">
+<button id="oblique" aria-pressed="true">Angled view</button><button id="overhead" aria-pressed="false">From above</button>
+<a href="angled.jpg" id="full" style="display:block;width:100%"><img id="assemblyPhoto" width="1900" height="1500" style="height:auto" src="angled.jpg" alt="Angled view of the WF5 Junior R1 board, with fuses, test points and shared heatsink"></a>
+<span style="font-size:14px">Tap the image for full resolution. Use the overhead view to locate the 19 test points.</span>
+</section>
+<p>These illustrations use the B07-R1 copper, silkscreen and footprint positions. The finned heatsink, sensor and plugs are conceptual. Component bodies and fuse assemblies are representative. The three measurement headers are shown open. Remote sensor wires and fastening hardware are omitted.</p>
+<p><strong>Check the output stage.</strong> The illustrated Q9 and Q10 tabs sit short of the heatsink face. Mounting, insulation and thermal contact still need a mechanical design. The illustrations do not establish fit.</p>
+<h2>Routed board · Copper layers</h2>
 <section>
 <button id="front" aria-pressed="true">Front</button><button id="rear" aria-pressed="false">Rear</button>
 <label><input type="checkbox" id="silk" checked> Show silkscreen</label>
@@ -30,4 +39,15 @@ for(const id of ['front','rear'])el(id).setAttribute('aria-pressed',String(id===
 el('view').href=src;el('picture').src=src;el('picture').alt=side+' copper '+(silk?'with':'without')+' silkscreen'}
 for(const id of ['front','rear'])el(id).onclick=()=>{side=id;show()}
 el('silk').onchange=show;show()
+
+function assembly(top){
+ const src=top?'top.jpg':'angled.jpg'
+ el('oblique').setAttribute('aria-pressed',String(!top))
+ el('overhead').setAttribute('aria-pressed',String(top))
+ el('assemblyPhoto').src=src
+ el('full').href=src
+ el('assemblyPhoto').alt=(top?'Overhead':'Angled')+' view of populated WF5 Junior R1 board with fuses, test points and shared heatsink'
+}
+el('oblique').onclick=()=>assembly(false)
+el('overhead').onclick=()=>assembly(true)
 </script></body></html>
