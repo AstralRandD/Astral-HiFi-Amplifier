@@ -1,0 +1,2 @@
+# WF5 Junior B07 — simplified protection screen
+Review ONLY; manufacturing hold. No production files, manual circuit revisions, or hardware authority. 56 DC cases and 20 transient cases attempted; 75 computed, one convergence failure. See index.html. Run screen.py with KiCad 10 Python (numpy and ngspice.dll). The baseline is A0.9 generic topology. No real fuse clearing simulation, no device-specific model/SOA, no electrothermal or PCB qualification.
