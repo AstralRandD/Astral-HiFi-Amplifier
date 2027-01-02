@@ -23,3 +23,7 @@ track-lengths.csv sums drawn segment lengths on both layers by net including bra
 ## Open mechanical and electrical work
 
 The illustrative heatsink face sits 129.2 mm from the left edge. Q9 and Q10 pin rows sit at 125.7 mm. Fit and thermal transfer depend on actual packages, interface material, mounting hardware, electrical isolation and tolerances. Verify the remote Q4 assembly, sensor fault response, protection components, fuse ratings and access, plugs, probes, heat dissipation and current capacity. Project 3D parts include concepts. The stereo illustration substitutes a shared rear heatsink for the separate sink on each board. Check all assembly dimensions and wiring independently before any design release.
+
+## Rear artwork variant
+
+`WF5-Junior-B07-R2-130x105-logo-review.zip` preserves the original R2 schematic, PCB placement, copper, pads and project settings; only the 31 old rear logo shapes were replaced by the supplied Aardvark artwork (30 mm width, 0.15 mm raster grid in native filled silkscreen graphics), and JB 2027 was moved beneath it. `rear-logo.jpg` is a native KiCad rendering. KiCad 10.0.7 reports zero violations, unconnected items and parity issues under inherited settings (five checks ignored). The original R2 review ZIP and plots remain available as an archive. The variant is still an engineering review only; no Gerbers or manufacturing release.

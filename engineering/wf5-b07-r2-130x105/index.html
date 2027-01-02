@@ -13,7 +13,7 @@ button[aria-pressed=true]{background:#f6d397;color:#122b39}img,#view{width:100%;
 <p>We moved 64 of the 71 footprints and routed both layers again. The wider board gives the drivers and output stage more room. The fuse rows now sit 10 mm apart. All 19 test points and three measurement links remain.</p>
 <p><a class="get" href="stereo.html">See two channels in the 350 × 270 mm case →</a></p>
 <p class="warn"><strong>Engineering review only.</strong> Do not fabricate or power up this revision.</p>
-<h2 id="assembly">Populated board · 3D study</h2>
+<h2>Rear silkscreen · new maker’s mark</h2><figure style="margin:0"><a href="rear-logo.jpg"><img src="rear-logo.jpg" alt="Native KiCad rear view with 30 mm white Aardvark logo and JB 2027"></a><figcaption>Rear artwork variant, viewed from underneath. The copper, footprints and schematic are unchanged. The new logo is sampled at a 0.15 mm grid; check the fabricator’s actual silkscreen capability before any release.</figcaption></figure><p><a class="get" href="WF5-Junior-B07-R2-130x105-logo-review.zip">Download R2 logo variant (review ZIP)</a> · <a href="logo-drc.json">KiCad check report</a> · <a href="Aarduark_Silkscreen.png">Original artwork</a></p><p>KiCad 10.0.7: zero DRC violations, unconnected items and parity issues, under inherited rules with five ignored checks. No fabrication or power-up release.</p><h2 id="assembly">Populated board · 3D study</h2>
 <section aria-label="Rendered assembly">
 <button id="oblique" aria-pressed="true">Angled view</button><button id="overhead" aria-pressed="false">From above</button>
 <a href="angled.jpg" id="full" style="display:block;width:100%"><img id="assemblyPhoto" width="1680" height="1320" style="height:auto" src="angled.jpg" alt="Angled view of the WF5 Junior R2 board, with fuses, test points and shared heatsink"></a>
@@ -21,7 +21,7 @@ button[aria-pressed=true]{background:#f6d397;color:#122b39}img,#view{width:100%;
 </section>
 <p>These illustrations use the B07-R2 copper, silkscreen and footprint positions. The finned heatsink, sensor and plugs are conceptual. Component bodies and fuse assemblies are representative. The three measurement headers are shown open. Remote sensor wires and fastening hardware are omitted.</p>
 <p><strong>Check the output stage.</strong> The pin rows of Q9 and Q10 now sit 4.3 mm in from the right edge. The illustrated tab spacing is an estimate. Mounting, insulation and thermal contact still need a mechanical design. The illustrations do not establish fit.</p>
-<h2>Routed board · Copper layers</h2>
+<h2>Routed board · Copper layers (original R2 artwork)</h2>
 <section>
 <button id="front" aria-pressed="true">Front</button><button id="rear" aria-pressed="false">Rear</button>
 <label><input type="checkbox" id="silk" checked> Show silkscreen</label>
@@ -29,7 +29,7 @@ button[aria-pressed=true]{background:#f6d397;color:#122b39}img,#view{width:100%;
 <div class="key"><b style="--c:#f7a471">Positive supply</b><b style="--c:#7aaefa">Negative supply</b><b style="--c:#f4d05e">Output &amp; emitters</b><b style="--c:#73ded0">Other tracks</b><b style="--c:#a2bcc9">Ground tracks</b></div>
 <p id="caption">Tap the drawing for a larger view. The rear is viewed from underneath. The shaded areas show ground copper. Colours identify routes for review.</p>
 </section>
-<p><a class="get" href="WF5-Junior-B07-R2-130x105.zip" download>Download KiCad 10 project ↓</a> &nbsp; <a href="drc.json">KiCad report</a> · <a href="README.md">Engineering notes</a> · <a href="WF5-R2-Render-Sources.zip">Blender source files (ZIP)</a></p>
+<p><a class="get" href="WF5-Junior-B07-R2-130x105.zip" download>Download original R2 KiCad 10 project ↓</a> &nbsp; <a href="drc.json">KiCad report</a> · <a href="README.md">Engineering notes</a> · <a href="WF5-R2-Render-Sources.zip">Blender source files (ZIP)</a></p>
 <h2>What passed?</h2><p>KiCad 10.0.8 reported zero unconnected items, zero design-rule violations and zero schematic parity issues under the inherited project rules. The check was repeated on the extracted archive. The schematic is unchanged. The board uses 281 track segments, 12 vias and ground pours on both sides.</p>
 <h2>How does R2 compare?</h2>
 <p>The mounting holes are on a 120 × 95 mm pattern. Compared with R1, the board uses 13.75% more area. The total drawn track length grew from 2.04 to 2.18 metres, including branches. The feedback net grew from 93.61 to 101.25 mm. These figures exclude ground pours and via barrels.</p>
